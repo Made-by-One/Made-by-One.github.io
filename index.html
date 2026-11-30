@@ -228,6 +228,62 @@
 #page-almanac #almanacStage{height:clamp(220px,40vh,310px)}
 }
 </style>
+<style>
+/* 6.4 — compact desktop composition; mobile dock and optical materials unchanged */
+@media(min-width:901px){
+ :root{--measure:1160px;--pad:clamp(24px,3vw,40px);--section:clamp(24px,3.5vh,40px)}
+ html{scroll-padding-top:90px}
+ .site-header{max-width:1120px;top:10px;margin-top:10px}
+ .header-inner{height:56px;gap:12px;padding-inline:14px}
+ #desktopNavSlot #menuList .nav-item{min-height:38px;font-size:13px;padding-inline:8px;gap:5px}
+ #desktopNavSlot #menuList .nav-item svg{width:16px;height:16px}
+ .header-tools .lang-btn{min-height:38px}
+ .hero{min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:28px}
+ .hero-title{font-size:clamp(58px,6.2vw,92px);max-width:9ch}
+ .hero-visual{width:100%;max-width:440px;justify-self:center;aspect-ratio:1.15}
+ .hero-sub{font-size:15px;margin-top:16px;max-width:44ch}
+ .hero-actions{margin-top:22px}
+ .page-head{padding-top:0;padding-bottom:22px}
+ .page-title{font-size:clamp(32px,3.4vw,44px);margin-top:0}
+ .page-sub{margin-top:10px;font-size:15px}
+ .home-section{margin-block:30px}
+ .home-section-head{margin-bottom:12px}
+ .home-section-head h2{font-size:24px}
+ .studio-feature{gap:14px;margin:16px 0}
+ .studio-feature a{min-height:clamp(170px,19vw,240px);padding:20px}
+ .studio-feature strong{font-size:clamp(25px,3vw,34px)}
+ .card,.growth{padding:20px}
+ .card-title{font-size:21px}
+ .btn{height:38px;min-height:38px;padding-inline:14px;font-size:13px}
+ #homeTools .card,#projectsList .product-showcase{padding:18px;gap:10px}
+ #homeTools .card-title,#projectsList .card-title{font-size:21px}
+ #projectsList .product-icon{width:44px;height:44px;font-size:24px}
+ #gamesList,#projectsList{gap:16px}
+ #gamesList .game-cover{aspect-ratio:16/9}
+ #gamesList .game-body{padding:18px;gap:10px}
+ #gamesList .card-title{font-size:25px}
+ #gamesList .game-desc{font-size:14px}
+ #gamesList .card-actions .btn,#projectsList .card-actions .btn{min-height:38px}
+ .news-filters{margin-bottom:16px}
+ .news-filters .news-filter{min-height:38px}
+ #newsList,#homeNews{max-width:860px;margin-inline:auto}
+ #newsList .news-media{aspect-ratio:2.6/1}
+ .studio-overview{margin:26px 0 12px;padding:18px 0}
+ #page-almanac .almanac-exhibit{max-width:780px;margin-inline:auto}
+ #page-almanac .page-head{margin-bottom:16px}
+ #page-almanac #almanacStage{height:clamp(250px,44vh,400px)}
+ #page-almanac .almanac-copy{padding:10px 18px 16px}
+ #page-almanac #almanacTitle{font-size:28px}
+ #page-almanac #almanacChapters{margin:12px auto}
+ #page-almanac #almanacDetails .almanac-archive{padding:18px}
+ #page-almanac #almanacText{max-width:65ch}
+ #page-almanac #almanacLinks{margin-top:12px}
+}
+@media(min-width:901px) and (max-width:1100px){
+ .header-inner{gap:8px}
+ #desktopNavSlot #menuList .nav-item{padding-inline:6px;font-size:12px}
+}
+</style>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="mbo-refract"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
   <script>
