@@ -487,6 +487,10 @@ function renderProducts() {
   list.innerHTML = products.map((p, i) => {
     const r = productRelease(p);
     const hasDownload = Boolean((RELEASES[p.id] && RELEASES[p.id].downloadUrl) || p.fallbackDownload);
+    const projectVersion=p.projectVersion||r.version;
+    const olderBuild=p.projectVersion&&RELEASES[p.id]?.version&&RELEASES[p.id].version.replace(/^v/i,"")!==p.projectVersion.replace(/^v/i,"");
+    const buildLabel=({ru:"Сборка",uk:"Збірка",es:"Compilación",de:"Build",fr:"Build",pt:"Build",zh:"构建"}[currentLang]||"Build");
+    const downloadUrl=p.projectVersion?p.fallbackDownload:r.downloadUrl;
 
     const meta = [p.platform, p.license]
       .filter(Boolean)
@@ -502,7 +506,7 @@ function renderProducts() {
         <header class="card-head">
           <span class="product-icon" aria-hidden="true">${p.id==="launcher"?"◇":p.id==="packer"?"▣":"▦"}</span>
           <h2 class="card-title">${escapeHtml(p.name)}</h2>
-          <span class="card-meta">${meta}</span>${r.version ? `<span class="product-version">${escapeHtml(r.version)}</span>` : ""}
+          <span class="card-meta">${meta}</span>${projectVersion ? `<span class="product-version">${escapeHtml(projectVersion)}</span>` : ""}${olderBuild ? `<span class="card-meta">${escapeHtml(buildLabel+" "+RELEASES[p.id].version)}</span>` : ""}
         </header>
 
         <p class="card-desc">${escapeHtml(pickLocalized(p.desc) || "")}</p>
@@ -511,7 +515,7 @@ function renderProducts() {
 
         <div class="card-actions">
           ${hasDownload
-            ? `<a class="btn btn-primary" href="${r.downloadUrl}" target="_blank" rel="noopener">${escapeHtml(cleanLabel(pickLocalized(p.download) || "Download .zip"))}</a>`
+            ? `<a class="btn btn-primary" href="${downloadUrl}" target="_blank" rel="noopener">${escapeHtml(cleanLabel(pickLocalized(p.download) || "Download .zip"))}</a>`
             : `<span class="btn btn-disabled" aria-disabled="true">${escapeHtml(t("games.status.dev"))}</span>`}
           <a class="btn" href="https://github.com/${p.repo}" target="_blank" rel="noopener">${escapeHtml(t("common.github"))}</a>
           ${(!hasDownload || r.htmlUrl !== r.downloadUrl)
