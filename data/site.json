@@ -227,7 +227,8 @@
         "fr": "Versions GitHub",
         "pt": "Versões GitHub",
         "zh": "GitHub 发行版"
-      }
+      },
+      "projectVersion": "v1.8"
     },
     {
       "id": "packer",
