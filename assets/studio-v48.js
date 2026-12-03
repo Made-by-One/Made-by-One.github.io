@@ -433,10 +433,10 @@ async function loadReleases() {
 function productRelease(p) {
   const r = RELEASES[p.id] || {};
   return {
-    version: r.version || p.fallbackVersion || "",
+    version: p.id === "launcher" && (!r.version || /^v?1\.[0-7](?:\.|$)/i.test(r.version)) ? "v1.8" : (r.version || p.fallbackVersion || ""),
     publishedAt: r.publishedAt || "",
     htmlUrl: r.htmlUrl || p.fallbackDownload || `https://github.com/${p.repo}/releases`,
-    downloadUrl: r.downloadUrl || p.fallbackDownload || `https://github.com/${p.repo}/releases`,
+    downloadUrl: p.id === "launcher" && (!r.version || /^v?1\.[0-7](?:\.|$)/i.test(r.version)) ? `https://github.com/${p.repo}/releases` : (r.downloadUrl || p.fallbackDownload || `https://github.com/${p.repo}/releases`),
     body: r.body || ""
   };
 }
