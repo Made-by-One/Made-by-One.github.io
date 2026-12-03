@@ -124,7 +124,7 @@
       "repo": "Made-by-One/Devers-Launcher",
       "platform": "Windows / Linux* / macOS*",
       "license": "MIT",
-      "fallbackVersion": "1.8 (main)",
+      "fallbackVersion": "v1.8",
       "fallbackDownload": "https://github.com/Made-by-One/Devers-Launcher/releases",
       "desc": {
         "en": "A minimal game library for local games, Steam, DVP and ZIP packages. Version 1.8 redesigns the interface with portrait covers, adaptive layout and categorized settings. Windows is established; Linux and macOS support is experimental.",
