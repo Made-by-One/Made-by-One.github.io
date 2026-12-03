@@ -1,5 +1,43 @@
 [
   {
+    "date": "2026-12-03",
+    "title": {
+      "en": "Devers Launcher 1.8 — Visual Architecture Update",
+      "ru": "Devers Launcher 1.8 — Visual Architecture Update",
+      "uk": "Devers Launcher 1.8 — Visual Architecture Update",
+      "es": "Devers Launcher 1.8 — Visual Architecture Update",
+      "de": "Devers Launcher 1.8 — Visual Architecture Update",
+      "fr": "Devers Launcher 1.8 — Visual Architecture Update",
+      "pt": "Devers Launcher 1.8 — Visual Architecture Update",
+      "zh": "Devers Launcher 1.8 — Visual Architecture Update"
+    },
+    "text": {
+      "en": "Version 1.8 introduces portrait game covers, a responsive library with persistent Play buttons, a redesigned home dashboard, five settings categories and expanded game details. The global extraction panel displays bytes, speed, percentage and cancellation. Keyboard navigation and contrast have been improved. The launcher supports local games, Steam, DVP and ZIP; Linux and macOS remain experimental. The 1.8 changes are documented on main; check GitHub Releases for packaged builds.",
+      "ru": "Версия 1.8 представляет вертикальные обложки, адаптивную библиотеку с постоянно доступными кнопками запуска, обновлённую главную страницу, пять категорий настроек и расширенные страницы игр. Общая панель распаковки показывает объём данных, скорость и процент выполнения, позволяет отменить операцию. Улучшены клавиатурная навигация и контрастность. Поддерживаются локальные игры, Steam, DVP и ZIP; Linux и macOS остаются экспериментальными. Изменения 1.8 описаны в main; готовые сборки доступны по мере публикации в GitHub Releases.",
+      "uk": "Версія 1.8 додає вертикальні обкладинки, адаптивну бібліотеку з доступними кнопками запуску, оновлену головну сторінку, п’ять категорій налаштувань і розширені сторінки ігор. Панель розпакування показує обсяг, швидкість, відсоток і дозволяє скасувати операцію. Покращено клавіатурну навігацію та контрастність. Підтримуються локальні ігри, Steam, DVP і ZIP; Linux та macOS експериментальні. Зміни описані в main; збірки шукайте в GitHub Releases.",
+      "es": "La versión 1.8 incorpora portadas verticales, biblioteca adaptable con botones de juego visibles, inicio renovado, cinco categorías de ajustes y fichas ampliadas. El panel de extracción muestra bytes, velocidad, porcentaje y cancelación. Mejoran la navegación por teclado y el contraste. Compatible con juegos locales, Steam, DVP y ZIP; Linux y macOS son experimentales. Cambios documentados en main; consulta GitHub Releases para las compilaciones.",
+      "de": "Version 1.8 bietet Hochformat-Cover, eine adaptive Bibliothek mit sichtbaren Startschaltflächen, eine neue Startseite, fünf Einstellungskategorien und erweiterte Spieldetails. Das Entpackfenster zeigt Bytes, Geschwindigkeit, Prozent und Abbruch. Tastaturnavigation und Kontrast wurden verbessert. Lokale Spiele, Steam, DVP und ZIP werden unterstützt; Linux und macOS sind experimentell. Änderungen sind auf main dokumentiert; Builds siehe GitHub Releases.",
+      "fr": "La version 1.8 introduit des couvertures verticales, une bibliothèque adaptative avec boutons de lancement visibles, un accueil repensé, cinq catégories de réglages et des fiches de jeu enrichies. Le panneau d’extraction affiche les octets, la vitesse, le pourcentage et permet l’annulation. Navigation clavier et contraste améliorés. Jeux locaux, Steam, DVP et ZIP sont pris en charge ; Linux et macOS restent expérimentaux. Changements documentés sur main ; voir GitHub Releases pour les builds.",
+      "pt": "A versão 1.8 traz capas verticais, biblioteca adaptável com botões de jogo visíveis, início renovado, cinco categorias de configurações e detalhes ampliados. O painel de extração mostra bytes, velocidade, percentual e cancelamento. Navegação por teclado e contraste melhorados. Suporta jogos locais, Steam, DVP e ZIP; Linux e macOS são experimentais. Alterações documentadas em main; consulte GitHub Releases para builds.",
+      "zh": "1.8 版引入竖版封面、自适应游戏库、始终可见的启动按钮、全新首页、五类设置和扩展游戏详情。全局解压面板显示字节数、速度和百分比，并支持取消。键盘导航和对比度得到改善。支持本地游戏、Steam、DVP 和 ZIP；Linux 和 macOS 仍为实验性支持。更新记录见 main 分支，安装包请查看 GitHub Releases。"
+    },
+    "tag": {
+      "en": "Software update",
+      "ru": "Обновление программы",
+      "uk": "Оновлення програми",
+      "es": "Actualización",
+      "de": "Software-Update",
+      "fr": "Mise à jour",
+      "pt": "Atualização",
+      "zh": "软件更新"
+    },
+    "image": "https://raw.githubusercontent.com/Made-by-One/Devers-Launcher/main/docs/screenshots/library.png",
+    "link": "https://github.com/Made-by-One/Devers-Launcher/releases",
+    "categories": [
+      "software"
+    ]
+  },
+  {
     "date": "2026-11-27",
     "title": {
       "en": "Made by One 5.5 — Unified Liquid Glass",
