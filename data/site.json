@@ -334,7 +334,7 @@
       "icon": "🎮",
       "cover": "./data/games/ReturnMe.webp",
       "status": "dev",
-      "progress": 35,
+      "progress": 65,
       "progressHistory": [
         {
           "date": "2026-10-21",
@@ -343,6 +343,10 @@
         {
           "date": "2026-11-13",
           "progress": 35
+        },
+        {
+          "date": "2026-12-05",
+          "progress": 65
         }
       ],
       "release": "2027",
