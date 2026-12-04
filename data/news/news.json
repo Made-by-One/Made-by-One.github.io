@@ -1,5 +1,43 @@
 [
   {
+    "date": "2026-12-05",
+    "tag": {
+      "en": "Devlog",
+      "ru": "Девлог",
+      "uk": "Девлог",
+      "es": "Devlog",
+      "de": "Devlog",
+      "fr": "Devlog",
+      "pt": "Devlog",
+      "zh": "开发日志"
+    },
+    "title": {
+      "en": "Return Me — Devlog #3: The technical foundation is complete",
+      "ru": "Return Me — девлог #3: Технический фундамент завершён",
+      "uk": "Return Me — девлог #3: Технічний фундамент завершено",
+      "es": "Return Me — Devlog #3: La base técnica está completa",
+      "de": "Return Me — Devlog #3: Das technische Fundament steht",
+      "fr": "Return Me — Devlog #3: Les fondations techniques sont achevées",
+      "pt": "Return Me — Devlog #3: A base técnica está concluída",
+      "zh": "Return Me — 开发日志 #3: 技术基础已完成"
+    },
+    "text": {
+      "en": "Return Me has reached 65% development, up from 35% in the previous devlog. The core game-wide technical systems are now complete, marking an important milestone in the project's development. Support for two languages, English and Russian, has also been implemented. With the technical foundation in place, the project has a solid basis for the remaining work. Return Me continues its journey toward the planned 2027 release.",
+      "ru": "Разработка Return Me достигла 65% — на 30 процентных пунктов больше, чем в предыдущем девлоге. Завершена работа над ключевыми техническими системами, лежащими в основе всей игры. Это важный этап: сформирован технический фундамент проекта, на котором строится дальнейшая разработка. Также реализована поддержка двух языков — русского и английского. Return Me продолжает свой путь к запланированному релизу в 2027 году.",
+      "uk": "Розробка Return Me досягла 65% — на 30 відсоткових пунктів більше, ніж у попередньому девлозі. Завершено ключові технічні системи, що лежать в основі всієї гри. Це важливий етап і фундамент для подальшої розробки. Також реалізовано підтримку двох мов — англійської та російської. Запланований реліз — 2027 рік.",
+      "es": "El desarrollo de Return Me ha alcanzado el 65%, 30 puntos porcentuales más que en el devlog anterior. Los sistemas técnicos fundamentales de todo el juego están completos, estableciendo una base sólida para el trabajo restante. También se ha implementado el soporte para inglés y ruso. El lanzamiento sigue previsto para 2027.",
+      "de": "Die Entwicklung von Return Me hat 65 % erreicht, 30 Prozentpunkte mehr als im letzten Devlog. Die zentralen spielweiten technischen Systeme sind fertig und bilden das Fundament für die weitere Entwicklung. Englisch und Russisch werden nun unterstützt. Die Veröffentlichung ist weiterhin für 2027 geplant.",
+      "fr": "Le développement de Return Me atteint 65 %, soit 30 points de plus que lors du précédent devlog. Les systèmes techniques fondamentaux de l’ensemble du jeu sont achevés, constituant une base solide pour la suite. La prise en charge de l’anglais et du russe a également été intégrée. La sortie reste prévue pour 2027.",
+      "pt": "O desenvolvimento de Return Me atingiu 65%, mais 30 pontos percentuais desde o devlog anterior. Os sistemas técnicos fundamentais de todo o jogo estão concluídos, criando uma base sólida para o trabalho restante. Também foi implementado o suporte a inglês e russo. O lançamento continua previsto para 2027.",
+      "zh": "《Return Me》的开发进度已达到65%，较上一期开发日志提升30个百分点。贯穿整个游戏的核心技术系统已完成，为后续开发奠定坚实基础。同时已实现英语和俄语双语支持。游戏仍计划于2027年发布。"
+    },
+    "image": "./data/games/ReturnMe.webp",
+    "categories": [
+      "games",
+      "devlog"
+    ]
+  },
+  {
     "date": "2026-12-03",
     "title": {
       "en": "Devers Launcher 1.8 — Visual Architecture Update",
