@@ -1,23 +1,59 @@
 {
-  "generatedAt": "2026-12-09T12:36:48.667Z",
+  "generatedAt": "2026-12-09T12:37:39.449Z",
   "range": {
-    "from": "2026-12-09",
+    "from": "2026-09-18",
     "to": "2026-12-09"
   },
   "series": {
     "commits": [
       {
+        "date": "2026-09-01",
+        "value": 34
+      },
+      {
+        "date": "2026-10-01",
+        "value": 66
+      },
+      {
+        "date": "2026-11-01",
+        "value": 214
+      },
+      {
         "date": "2026-12-01",
-        "value": 1
+        "value": 234
       }
     ],
     "releases": [
       {
+        "date": "2026-09-01",
+        "value": 1
+      },
+      {
+        "date": "2026-10-01",
+        "value": 1
+      },
+      {
+        "date": "2026-11-01",
+        "value": 1
+      },
+      {
         "date": "2026-12-01",
-        "value": 3
+        "value": 4
       }
     ],
     "game": [
+      {
+        "date": "2026-09-01",
+        "value": null
+      },
+      {
+        "date": "2026-10-01",
+        "value": 15
+      },
+      {
+        "date": "2026-11-01",
+        "value": 35
+      },
       {
         "date": "2026-12-01",
         "value": 65
@@ -25,8 +61,8 @@
     ]
   },
   "totals": {
-    "commits": 1,
-    "releases": 3,
+    "commits": 234,
+    "releases": 4,
     "docs": 10,
     "products": 4,
     "gameProgress": 65
