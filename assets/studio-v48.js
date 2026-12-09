@@ -1054,13 +1054,13 @@ function setGrowthSeries(name) {
 }
 
 /* Рисуем SVG вручную: сглаженная линия, заливка, сетка, ховер */
-const activitySnapshot={"2026-11-26":44,"2026-11-23":1,"2026-11-19":7,"2026-11-16":8,"2026-11-13":3,"2026-11-12":1,"2026-11-09":10,"2026-11-08":1,"2026-11-07":1,"2026-11-05":1,"2026-10-21":14,"2026-10-18":3,"2026-10-15":5,"2026-10-04":1};
-let activityData=activitySnapshot, activityFrom="2026-10-04",activityTo="2026-11-26",activityComplete=false,activityRequested=false;
-const activityRepos=[["Studio website","Made-by-One/Made-by-One.github.io"],["Devers-Workmods","Made-by-One/Devers-Workmods"],["Devers-Launcher","Made-by-One/Devers-Launcher"],["Devers-Packer","Made-by-One/Devers-Packer"]];
+const activitySnapshot={"2026-09-18":11,"2026-09-20":44,"2026-10-04":10,"2026-10-15":7,"2026-10-18":10,"2026-10-19":1,"2026-10-21":14,"2026-11-05":1,"2026-11-07":3,"2026-11-08":1,"2026-11-09":25,"2026-11-10":1,"2026-11-12":16,"2026-11-13":3,"2026-11-16":8,"2026-11-19":7,"2026-11-23":2,"2026-11-26":55,"2026-11-27":54,"2026-11-30":2,"2026-12-01":58,"2026-12-03":29,"2026-12-04":2,"2026-12-08":137,"2026-12-09":203};
+let activityData=activitySnapshot, activityFrom="2026-09-18",activityTo="2026-12-09",activityComplete=false,activityRequested=false;
+const activityRepos=[["Studio website","Made-by-One/Made-by-One.github.io"],["Devers-Workmods","Made-by-One/Devers-Workmods"],["Devers-Launcher","Made-by-One/Devers-Launcher"],["Devers-Packer","Made-by-One/Devers-Packer"],["Devers Connect","Made-by-One/Devers-Connect"]];
 let activityFilter="all",activityResults={};
 document.addEventListener("pointerdown",e=>{const picker=document.querySelector(".activity-picker[open]");if(picker&&!picker.contains(e.target))picker.open=false;});
 function selectActivity(){const keys=activityFilter==="all"?activityRepos.map(x=>x[1]):[activityFilter];const map={};let complete=true;for(const key of keys){const result=activityResults[key];if(!result){complete=false;continue}for(const [d,n] of Object.entries(result))map[d]=(map[d]||0)+n}activityData=map;activityComplete=complete;}
-function restoreActivityCache(){try{const c=JSON.parse(localStorage.getItem("mbo.activity.v5")||"null");if(!c||!c.results||typeof c.from!=="string"||typeof c.to!=="string")return false;activityResults=c.results;activityFrom=c.from;activityTo=c.to;selectActivity();return Date.now()-c.saved<900000&&Object.keys(c.results).length===activityRepos.length}catch{return false}}
+function restoreActivityCache(){try{const c=JSON.parse(localStorage.getItem("mbo.activity.v6")||"null");if(!c||!c.results||typeof c.from!=="string"||typeof c.to!=="string")return false;activityResults=c.results;activityFrom=c.from;activityTo=c.to;selectActivity();return Date.now()-c.saved<900000&&Object.keys(c.results).length===activityRepos.length}catch{return false}}
 async function refreshActivity(){
  if(activityRequested)return;activityRequested=true;if(restoreActivityCache()){renderGrowthFacts();renderGrowth();return;}
  try{const res=await fetch('./data/activity.json');if(res.ok){const c=await res.json();if(c.results&&activityRepos.every(x=>c.results[x[1]])&&Date.now()-Date.parse(c.to)<172800000){activityResults=c.results;activityFrom=c.from;activityTo=c.to;selectActivity();renderGrowthFacts();renderGrowth();return;}}}catch{}

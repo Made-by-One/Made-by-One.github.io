@@ -33,20 +33,43 @@ const docs = existsSync(join(root, "data/docs/index.json"))
 
 const monthKey = (value) => String(value || "").slice(0, 7);
 
-/* --- 1. Коммиты сайта по месяцам, накопительно --- */
-const commitDates = execSync("git log --format=%ad --date=short", { cwd: root, encoding: "utf8" })
-  .split("\n")
-  .map((line) => line.trim())
-  .filter(Boolean)
-  .sort();
+/* --- 1. Коммиты всех проектов по месяцам, накопительно --- */
+const activity = existsSync(join(root, "data/activity.json"))
+  ? readJson("data/activity.json")
+  : null;
+const activityDaily = new Map();
+for (const repoDaily of Object.values(activity?.results || {})) {
+  for (const [date, count] of Object.entries(repoDaily || {})) {
+    if (!Number.isFinite(count) || count < 0) continue;
+    activityDaily.set(date, (activityDaily.get(date) || 0) + count);
+  }
+}
+const hasActivity = activityDaily.size > 0;
+const commitDates = hasActivity
+  ? [...activityDaily.keys()].sort()
+  : execSync("git log --format=%ad --date=short", { cwd: root, encoding: "utf8" })
+      .split("\n")
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .sort();
 
-if (!commitDates.length) throw new Error("git log вернул пустую историю");
+if (!commitDates.length) throw new Error("История коммитов проектов пуста");
 
 const commitCounts = new Map();
-for (const date of commitDates) {
-  const key = monthKey(date);
-  commitCounts.set(key, (commitCounts.get(key) || 0) + 1);
+if (hasActivity) {
+  for (const [date, count] of activityDaily) {
+    const key = monthKey(date);
+    commitCounts.set(key, (commitCounts.get(key) || 0) + count);
+  }
+} else {
+  for (const date of commitDates) {
+    const key = monthKey(date);
+    commitCounts.set(key, (commitCounts.get(key) || 0) + 1);
+  }
 }
+const totalCommitCount = hasActivity
+  ? [...activityDaily.values()].reduce((sum, count) => sum + count, 0)
+  : commitDates.length;
 
 const months = [];
 const cursor = new Date(monthKey(commitDates[0]) + "-01T00:00:00Z");
@@ -105,14 +128,14 @@ const points = (values) =>
 
 const stats = {
   generatedAt: new Date().toISOString(),
-  range: { from: commitDates[0], to: commitDates[commitDates.length - 1] },
+  range: { from: commitDates[0], to: activity?.to || commitDates[commitDates.length - 1] },
   series: {
     commits: points(commitSeries),
     releases: points(releaseSeries),
     game: points(gameSeries),
   },
   totals: {
-    commits: commitDates.length,
+    commits: totalCommitCount,
     releases: releaseTotal,
     docs: docsSections,
     products: (site.products || []).length,
