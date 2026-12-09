@@ -433,10 +433,10 @@ async function loadReleases() {
 function productRelease(p) {
   const r = RELEASES[p.id] || {};
   return {
-    version: p.id === "launcher" && (!r.version || /^v?1\.[0-7](?:\.|$)/i.test(r.version)) ? "v1.8" : (r.version || p.fallbackVersion || ""),
+    version: r.version || p.fallbackVersion || "",
     publishedAt: r.publishedAt || "",
     htmlUrl: r.htmlUrl || p.fallbackDownload || `https://github.com/${p.repo}/releases`,
-    downloadUrl: p.id === "launcher" && (!r.version || /^v?1\.[0-7](?:\.|$)/i.test(r.version)) ? `https://github.com/${p.repo}/releases` : (r.downloadUrl || p.fallbackDownload || `https://github.com/${p.repo}/releases`),
+    downloadUrl: r.downloadUrl || p.fallbackDownload || `https://github.com/${p.repo}/releases`,
     body: r.body || ""
   };
 }
@@ -504,7 +504,7 @@ function renderProducts() {
     return `
       <article class="card product-showcase" data-product="${escapeHtml(p.id)}" data-reveal>
         <header class="card-head">
-          <span class="product-icon" aria-hidden="true">${p.id==="launcher"?"◇":p.id==="packer"?"▣":"▦"}</span>
+          <span class="product-icon" aria-hidden="true">${p.id==="launcher"?"◇":p.id==="packer"?"▣":p.id==="connect"?"▯":"▦"}</span>
           <h2 class="card-title">${escapeHtml(p.name)}</h2>
           <span class="card-meta">${meta}</span>${projectVersion ? `<span class="product-version">${escapeHtml(projectVersion)}</span>` : ""}${olderBuild ? `<span class="card-meta">${escapeHtml(buildLabel+" "+RELEASES[p.id].version)}</span>` : ""}
         </header>
@@ -864,7 +864,7 @@ function autoReleaseNews() {
       title: fillTemplate(titleTemplate, vars),
       text,
       link: r.htmlUrl,
-      image: ['workmods','launcher','packer'].includes(p.id) ? './data/news/'+p.id+'.svg' : ''
+      image: ['workmods','launcher','packer','connect'].includes(p.id) ? './data/news/'+p.id+'.svg' : ''
     };
   }).filter(Boolean);
 }
@@ -919,7 +919,10 @@ function renderNews() {
     const tagRaw = pickLocalized(item.tag);
     const tag = tagRaw ? `<span class="news-tag">[ ${escapeHtml(tagRaw)} ]</span>` : "";
     const link = item.link
-      ? `<a class="news-link" href="${item.link}" target="_blank" rel="noopener">${escapeHtml(t("news.release.more"))} ↗</a>`
+      ? `<a class="news-link" href="${escapeHtml(item.link)}" target="_blank" rel="noopener">${escapeHtml(t("news.release.more"))} ↗</a>`
+      : "";
+    const downloads = Array.isArray(item.downloads) && item.downloads.length
+      ? `<div class="news-downloads">${item.downloads.map(download => `<a class="btn btn-quiet" href="${escapeHtml(download.url)}" target="_blank" rel="noopener">${escapeHtml(pickLocalized(download.label) || "Download")} ↗</a>`).join("")}</div>`
       : "";
     const image = item.image
       ? `<div class="news-media"><img src="${escapeHtml(item.image)}" alt="${title}" loading="lazy" decoding="async" onerror="this.parentElement.remove()"></div>`
@@ -936,6 +939,7 @@ function renderNews() {
           <h3 class="news-title">${title}</h3>
           <div class="news-text">${text}</div>
           ${link}
+          ${downloads}
         </div>
       </article>`;
   }).join("");
@@ -955,7 +959,7 @@ async function loadStats() {
   const panel = document.getElementById("growthPanel");
   try {
     STATS = await fetchJson(STATS_URL);
-    if(STATS?.totals && STATS?.series){STATS.totals.releases=Math.max(3,STATS.totals.releases||0);STATS.totals.plannedGames=2;const month="2026-11-01";const releases=STATS.series.releases;if(Array.isArray(releases)){const p=releases.find(p=>p.date===month);if(p)p.value=Math.max(3,p.value||0);else releases.push({date:month,value:3});}STATS.series.game=[{date:month,value:2}];}
+    if(STATS?.totals) STATS.totals.plannedGames = STATS.totals.plannedGames ?? 2;
   } catch (e) {
     console.warn("stats.json недоступен, график скрыт:", e);
     STATS = null;

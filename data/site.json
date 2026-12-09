@@ -124,17 +124,17 @@
       "repo": "Made-by-One/Devers-Launcher",
       "platform": "Windows / Linux* / macOS*",
       "license": "MIT",
-      "fallbackVersion": "v1.8",
-      "fallbackDownload": "https://github.com/Made-by-One/Devers-Launcher/releases",
+      "fallbackVersion": "v1.9",
+      "fallbackDownload": "https://github.com/Made-by-One/Devers-Launcher/releases/download/v1.9/Devers-Launcher-1.9-windows.zip",
       "desc": {
-        "en": "A minimal game library for local games, Steam, DVP and ZIP packages. Version 1.8 redesigns the interface with portrait covers, adaptive layout and categorized settings. Windows is established; Linux and macOS support is experimental.",
-        "ru": "Минималистичная библиотека локальных игр, Steam, DVP и ZIP. Версия 1.8 обновляет интерфейс: вертикальные обложки, адаптивная сетка и настройки по категориям. Windows — основная платформа; Linux и macOS поддерживаются экспериментально.",
-        "uk": "Мінімалістична бібліотека локальних ігор, Steam, DVP та ZIP. Версія 1.8 оновлює інтерфейс: вертикальні обкладинки, адаптивна сітка й категорії налаштувань. Linux і macOS підтримуються експериментально; Windows — основна платформа.",
-        "es": "Biblioteca minimalista de juegos locales, Steam, DVP y ZIP. La versión 1.8 incorpora portadas verticales, diseño adaptable y ajustes por categorías. Windows es la plataforma principal; Linux y macOS son experimentales.",
-        "de": "Minimalistische Bibliothek für lokale Spiele, Steam, DVP und ZIP. Version 1.8 bietet Hochformat-Cover, adaptives Layout und kategorisierte Einstellungen. Windows ist die Hauptplattform; Linux und macOS sind experimentell.",
-        "fr": "Bibliothèque minimaliste pour jeux locaux, Steam, DVP et ZIP. La version 1.8 propose des couvertures verticales, une grille adaptative et des réglages par catégorie. Windows reste la plateforme principale ; Linux et macOS sont expérimentaux.",
-        "pt": "Biblioteca minimalista de jogos locais, Steam, DVP e ZIP. A versão 1.8 traz capas verticais, layout adaptável e configurações por categoria. Windows é a plataforma principal; Linux e macOS são experimentais.",
-        "zh": "适用于本地游戏、Steam、DVP 和 ZIP 的极简游戏库。1.8 版采用竖版封面、自适应布局和分类设置。Windows 为主要平台，Linux 和 macOS 支持仍处于实验阶段。"
+        "en": "A minimal game library for local games, Steam, DVP and ZIP packages. Version 1.9 adds Android companion control through Devers Connect: browse the desktop library, manage favorites and control supported games from your phone. Windows is established; Linux and macOS support is experimental.",
+        "ru": "Минималистичная библиотека локальных игр, Steam, DVP и ZIP. Версия 1.9 добавляет управление с Android через Devers Connect: просматривайте библиотеку компьютера, управляйте избранным и поддерживаемыми играми с телефона. Windows — основная платформа; Linux и macOS поддерживаются экспериментально.",
+        "uk": "Мінімалістична бібліотека локальних ігор, Steam, DVP та ZIP. Версія 1.9 додає керування з Android через Devers Connect: переглядайте бібліотеку комп’ютера, керуйте обраним і підтримуваними іграми з телефона. Windows — основна платформа; Linux і macOS підтримуються експериментально.",
+        "es": "Una biblioteca minimalista para juegos locales, Steam, DVP y ZIP. La versión 1.9 añade control desde Android mediante Devers Connect: explora la biblioteca del PC, gestiona favoritos y controla juegos compatibles desde el móvil. Windows es la plataforma principal; Linux y macOS son experimentales.",
+        "de": "Eine minimalistische Spielebibliothek für lokale Spiele, Steam, DVP und ZIP. Version 1.9 ergänzt die Android-Steuerung über Devers Connect: Durchsuche die PC-Bibliothek, verwalte Favoriten und steuere unterstützte Spiele vom Smartphone. Windows ist die Hauptplattform; Linux und macOS sind experimentell.",
+        "fr": "Une bibliothèque minimaliste pour les jeux locaux, Steam, DVP et ZIP. La version 1.9 ajoute le contrôle depuis Android via Devers Connect : parcourez la bibliothèque du PC, gérez les favoris et contrôlez les jeux compatibles depuis votre téléphone. Windows est la plateforme principale ; Linux et macOS restent expérimentaux.",
+        "pt": "Uma biblioteca minimalista para jogos locais, Steam, DVP e ZIP. A versão 1.9 adiciona controle pelo Android via Devers Connect: navegue pela biblioteca do PC, gerencie favoritos e controle jogos compatíveis pelo celular. Windows é a plataforma principal; Linux e macOS são experimentais.",
+        "zh": "一款适用于本地游戏、Steam、DVP 和 ZIP 的极简游戏库。1.9 版通过 Devers Connect 增加 Android 手机控制：浏览电脑游戏库、管理收藏，并从手机控制受支持的游戏。Windows 为主要平台，Linux 和 macOS 支持仍属实验性质。"
       },
       "features": {
         "en": [
@@ -145,7 +145,8 @@
           "Command palette",
           "Favorites & playtime",
           "Built-in browser",
-          "Auto-cleanup"
+          "Auto-cleanup",
+          "Android companion app"
         ],
         "ru": [
           "Steam и локальные игры",
@@ -155,7 +156,8 @@
           "Палитра команд",
           "Избранное и время игры",
           "Встроенный браузер",
-          "Автоочистка"
+          "Автоочистка",
+          "Управление с Android"
         ],
         "uk": [
           "Steam і локальні ігри",
@@ -165,7 +167,8 @@
           "Палітра команд",
           "Обране й час гри",
           "Вбудований браузер",
-          "Автоочищення"
+          "Автоочищення",
+          "Керування з Android"
         ],
         "es": [
           "Steam y juegos locales",
@@ -175,7 +178,8 @@
           "Paleta de comandos",
           "Favoritos y tiempo de juego",
           "Navegador integrado",
-          "Limpieza automática"
+          "Limpieza automática",
+          "Control desde Android"
         ],
         "de": [
           "Steam & lokale Spiele",
@@ -185,7 +189,8 @@
           "Befehlspalette",
           "Favoriten & Spielzeit",
           "Integrierter Browser",
-          "Auto-Aufräumen"
+          "Auto-Aufräumen",
+          "Steuerung per Android"
         ],
         "fr": [
           "Steam et jeux locaux",
@@ -195,7 +200,8 @@
           "Palette de commandes",
           "Favoris et temps de jeu",
           "Navigateur intégré",
-          "Nettoyage automatique"
+          "Nettoyage automatique",
+          "Contrôle depuis Android"
         ],
         "pt": [
           "Steam e jogos locais",
@@ -205,7 +211,8 @@
           "Paleta de comandos",
           "Favoritos e tempo de jogo",
           "Navegador integrado",
-          "Limpeza automática"
+          "Limpeza automática",
+          "Controle pelo Android"
         ],
         "zh": [
           "Steam 与本地游戏",
@@ -215,7 +222,8 @@
           "命令面板",
           "收藏与游玩时间",
           "内置浏览器",
-          "自动清理"
+          "自动清理",
+          "Android 手机控制"
         ]
       },
       "download": {
@@ -228,7 +236,121 @@
         "pt": "Versões GitHub",
         "zh": "GitHub 发行版"
       },
-      "projectVersion": "v1.8"
+      "projectVersion": "v1.9",
+      "assetPattern": "Windows"
+    },
+    {
+      "id": "connect",
+      "name": "Devers Connect",
+      "repo": "Made-by-One/Devers-Connect",
+      "platform": "Android 8.0+",
+      "license": "MIT",
+      "assetPattern": "APK",
+      "fallbackVersion": "v1.0.0",
+      "fallbackDownload": "https://github.com/Made-by-One/Devers-Connect/releases/download/v1.0.0/Devers-Connect-1.0.0.apk",
+      "projectVersion": "v1.0.0",
+      "desc": {
+        "en": "The Android companion for Devers Launcher 1.9. Pair over your local network, browse and search your desktop game library, manage favorites, launch or stop supported games and follow operations from your phone.",
+        "ru": "Мобильное приложение-компаньон для Devers Launcher 1.9. Подключайте телефон к компьютеру по локальной сети, просматривайте и ищите игры, управляйте избранным, запускайте и останавливайте поддерживаемые игры и следите за операциями.",
+        "uk": "Мобільний застосунок-компаньйон для Devers Launcher 1.9. Підключайте телефон до комп’ютера через локальну мережу, переглядайте й шукайте ігри, керуйте обраним, запускайте та зупиняйте підтримувані ігри й стежте за операціями.",
+        "es": "La aplicación complementaria de Android para Devers Launcher 1.9. Conéctate por la red local, explora y busca la biblioteca de juegos del PC, gestiona favoritos, inicia o detén juegos compatibles y sigue las operaciones desde el móvil.",
+        "de": "Die Android-Begleit-App für Devers Launcher 1.9. Verbinde dich über das lokale Netzwerk, durchsuche die PC-Spielebibliothek, verwalte Favoriten, starte oder stoppe unterstützte Spiele und verfolge Vorgänge auf dem Smartphone.",
+        "fr": "L’application Android compagnon de Devers Launcher 1.9. Connectez-vous via le réseau local, parcourez et recherchez la bibliothèque de jeux du PC, gérez les favoris, lancez ou arrêtez les jeux compatibles et suivez les opérations depuis votre téléphone.",
+        "pt": "O aplicativo complementar Android do Devers Launcher 1.9. Conecte-se pela rede local, navegue e pesquise a biblioteca de jogos do PC, gerencie favoritos, inicie ou pare jogos compatíveis e acompanhe operações pelo celular.",
+        "zh": "Devers Launcher 1.9 的 Android 配套应用。通过局域网连接电脑，浏览和搜索游戏库、管理收藏、启动或停止受支持的游戏，并在手机上查看操作状态。"
+      },
+      "features": {
+        "en": [
+          "QR pairing & desktop approval",
+          "HTTPS certificate pinning",
+          "Browse and search library",
+          "Favorites & game controls",
+          "Operation progress & cancellation",
+          "Optional Android notifications",
+          "Eight languages",
+          "MIT license"
+        ],
+        "ru": [
+          "Подключение по QR и подтверждение на ПК",
+          "Проверка TLS-сертификата",
+          "Просмотр и поиск библиотеки",
+          "Избранное и управление играми",
+          "Статус и отмена операций",
+          "Уведомления Android по желанию",
+          "8 языков",
+          "Лицензия MIT"
+        ],
+        "uk": [
+          "З’єднання за QR і підтвердження на ПК",
+          "Перевірка TLS-сертифіката",
+          "Перегляд і пошук бібліотеки",
+          "Обране та керування іграми",
+          "Стан і скасування операцій",
+          "Сповіщення Android за бажанням",
+          "8 мов",
+          "Ліцензія MIT"
+        ],
+        "es": [
+          "Emparejamiento QR y aprobación en PC",
+          "Verificación de certificado HTTPS",
+          "Explorar y buscar la biblioteca",
+          "Favoritos y controles de juegos",
+          "Progreso y cancelación de operaciones",
+          "Notificaciones Android opcionales",
+          "Ocho idiomas",
+          "Licencia MIT"
+        ],
+        "de": [
+          "QR-Kopplung und PC-Freigabe",
+          "HTTPS-Zertifikatsprüfung",
+          "Bibliothek durchsuchen",
+          "Favoriten und Spielsteuerung",
+          "Vorgangsfortschritt und Abbruch",
+          "Optionale Android-Benachrichtigungen",
+          "Acht Sprachen",
+          "MIT-Lizenz"
+        ],
+        "fr": [
+          "Appairage QR et validation sur PC",
+          "Vérification du certificat HTTPS",
+          "Parcourir et rechercher la bibliothèque",
+          "Favoris et commandes de jeu",
+          "Progression et annulation des opérations",
+          "Notifications Android facultatives",
+          "Huit langues",
+          "Licence MIT"
+        ],
+        "pt": [
+          "Pareamento por QR e aprovação no PC",
+          "Verificação do certificado HTTPS",
+          "Navegar e pesquisar a biblioteca",
+          "Favoritos e controles de jogos",
+          "Progresso e cancelamento de operações",
+          "Notificações Android opcionais",
+          "Oito idiomas",
+          "Licença MIT"
+        ],
+        "zh": [
+          "二维码配对与电脑端批准",
+          "HTTPS 证书指纹校验",
+          "浏览和搜索游戏库",
+          "收藏与游戏控制",
+          "操作进度与取消",
+          "可选 Android 通知",
+          "支持八种语言",
+          "MIT 许可证"
+        ]
+      },
+      "download": {
+        "en": "⬇ Download Android APK",
+        "ru": "⬇ Скачать APK для Android",
+        "uk": "⬇ Завантажити APK для Android",
+        "es": "⬇ Descargar APK para Android",
+        "de": "⬇ Android-APK herunterladen",
+        "fr": "⬇ Télécharger l’APK Android",
+        "pt": "⬇ Baixar APK para Android",
+        "zh": "⬇ 下载 Android APK"
+      }
     },
     {
       "id": "packer",

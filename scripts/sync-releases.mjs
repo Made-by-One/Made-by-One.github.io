@@ -9,7 +9,7 @@
  *   1. Читает продукты из data/site.json
  *   2. Запрашивает последний релиз, включая беты для продуктов с includePrereleases
  *   3. Для бета-релизов с несколькими сборками сохраняет ссылку на страницу релиза.
- *      Для остальных продуктов выбирает .zip-архив по assetPattern.
+ *      Для остальных продуктов выбирает ZIP, TAR.GZ или APK по assetPattern.
  *   4. Записывает data/releases.json
  *
  * Если GitHub API недоступен для какого-то продукта — сохраняется
@@ -39,9 +39,9 @@ const headers = {
 };
 
 function pickAsset(assets = [], pattern = 'Windows') {
-  const zips = assets.filter((a) => /\.zip$/i.test(a.name || ''));
-  const hit = zips.find((a) => (a.name || '').toLowerCase().includes(pattern.toLowerCase()));
-  return hit || zips[0] || null;
+  const downloads = assets.filter((a) => /\.(?:zip|apk|tar\.gz)$/i.test(a.name || ''));
+  const hit = downloads.find((a) => (a.name || '').toLowerCase().includes(pattern.toLowerCase()));
+  return hit || downloads[0] || null;
 }
 
 const out = { generatedAt: new Date().toISOString(), products: {} };

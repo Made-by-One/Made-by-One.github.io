@@ -1,5 +1,153 @@
 [
   {
+    "date": "2026-12-09",
+    "tag": {
+      "en": "Release",
+      "ru": "Релиз",
+      "uk": "Реліз",
+      "es": "Lanzamiento",
+      "de": "Veröffentlichung",
+      "fr": "Sortie",
+      "pt": "Lançamento",
+      "zh": "正式发布"
+    },
+    "title": {
+      "en": "Devers Connect 1.0.0 — control Devers Launcher from your phone",
+      "ru": "Devers Connect 1.0.0 — управляйте Devers Launcher с телефона",
+      "uk": "Devers Connect 1.0.0 — керуйте Devers Launcher з телефона",
+      "es": "Devers Connect 1.0.0 — controla Devers Launcher desde tu móvil",
+      "de": "Devers Connect 1.0.0 — Devers Launcher per Smartphone steuern",
+      "fr": "Devers Connect 1.0.0 — contrôlez Devers Launcher depuis votre téléphone",
+      "pt": "Devers Connect 1.0.0 — controle o Devers Launcher pelo celular",
+      "zh": "Devers Connect 1.0.0 — 用手机控制 Devers Launcher"
+    },
+    "text": {
+      "en": "Devers Connect 1.0.0 is here. Pair an Android phone with Devers Launcher 1.9 using a QR code and desktop approval, then browse and search the PC library, manage favorites, launch or stop supported games and follow operations from your phone. The connection uses HTTPS with certificate fingerprint pinning and is designed for your local network.",
+      "ru": "Devers Connect 1.0.0 уже доступен. Подключите Android к Devers Launcher 1.9 по QR-коду и подтвердите сопряжение на компьютере. Теперь с телефона можно просматривать и искать библиотеку ПК, управлять избранным, запускать и останавливать поддерживаемые игры и следить за операциями. Соединение защищено HTTPS и проверкой отпечатка сертификата; приложение рассчитано на локальную сеть.",
+      "uk": "Devers Connect 1.0.0 уже доступний. Підключіть Android до Devers Launcher 1.9 за QR-кодом і підтвердьте сполучення на комп’ютері. Тепер із телефона можна переглядати й шукати бібліотеку ПК, керувати обраним, запускати й зупиняти підтримувані ігри та стежити за операціями. З’єднання захищене HTTPS і перевіркою відбитка сертифіката; застосунок призначений для локальної мережі.",
+      "es": "Devers Connect 1.0.0 ya está disponible. Vincula un teléfono Android con Devers Launcher 1.9 mediante un código QR y la aprobación en el escritorio. Desde el móvil puedes explorar y buscar la biblioteca del PC, gestionar favoritos, iniciar o detener juegos compatibles y seguir las operaciones. La conexión usa HTTPS con verificación de huella del certificado y está pensada para la red local.",
+      "de": "Devers Connect 1.0.0 ist da. Verbinde ein Android-Smartphone per QR-Code und Freigabe am Desktop mit Devers Launcher 1.9. Durchsuche die PC-Bibliothek, verwalte Favoriten, starte oder stoppe unterstützte Spiele und verfolge Vorgänge direkt vom Smartphone. Die Verbindung nutzt HTTPS mit Zertifikats-Fingerabdruckprüfung und ist für das lokale Netzwerk ausgelegt.",
+      "fr": "Devers Connect 1.0.0 est disponible. Associez un téléphone Android à Devers Launcher 1.9 avec un QR code et une validation sur le PC. Parcourez et recherchez la bibliothèque du PC, gérez les favoris, lancez ou arrêtez les jeux compatibles et suivez les opérations depuis votre téléphone. La connexion utilise HTTPS avec vérification de l’empreinte du certificat et fonctionne sur le réseau local.",
+      "pt": "Devers Connect 1.0.0 chegou. Conecte um celular Android ao Devers Launcher 1.9 usando um QR code e a aprovação no computador. Navegue e pesquise a biblioteca do PC, gerencie favoritos, inicie ou pare jogos compatíveis e acompanhe operações pelo celular. A conexão usa HTTPS com verificação da impressão digital do certificado e foi projetada para a rede local.",
+      "zh": "Devers Connect 1.0.0 现已发布。通过二维码和电脑端批准，将 Android 手机与 Devers Launcher 1.9 配对。随后即可在手机上浏览和搜索电脑游戏库、管理收藏、启动或停止受支持的游戏并查看操作状态。连接使用 HTTPS 和证书指纹校验，专为局域网设计。"
+    },
+    "products": [
+      "connect",
+      "launcher"
+    ],
+    "link": "https://github.com/Made-by-One/Devers-Connect/releases/tag/v1.0.0",
+    "image": "./data/news/connect.svg",
+    "categories": [
+      "software"
+    ],
+    "downloads": [
+      {
+        "label": {
+          "en": "Devers Connect 1.0.0 — Android APK",
+          "ru": "Devers Connect 1.0.0 — APK для Android",
+          "uk": "Devers Connect 1.0.0 — APK для Android",
+          "es": "Devers Connect 1.0.0 — APK para Android",
+          "de": "Devers Connect 1.0.0 — Android-APK",
+          "fr": "Devers Connect 1.0.0 — APK Android",
+          "pt": "Devers Connect 1.0.0 — APK Android",
+          "zh": "Devers Connect 1.0.0 — Android APK"
+        },
+        "url": "https://github.com/Made-by-One/Devers-Connect/releases/download/v1.0.0/Devers-Connect-1.0.0.apk"
+      },
+      {
+        "label": {
+          "en": "Devers Launcher 1.9 — Windows",
+          "ru": "Devers Launcher 1.9 — Windows",
+          "uk": "Devers Launcher 1.9 — Windows",
+          "es": "Devers Launcher 1.9 — Windows",
+          "de": "Devers Launcher 1.9 — Windows",
+          "fr": "Devers Launcher 1.9 — Windows",
+          "pt": "Devers Launcher 1.9 — Windows",
+          "zh": "Devers Launcher 1.9 — Windows"
+        },
+        "url": "https://github.com/Made-by-One/Devers-Launcher/releases/download/v1.9/Devers-Launcher-1.9-windows.zip"
+      },
+      {
+        "label": {
+          "en": "Devers Launcher 1.9 — Linux",
+          "ru": "Devers Launcher 1.9 — Linux",
+          "uk": "Devers Launcher 1.9 — Linux",
+          "es": "Devers Launcher 1.9 — Linux",
+          "de": "Devers Launcher 1.9 — Linux",
+          "fr": "Devers Launcher 1.9 — Linux",
+          "pt": "Devers Launcher 1.9 — Linux",
+          "zh": "Devers Launcher 1.9 — Linux"
+        },
+        "url": "https://github.com/Made-by-One/Devers-Launcher/releases/download/v1.9/Devers-Launcher-1.9-linux.tar.gz"
+      },
+      {
+        "label": {
+          "en": "Devers Launcher 1.9 — macOS (unsigned)",
+          "ru": "Devers Launcher 1.9 — macOS (без подписи)",
+          "uk": "Devers Launcher 1.9 — macOS (без підпису)",
+          "es": "Devers Launcher 1.9 — macOS (sin firma)",
+          "de": "Devers Launcher 1.9 — macOS (unsigniert)",
+          "fr": "Devers Launcher 1.9 — macOS (non signé)",
+          "pt": "Devers Launcher 1.9 — macOS (sem assinatura)",
+          "zh": "Devers Launcher 1.9 — macOS（未签名）"
+        },
+        "url": "https://github.com/Made-by-One/Devers-Launcher/releases/download/v1.9/Devers-Launcher-1.9-macos.zip"
+      },
+      {
+        "label": {
+          "en": "Devers Connect — SHA-256 checksum",
+          "ru": "Devers Connect — контрольная сумма SHA-256",
+          "uk": "Devers Connect — контрольна сума SHA-256",
+          "es": "Devers Connect — suma SHA-256",
+          "de": "Devers Connect — SHA-256-Prüfsumme",
+          "fr": "Devers Connect — somme SHA-256",
+          "pt": "Devers Connect — checksum SHA-256",
+          "zh": "Devers Connect — SHA-256 校验和"
+        },
+        "url": "https://github.com/Made-by-One/Devers-Connect/releases/download/v1.0.0/SHA256SUMS.txt"
+      },
+      {
+        "label": {
+          "en": "Devers Launcher 1.9 — SHA-256 checksums",
+          "ru": "Devers Launcher 1.9 — контрольные суммы SHA-256",
+          "uk": "Devers Launcher 1.9 — контрольні суми SHA-256",
+          "es": "Devers Launcher 1.9 — sumas SHA-256",
+          "de": "Devers Launcher 1.9 — SHA-256-Prüfsummen",
+          "fr": "Devers Launcher 1.9 — sommes SHA-256",
+          "pt": "Devers Launcher 1.9 — checksums SHA-256",
+          "zh": "Devers Launcher 1.9 — SHA-256 校验和"
+        },
+        "url": "https://github.com/Made-by-One/Devers-Launcher/releases/download/v1.9/SHA256SUMS.txt"
+      },
+      {
+        "label": {
+          "en": "Devers Connect — release notes",
+          "ru": "Devers Connect — описание релиза",
+          "uk": "Devers Connect — примітки до релізу",
+          "es": "Devers Connect — notas de la versión",
+          "de": "Devers Connect — Versionshinweise",
+          "fr": "Devers Connect — notes de version",
+          "pt": "Devers Connect — notas da versão",
+          "zh": "Devers Connect — 发行说明"
+        },
+        "url": "https://github.com/Made-by-One/Devers-Connect/releases/tag/v1.0.0"
+      },
+      {
+        "label": {
+          "en": "Devers Launcher 1.9 — release notes",
+          "ru": "Devers Launcher 1.9 — описание релиза",
+          "uk": "Devers Launcher 1.9 — примітки до релізу",
+          "es": "Devers Launcher 1.9 — notas de la versión",
+          "de": "Devers Launcher 1.9 — Versionshinweise",
+          "fr": "Devers Launcher 1.9 — notes de version",
+          "pt": "Devers Launcher 1.9 — notas da versão",
+          "zh": "Devers Launcher 1.9 — 发行说明"
+        },
+        "url": "https://github.com/Made-by-One/Devers-Launcher/releases/tag/v1.9"
+      }
+    ]
+  },
+  {
     "date": "2026-12-05",
     "tag": {
       "en": "Devlog",

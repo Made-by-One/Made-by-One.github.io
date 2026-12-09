@@ -2,7 +2,7 @@ import os,json,datetime,urllib.request
 from pathlib import Path
 now=datetime.datetime.now(datetime.timezone.utc)
 start=(now-datetime.timedelta(days=364)).date()
-repos=["Made-by-One/Made-by-One.github.io","Made-by-One/Devers-Workmods","Made-by-One/Devers-Launcher","Made-by-One/Devers-Packer"]
+repos=["Made-by-One/Made-by-One.github.io","Made-by-One/Devers-Workmods","Made-by-One/Devers-Launcher","Made-by-One/Devers-Packer","Made-by-One/Devers-Connect"]
 results={}
 for repo in repos:
     counts={}
