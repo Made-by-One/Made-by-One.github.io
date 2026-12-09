@@ -246,9 +246,9 @@
       "platform": "Android 8.0+",
       "license": "MIT",
       "assetPattern": "APK",
-      "fallbackVersion": "v1.0.0",
-      "fallbackDownload": "https://github.com/Made-by-One/Devers-Connect/releases/download/v1.0.0/Devers-Connect-1.0.0.apk",
-      "projectVersion": "v1.0.0",
+      "fallbackVersion": "v1.0.1",
+      "fallbackDownload": "https://github.com/Made-by-One/Devers-Connect/releases/download/v1.0.1/Devers-Connect-1.0.1.apk",
+      "projectVersion": "v1.0.1",
       "desc": {
         "en": "The Android companion for Devers Launcher 1.9. Pair over your local network, browse and search your desktop game library, manage favorites, launch or stop supported games and follow operations from your phone.",
         "ru": "Мобильное приложение-компаньон для Devers Launcher 1.9. Подключайте телефон к компьютеру по локальной сети, просматривайте и ищите игры, управляйте избранным, запускайте и останавливайте поддерживаемые игры и следите за операциями.",
