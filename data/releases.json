@@ -1,14 +1,32 @@
 {
-  "generatedAt": "2026-11-23T08:10:43.531Z",
+  "generatedAt": "2026-12-09T12:36:47.168Z",
   "products": {
+    "workmods": {
+      "repo": "Made-by-One/Devers-Workmods",
+      "version": "v1.4b",
+      "name": "Workmods 1.4b — public beta",
+      "publishedAt": "2026-12-01T15:15:09Z",
+      "htmlUrl": "https://github.com/Made-by-One/Devers-Workmods/releases/tag/v1.4b",
+      "downloadUrl": "https://github.com/Made-by-One/Devers-Workmods/releases/tag/v1.4b",
+      "assetName": null
+    },
     "launcher": {
       "repo": "Made-by-One/Devers-Launcher",
-      "version": "v1.6",
-      "name": "Devers Launcher v1.6",
-      "publishedAt": "2026-11-07T20:29:43Z",
-      "htmlUrl": "https://github.com/Made-by-One/Devers-Launcher/releases/tag/v1.6",
-      "downloadUrl": "https://github.com/Made-by-One/Devers-Launcher/releases/download/v1.6/Devers-Launcher-Windows-v1.6.zip",
-      "assetName": "Devers-Launcher-Windows-v1.6.zip"
+      "version": "v1.9",
+      "name": "Devers Launcher 1.9",
+      "publishedAt": "2026-12-09T11:54:25Z",
+      "htmlUrl": "https://github.com/Made-by-One/Devers-Launcher/releases/tag/v1.9",
+      "downloadUrl": "https://github.com/Made-by-One/Devers-Launcher/releases/download/v1.9/Devers-Launcher-1.9-windows.zip",
+      "assetName": "Devers-Launcher-1.9-windows.zip"
+    },
+    "connect": {
+      "repo": "Made-by-One/Devers-Connect",
+      "version": "v1.0.0",
+      "name": "Devers Connect 1.0.0",
+      "publishedAt": "2026-12-09T12:32:26Z",
+      "htmlUrl": "https://github.com/Made-by-One/Devers-Connect/releases/tag/v1.0.0",
+      "downloadUrl": "https://github.com/Made-by-One/Devers-Connect/releases/download/v1.0.0/Devers-Connect-1.0.0.apk",
+      "assetName": "Devers-Connect-1.0.0.apk"
     },
     "packer": {
       "repo": "Made-by-One/Devers-Packer",
@@ -18,15 +36,6 @@
       "htmlUrl": "https://github.com/Made-by-One/Devers-Packer/releases/tag/v1.1",
       "downloadUrl": "https://github.com/Made-by-One/Devers-Packer/releases/download/v1.1/Devers-Packer-Windows-v1.1.zip",
       "assetName": "Devers-Packer-Windows-v1.1.zip"
-    },
-    "workmods": {
-      "repo": "Made-by-One/Devers-Workmods",
-      "version": "v1.3b",
-      "name": "Workmods 1.3b — public beta",
-      "publishedAt": "2026-11-23T08:06:28Z",
-      "htmlUrl": "https://github.com/Made-by-One/Devers-Workmods/releases/tag/v1.3b",
-      "downloadUrl": "https://github.com/Made-by-One/Devers-Workmods/releases/tag/v1.3b",
-      "assetName": null
     }
   }
 }
