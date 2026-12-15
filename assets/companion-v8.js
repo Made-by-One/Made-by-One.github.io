@@ -35,6 +35,7 @@ const eyes=eyeSpec.map((e,k)=>{
 // The head is the main tracking motion. Eyes provide only a small local correction.
 const MAX_YAW=14*Math.PI/180, MAX_PITCH=9*Math.PI/180;
 let maskState='',gazeX=0,gazeY=0,lookX=0,lookY=0,secondBlink=-99;
+let routeAt=-99, lastPage=null, pointerPresent=false, inView=true, lastHello=-99;
 function eyePose(){
  const a=time-squintAt;
  let happy=0;
@@ -119,18 +120,25 @@ return {name:'canvas',resize,draw(bob){colors();draw(bob)}};}
 let renderer;try{renderer=gpu()}catch(e){console.warn('WebGL fallback',e)}
 if(!renderer){const fresh=canvas.cloneNode();canvas.replaceWith(fresh);canvas=fresh;renderer=cpu()}
 canvas.dataset.renderer=renderer.name;
-function draw(){eyeTexture(eyePose());renderer.draw(motion.matches?0:Math.sin(time*1.45)*1.6*W/440)}
-function resize(){const r=canvas.getBoundingClientRect();const n=Math.max(64,Math.min(renderer.name==='webgl'?208:144,Math.round(r.width*Math.min(devicePixelRatio||1,2))));if(n!==W){W=n;canvas.width=canvas.height=W;renderer.resize()}draw()}
+function draw(){if(!W)return;eyeTexture(eyePose());renderer.draw(motion.matches?0:Math.sin(time*1.65)*W*.012)}
+function resize(){const r=canvas.getBoundingClientRect();if(r.width<1)return;const n=Math.max(64,Math.min(renderer.name==='webgl'?360:240,Math.round(r.width*Math.min(devicePixelRatio||1,2))));if(n!==W){W=n;canvas.width=canvas.height=W;renderer.resize()}draw()}
 let raf=0,last=0,painted=0,blinkI=0;const periods=[3.7,4.6,3.3,5.1,4.2];
 function frame(now){
- raf=0;if(document.hidden)return;
+ raf=0;if(document.hidden||!inView)return;
  const dt=last?Math.min(.10,(now-last)/1000):0;last=now;time+=dt;
  if(!motion.matches){
   if(time>=nextBlink){blinkAt=time;nextBlink=time+periods[blinkI++%periods.length];if(blinkI%4===0)secondBlink=time+.39;}
   if(secondBlink>0&&time>=secondBlink){blinkAt=time;secondBlink=-99;}
   // Exponential interpolation is monotonic, with no spring overshoot.
   const f=1-Math.exp(-dt*5.8),g=1-Math.exp(-dt*13);
-  yaw+=(ty-yaw)*f;pitch+=(tp-pitch)*f;
+  // The same head geometry follows the cursor, with a tiny idle tilt and a single greeting nod.
+  const a=time-routeAt;
+  const nod=a>=0&&a<.84 ? Math.sin(Math.PI*a/.84)*Math.sin(Math.PI*a/.84)*.045 : 0;
+  const idleYaw=pointerPresent?0:Math.sin(time*.66)*.027;
+  const idlePitch=pointerPresent?0:Math.sin(time*.85)*.018;
+  const targetYaw=clamp(ty+idleYaw,-MAX_YAW,MAX_YAW);
+  const targetPitch=clamp(tp+idlePitch-nod,-MAX_PITCH,MAX_PITCH);
+  yaw+=(targetYaw-yaw)*f;pitch+=(targetPitch-pitch)*f;
   // Eyes catch the target first, then settle as the head catches up.
   // Both eyes share the same displacement; no widening or independent wobble.
   const gx=clamp(lookX*.40+(ty-yaw)/MAX_YAW*.60,-1,1);
@@ -142,12 +150,17 @@ function frame(now){
  const interval=renderer.name==='webgl'?32:45;if(now-painted>=interval){draw();painted=now;}
  if(!motion.matches||time-squintAt<1.15){raf=requestAnimationFrame(frame)}else{draw();last=0;}
 }
-function start(){if(!raf&&!document.hidden){last=0;raf=requestAnimationFrame(frame)}}
+function start(){if(!raf&&!document.hidden&&inView){last=0;raf=requestAnimationFrame(frame)}}
 function stop(){if(raf)cancelAnimationFrame(raf);raf=0;last=0}
 function squint(){squintAt=time;blinkAt=secondBlink=-99;nextBlink=time+3.4;start()}
-canvas.addEventListener('click',squint);canvas.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();squint()}});
+canvas.addEventListener('click',squint);
+canvas.addEventListener('pointerenter',e=>{
+ if(e.pointerType==='touch'||motion.matches||time-lastHello<3||time-squintAt<1.12||time-blinkAt<.4)return;
+ lastHello=time;blinkAt=time;secondBlink=-99;nextBlink=time+3.8;
+});canvas.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();squint()}});
 window.addEventListener('pointermove',e=>{
  if(motion.matches||e.pointerType==='touch')return;
+ pointerPresent=true;
  const r=canvas.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
  // Normalize to the available screen space rather than snapping at the model edge.
  const dx=e.clientX-cx,dy=e.clientY-cy;
@@ -157,8 +170,44 @@ window.addEventListener('pointermove',e=>{
  // The renderer uses +Y down; positive pitch lifts the face.
  tp=-lookY*MAX_PITCH;
 },{passive:true});
-function resetLook(){ty=tp=lookX=lookY=0;}
+function resetLook(){pointerPresent=false;ty=tp=lookX=lookY=0;}
 document.documentElement.addEventListener('pointerleave',resetLook);window.addEventListener('blur',resetLook);
-const syncTheme=()=>{dark=isDark();draw()};theme.addEventListener('change',syncTheme);new MutationObserver(syncTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});motion.addEventListener('change',()=>{if(motion.matches){resetLook();yaw=pitch=gazeX=gazeY=0;blinkAt=secondBlink=squintAt=-99;stop();draw()}else start()});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else if(!motion.matches||time-squintAt<1.15)start()});new ResizeObserver(resize).observe(canvas);resize();if(!motion.matches)start();
+const syncTheme=()=>{dark=isDark();draw()};theme.addEventListener('change',syncTheme);new MutationObserver(syncTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});motion.addEventListener('change',()=>{if(motion.matches){resetLook();yaw=pitch=gazeX=gazeY=0;blinkAt=secondBlink=squintAt=-99;stop();draw()}else start()});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else if(!motion.matches||time-squintAt<1.15)start()});
+// Move the one existing canvas, never create a second renderer.
+// Every section reserves its own space so the companion cannot cover links or cards.
+const pages=[...document.querySelectorAll('main .page')];
+function placeCompanion(){
+ const page=pages.find(p=>!p.classList.contains('hidden'));
+ if(!page||page===lastPage)return;
+ let slot;
+ if(page.id==='page-home')slot=page.querySelector('.mbo-companion-home-slot');
+ else {
+  const head=page.querySelector(':scope > .page-head');
+  if(head){
+   head.classList.add('mbo-companion-page-head');
+   slot=head.querySelector('.mbo-companion-page-slot');
+   if(!slot){slot=document.createElement('div');slot.className='mbo-companion-page-slot';head.append(slot);}
+  } else {
+   slot=page.querySelector(':scope > .mbo-companion-detail-slot');
+   if(!slot){slot=document.createElement('div');slot.className='mbo-companion-detail-slot';page.prepend(slot);}
+  }
+ }
+ if(!slot)return;
+ if(canvas.parentElement!==slot)slot.append(canvas);
+ if(lastPage&&!motion.matches){routeAt=time;resetLook();if(time-squintAt>=1.12){blinkAt=time+.12;secondBlink=-99;nextBlink=time+3.6;}}
+ lastPage=page;
+ requestAnimationFrame(resize);
+}
+const pageObserver=new MutationObserver(placeCompanion);
+pages.forEach(page=>pageObserver.observe(page,{attributes:true,attributeFilter:['class']}));
+placeCompanion();
+new ResizeObserver(resize).observe(canvas);
+if('IntersectionObserver' in window){
+ new IntersectionObserver(([entry])=>{
+  inView=entry.isIntersecting;
+  if(!inView)stop();else {resize();if(!motion.matches||time-squintAt<1.15)start();}
+ },{threshold:0}).observe(canvas);
+}
+resize();if(!motion.matches)start();
 
 })();
