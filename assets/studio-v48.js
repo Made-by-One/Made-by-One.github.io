@@ -204,7 +204,7 @@ const THEME_OPTIONS = [
 
 function getThemePref() {
   const saved = localStorage.getItem(THEME_KEY);
-  return THEME_OPTIONS.some(([key]) => key === saved) ? saved : "system";
+  return THEME_OPTIONS.some(([key]) => key === saved) ? saved : "light";
 }
 
 function systemTheme() {
