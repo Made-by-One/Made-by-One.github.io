@@ -171,6 +171,29 @@ html body :is(#themeMenu,#langMenu) button.lang-item.active::after {content:"✓
 </style>
 <link rel="stylesheet" href="./assets/spatial-motion-v1.css?v=2">
 <link rel="stylesheet" href="./assets/studio-exhibit-v1.css?v=3">
+<style>/* Quick navigation: a temporary, focused action surface. */
+#mbo-quick-toggle{display:grid;place-items:center;flex:none;width:36px;height:36px;border:1px solid var(--line-strong);background:var(--surface);color:var(--fg);border-radius:50%!important;cursor:pointer;font-size:19px;line-height:1;transition:transform .28s}
+#mbo-quick-toggle[aria-expanded=true]{transform:rotate(45deg)}
+#mbo-quick-dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:var(--fg);overflow:auto;overscroll-behavior:contain}
+#mbo-quick-dialog::backdrop{background:rgba(0,0,0,.24);backdrop-filter:blur(10px);animation:mbo-quick-fade .24s both}
+html[data-theme=light] #mbo-quick-dialog::backdrop{background:rgba(255,255,255,.25)}
+#mbo-quick-panel{width:min(650px,calc(100% - 32px));margin:clamp(72px,13vh,130px) auto 24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#mbo-quick-close{grid-column:1/-1;justify-self:center;width:40px;height:40px;border:0;border-radius:50%!important;background:var(--fg);color:var(--bg);font-size:23px;cursor:pointer;margin-bottom:12px;animation:mbo-quick-pop .25s both}
+#mbo-quick-panel .mbo-quick-tile{min-width:0;min-height:130px;aspect-ratio: .95;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;padding:15px;border:1px solid var(--line-strong);border-radius:0!important;background:var(--surface);color:var(--fg);font:inherit;cursor:pointer;animation:mbo-quick-pop .38s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*45ms);transition:transform .2s,background .2s,color .2s}
+#mbo-quick-panel .mbo-quick-tile svg{display:block;width:21px;height:21px}
+#mbo-quick-panel .mbo-quick-tile span{font-size:15px;line-height:1.2;overflow-wrap:anywhere}
+#mbo-quick-panel .mbo-quick-tile[aria-current=page]{background:var(--fg);color:var(--bg)}
+@media(hover:hover){#mbo-quick-panel .mbo-quick-tile:hover{transform:translateY(-4px);border-color:var(--fg)}}
+#mbo-quick-panel .mbo-quick-tile:active{transform:scale(.97)}
+#mbo-quick-panel button:focus-visible,#mbo-quick-toggle:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+#mbo-quick-dialog.mbo-closing #mbo-quick-panel{animation:mbo-quick-out .18s ease both}
+#mbo-quick-dialog.mbo-closing::backdrop{animation:mbo-quick-out .18s ease both}
+@keyframes mbo-quick-pop{from{opacity:0;transform:translateY(-12px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes mbo-quick-fade{from{opacity:0}to{opacity:1}}
+@keyframes mbo-quick-out{to{opacity:0}}
+@media(max-width:600px){#mbo-quick-panel{grid-template-columns:repeat(2,minmax(0,1fr));width:min(340px,calc(100% - 32px));margin-top:64px}#mbo-quick-panel .mbo-quick-tile{min-height:105px;aspect-ratio:1.3}#mbo-quick-dialog::backdrop{backdrop-filter:blur(5px)}#mbo-quick-toggle{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){#mbo-quick-dialog *,#mbo-quick-dialog::backdrop,#mbo-quick-toggle{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <div id="mbo-boot" role="status" aria-label="Loading"><div class="mbo-boot-chip"><span class="mbo-boot-grid" aria-hidden="true"></span><span class="mbo-boot-label">Loading</span></div></div><script>(()=>{
@@ -256,7 +279,7 @@ html body :is(#themeMenu,#langMenu) button.lang-item.active::after {content:"✓
         
         <button class="nav-item" data-page="docs" onclick="switchPage('docs', this)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C8 2 4 4 3 5v14c3-2 6-2 9 0 3-2 6-2 9 0V5c-3-2-6-2-9 0v14"/></svg><span data-i18n="nav.docs">Docs</span></button></nav></div>
 
-      <div class="header-tools">
+      <div class="header-tools"><button id="mbo-quick-toggle" type="button" aria-label="Menu" aria-haspopup="dialog" aria-controls="mbo-quick-dialog" aria-expanded="false">+</button>
         <div class="theme">
           <button class="lang-btn theme-btn" id="themeBtn" type="button" aria-label="Theme" aria-haspopup="true" aria-expanded="false">
             <span class="lang-code" id="themeIcon" aria-hidden="true">◐</span>
@@ -484,5 +507,6 @@ html body :is(#themeMenu,#langMenu) button.lang-item.active::after {content:"✓
 <script src="./assets/studio-v48.js?v=6.4.16"></script>
 <script src="./assets/nebula-background-v1.js?v=1.1.1"></script>
 <script defer src="./assets/companion-v8.js?v=8"></script>
+<dialog id="mbo-quick-dialog" aria-label="Made by One"><div id="mbo-quick-panel"><button id="mbo-quick-close" type="button" aria-label="Close">×</button></div></dialog><script>(()=>{const toggle=document.getElementById('mbo-quick-toggle'),dialog=document.getElementById('mbo-quick-dialog'),panel=document.getElementById('mbo-quick-panel'),close=document.getElementById('mbo-quick-close');if(!toggle||!dialog||typeof dialog.showModal!=='function'){if(toggle)toggle.hidden=true;return;}let closing=false;const reduced=matchMedia('(prefers-reduced-motion: reduce)');function open(){if(dialog.open)return;panel.querySelectorAll('.mbo-quick-tile').forEach(n=>n.remove());document.querySelectorAll('#menuList .nav-item').forEach((nav,i)=>{const tile=document.createElement('button');tile.type='button';tile.className='mbo-quick-tile';tile.style.setProperty('--i',i);const icon=nav.querySelector('svg');if(icon)tile.append(icon.cloneNode(true));const label=document.createElement('span');label.textContent=nav.textContent.trim();tile.append(label);if(nav.classList.contains('active'))tile.setAttribute('aria-current','page');tile.addEventListener('click',()=>dismiss(()=>nav.click()));panel.append(tile)});if(typeof closeLangMenu==='function')closeLangMenu();if(typeof closeThemeMenu==='function')closeThemeMenu();dialog.showModal();toggle.setAttribute('aria-expanded','true');close.focus();}function dismiss(action){if(!dialog.open||closing)return;closing=true;dialog.classList.add('mbo-closing');setTimeout(()=>{dialog.close();dialog.classList.remove('mbo-closing');closing=false;toggle.setAttribute('aria-expanded','false');if(action)action();else toggle.focus();},reduced.matches?0:180)}toggle.addEventListener('click',open);close.addEventListener('click',()=>dismiss());dialog.addEventListener('cancel',e=>{e.preventDefault();dismiss()});dialog.addEventListener('click',e=>{if(e.target===dialog)dismiss()});})();</script>
 </body>
 </html>
