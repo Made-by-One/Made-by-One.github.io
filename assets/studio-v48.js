@@ -394,7 +394,6 @@ async function loadSiteConfig() {
     console.error("Не удалось загрузить site.json:", e);
     SITE_CONFIG = { products: [], games: [] };
   }
-  renderTerminalList();
 }
 
 async function loadReleases() {
@@ -444,15 +443,6 @@ function applyProductMeta() {
   const products = (SITE_CONFIG && SITE_CONFIG.products) || [];
   const statProducts = document.getElementById("statProducts");
   if (statProducts) statProducts.textContent = String(products.length).padStart(2, "0");
-}
-
-function renderTerminalList() {
-  const el = document.getElementById("terminalList");
-  if (!el) return;
-  const products = (SITE_CONFIG && SITE_CONFIG.products) || [];
-  el.textContent = products.length
-    ? products.map(p => "  " + p.name).join("\n")
-    : "  no products";
 }
 
 /* ============ ПРОЕКТЫ (из data/site.json) ============ */
