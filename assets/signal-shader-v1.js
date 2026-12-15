@@ -145,8 +145,8 @@
       float cloudNoise = fbm(cp * 6.8 + vec2(time * 0.025, -time * 0.018));
       cloudShape += (cloudNoise - 0.48) * 0.16;
       float cloudMask = smoothstep(-0.035, 0.075, cloudShape);
-      float cloudDots = dotGrid(p, vec2(79.0, 75.0), 0.125) * cloudMask;
-      float cloudFine = dotGrid(p + vec2(0.0015, 0.0), vec2(143.0, 136.0), 0.075) * cloudMask;
+      float cloudDots = dotGrid(p, vec2(79.0, 75.0), 0.23) * cloudMask;
+      float cloudFine = dotGrid(p + vec2(0.0015, 0.0), vec2(143.0, 136.0), 0.09) * cloudMask;
       float cloudTone = smoothstep(0.22, 0.82, cloudNoise);
       vec3 cloudColor = mix(u_accent, u_accent2, 0.26 + cloudTone * 0.55);
       float cloudVolume = cloudMask * (0.035 + 0.035 * cloudTone);
@@ -154,8 +154,8 @@
       color += cloudColor * cloudDots * (0.28 + cloudTone * 0.52);
       color += u_fg * cloudFine * 0.13;
       // Sub-pixel separation is deliberately restrained and stays inside the studio palette.
-      float fringeR = dotGrid(p + vec2(0.006, 0.0), vec2(79.0, 75.0), 0.125) * cloudMask;
-      float fringeB = dotGrid(p - vec2(0.006, 0.0), vec2(79.0, 75.0), 0.125) * cloudMask;
+      float fringeR = dotGrid(p + vec2(0.006, 0.0), vec2(79.0, 75.0), 0.23) * cloudMask;
+      float fringeB = dotGrid(p - vec2(0.006, 0.0), vec2(79.0, 75.0), 0.23) * cloudMask;
       color += vec3(u_accent2.r, u_accent.g * 0.34, u_accent2.b) * vec3(fringeR, cloudDots, fringeB) * 0.105;
       alpha = max(alpha, cloudVolume + cloudDots * 0.56 + cloudFine * 0.12);
 
@@ -180,8 +180,8 @@
       float rightFace = 1.0 - smoothstep(0.0, 0.018, rightD);
       float core = max(topFace, max(leftFace, rightFace));
 
-      float topDots = dotGrid(p, vec2(93.0, 87.0), 0.085) * topFace;
-      float sideDots = dotGrid(p, vec2(76.0, 82.0), 0.10) * max(leftFace, rightFace);
+      float topDots = dotGrid(p, vec2(93.0, 87.0), 0.20) * topFace;
+      float sideDots = dotGrid(p, vec2(76.0, 82.0), 0.20) * max(leftFace, rightFace);
       float topScan = 0.5 + 0.5 * sin(p.y * 190.0 + time * 0.7);
       float sideLines = 1.0 - smoothstep(0.035, 0.09, abs(fract((p.x + 0.94) * 38.0) - 0.5));
       float leftTexture = sideLines * leftFace * (0.18 + 0.22 * topScan);
@@ -345,6 +345,7 @@
   let last = 0;
   let raf = 0;
   let visible = true;
+  let ready = false;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function resize() {
@@ -369,6 +370,10 @@
     gl.uniform3fv(uniforms.accent2, accent2);
     gl.uniform3fv(uniforms.fg, foreground);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
+    if (!ready) {
+      ready = true;
+      host.classList.add("shader-ready");
+    }
   }
 
   function frame(now) {
