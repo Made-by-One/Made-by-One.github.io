@@ -79,7 +79,8 @@ float densityField(
     vec2 pointerVelocity,
     vec2 wakePosition,
     float wakeStrength,
-    out float bandHint
+    out float bandHint,
+    out vec2 particleSpace
 ) {
     float t = uTime;
     float depthBias = 1.0 - z;
@@ -127,6 +128,7 @@ float densityField(
     warped += wakeTangent * wakeFalloff * 0.022;
     warped -= wakeRel * wakeFalloff * 0.008;
 
+    particleSpace = warped;
     float broadNoise = fbm(warped * (3.55 + z * 0.65) + vec2(t * 0.05, -t * 0.04));
     float fineNoise = fbm(warped * (8.1 + z * 1.4) + vec2(-t * 0.12, t * 0.095));
     float microNoise = perlin(warped * (22.0 + z * 5.0) + vec2(t * 0.20, -t * 0.16));
@@ -193,6 +195,8 @@ void main() {
     float midDensity = 0.0;
     float bandHintFront = 0.0;
     float bandHintMid = 0.0;
+    vec2 frontGrid = pixel;
+    vec2 midGrid = pixel;
 
     for (int i = 0; i < VOLUME_STEPS; i++) {
         float z = float(i) / float(VOLUME_STEPS - 1);
@@ -210,20 +214,29 @@ void main() {
         sampleP += cameraShift;
 
         float bandHint = 0.0;
+        vec2 particleSpace;
         float d = densityField(
             sampleP, z, pointer * mix(1.16, 0.72, z) + vec2(-0.08*z,0.03*z) + cameraShift + pointer*(0.015*depth), pointerVelocity,
-            wakePosition * mix(1.16, 0.72, z) + vec2(-0.08*z,0.03*z) + cameraShift + pointer*(0.015*depth), uWakeStrength, bandHint
+            wakePosition * mix(1.16, 0.72, z) + vec2(-0.08*z,0.03*z) + cameraShift + pointer*(0.015*depth), uWakeStrength, bandHint, particleSpace
         );
+
+        // The lattice lives in the same moving material coordinates as the fog.
+        // Keep the original nominal pitch and use a restrained amount of local
+        // deformation to avoid folding or stretching the individual dots.
+        vec2 lattice = pixel + (cameraShift + pointer*(0.015*depth)
+            + (particleSpace-sampleP)*0.32) * uResolution.y / mix(1.16,0.72,z);
 
         float weight = mix(0.15, 0.045, z);
         accum += d * weight * (1.0 - alpha);
         alpha += d * mix(0.12, 0.045, z) * (1.0 - alpha);
 
         if (i == 1) {
+            frontGrid = lattice;
             frontDensity = d;
             bandHintFront = bandHint;
         }
         if (i == 5) {
+            midGrid = lattice;
             midDensity = d;
             bandHintMid = bandHint;
         }
@@ -236,28 +249,29 @@ void main() {
     // Stronger soft body behind the dots = more 3D volume.
     float haze = pow(volume, 1.18) * 0.28 + pow(midDensity, 1.35) * 0.10;
 
-    float dots = dotField(pixel, densityForDots);
-    float dotsFine = dotField(pixel + vec2(1.6, -0.9), densityForDots * 0.52) * 0.18;
+    float dots = dotField(frontGrid, densityForDots);
+    float dotsFine = dotField(midGrid + vec2(1.6, -0.9), densityForDots * 0.52) * 0.18;
 
-    vec2 starCell = floor(pixel / 3.1);
-    float starSeed = hash12(starCell + floor(uTime * 0.42));
+    vec2 starCell = floor(midGrid / 3.1);
+    float starSeed = hash12(starCell);
     float stars = step(0.992, starSeed)
         * smoothstep(0.18, 0.72, densityForDots) * 0.55;
 
-    float cloudLineY = 0.52 + 0.16 * p.x;
+    vec2 materialUV = frontGrid / uResolution;
+    float cloudLineY = 0.52 + 0.16 * (materialUV.x-0.5)*aspect;
     float streakCarrier = max(bandHintFront, bandHintMid) * smoothstep(0.14, 0.48, volume);
 
-    float columnId = floor(pixel.x / 7.0);
+    float columnId = floor(frontGrid.x / 7.0);
     float columnSeed = hash12(vec2(columnId, 17.4));
     float columnX = (columnId + 0.5) * 7.0;
     float columnWidth = 0.36 + columnSeed * 0.78;
-    float columnDelta = (pixel.x - columnX) / columnWidth;
+    float columnDelta = (frontGrid.x - columnX) / columnWidth;
     float columnLine = exp(-columnDelta * columnDelta);
 
     float columnStart = cloudLineY + 0.01 + hash12(vec2(columnId, 4.1)) * 0.045;
     float columnEnd = columnStart + 0.12 + hash12(vec2(columnId, 9.7)) * 0.18;
-    float columnMask = smoothstep(columnStart, columnStart + 0.05, uv.y)
-        * (1.0 - smoothstep(columnEnd - 0.05, columnEnd, uv.y));
+    float columnMask = smoothstep(columnStart, columnStart + 0.05, materialUV.y)
+        * (1.0 - smoothstep(columnEnd - 0.05, columnEnd, materialUV.y));
 
     float columnPulse = 0.50 + 0.50 * sin(uTime * 1.4 + columnId * 0.17);
     float streakZone = smoothstep(0.26, 0.40, uv.x) * (1.0 - smoothstep(0.85, 0.95, uv.x));
