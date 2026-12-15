@@ -227,6 +227,30 @@ html[data-theme=light] #mbo-quick-dialog::backdrop{background:rgba(255,255,255,.
 }
 @media(prefers-reduced-motion:reduce){#mbo-quick-panel .mbo-quick-tile{animation:none!important;}}
 </style>
+<style id="mbo-quiet-home">
+/* One entry point for navigation; home is an introduction, not a catalog. */
+html.mbo-quick-ready #desktopNavSlot,html.mbo-quick-ready #mobileNavSlot{display:none!important;}
+html.mbo-quick-ready .site-header .header-inner{justify-content:space-between!important;gap:12px!important;}
+html.mbo-quick-ready .site-header .brand{border:0!important;margin-right:auto!important;}
+html.mbo-quick-ready .site-header .header-tools{margin-left:auto!important;}
+#page-home .home-feature-grid{display:none!important;}
+#page-home .hero{min-height:clamp(340px,58vh,610px)!important;gap:32px!important;padding:32px 20px!important;}
+#page-home .hero .hero-copy{align-self:center;}
+#page-home .hero .hero-sub{max-width:40ch;line-height:1.6!important;}
+#page-home .hero .hero-actions{margin-top:24px!important;}
+#page-home .mbo-companion-home-slot{width:clamp(164px,20vw,224px);}
+#mbo-nebula-bg{opacity:.10!important;}
+html[data-theme=light] #mbo-nebula-bg{opacity:.065!important;}
+.site-footer .footer-tagline,.site-footer .footer-brand{display:none!important;}
+.site-footer .footer-main{min-height:0!important;padding:12px 0!important;justify-content:flex-end!important;}
+.site-footer .footer-bottom{padding:10px 0!important;}
+@media(max-width:600px){
+ #page-home .hero{min-height:0!important;padding:44px 8px 36px!important;gap:24px!important;}
+ #page-home .mbo-companion-home-slot{width:150px;}
+ #page-home .hero .hero-actions{margin-top:16px!important;}
+ .site-footer .footer-links{flex-wrap:wrap;}
+}
+</style>
 </head>
 <body>
 <div id="mbo-boot" role="status" aria-label="Loading"><div class="mbo-boot-chip"><span class="mbo-boot-grid" aria-hidden="true"></span><span class="mbo-boot-label">Loading</span></div></div><script>(()=>{
@@ -541,6 +565,6 @@ html[data-theme=light] #mbo-quick-dialog::backdrop{background:rgba(255,255,255,.
 <script src="./assets/nebula-background-v1.js?v=1.1.1"></script>
 <script defer src="./assets/companion-v8.js?v=8"></script>
 <button id="mbo-quick-toggle" type="button" aria-label="Menu" aria-haspopup="dialog" aria-controls="mbo-quick-dialog" aria-expanded="false">+</button>
-<dialog id="mbo-quick-dialog" aria-label="Made by One"><div id="mbo-quick-panel"></div><button id="mbo-quick-close" type="button" aria-label="Close">×</button></dialog><script>(()=>{const toggle=document.getElementById('mbo-quick-toggle'),dialog=document.getElementById('mbo-quick-dialog'),panel=document.getElementById('mbo-quick-panel'),close=document.getElementById('mbo-quick-close');if(!toggle||!dialog||typeof dialog.showModal!=='function'){if(toggle)toggle.hidden=true;return;}let closing=false;const reduced=matchMedia('(prefers-reduced-motion: reduce)');function open(){if(dialog.open)return;panel.querySelectorAll('.mbo-quick-tile').forEach(n=>n.remove());document.querySelectorAll('#menuList .nav-item').forEach((nav,i)=>{const tile=document.createElement('button');tile.type='button';tile.className='mbo-quick-tile';tile.style.setProperty('--i',i);const icon=nav.querySelector('svg');if(icon)tile.append(icon.cloneNode(true));const label=document.createElement('span');label.textContent=nav.textContent.trim();tile.append(label);if(nav.classList.contains('active'))tile.setAttribute('aria-current','page');tile.addEventListener('click',()=>dismiss(()=>nav.click()));panel.append(tile)});if(typeof closeLangMenu==='function')closeLangMenu();if(typeof closeThemeMenu==='function')closeThemeMenu();dialog.showModal();toggle.setAttribute('aria-expanded','true');close.focus();}function dismiss(action){if(!dialog.open||closing)return;closing=true;dialog.classList.add('mbo-closing');setTimeout(()=>{dialog.close();dialog.classList.remove('mbo-closing');closing=false;toggle.setAttribute('aria-expanded','false');if(action)action();else toggle.focus();},reduced.matches?0:180)}toggle.addEventListener('click',open);close.addEventListener('click',()=>dismiss());dialog.addEventListener('cancel',e=>{e.preventDefault();dismiss()});dialog.addEventListener('click',e=>{if(e.target===dialog)dismiss()});})();</script>
+<dialog id="mbo-quick-dialog" aria-label="Made by One"><div id="mbo-quick-panel"></div><button id="mbo-quick-close" type="button" aria-label="Close">×</button></dialog><script>(()=>{const toggle=document.getElementById('mbo-quick-toggle'),dialog=document.getElementById('mbo-quick-dialog'),panel=document.getElementById('mbo-quick-panel'),close=document.getElementById('mbo-quick-close');if(!toggle||!dialog||typeof dialog.showModal!=='function'){if(toggle)toggle.hidden=true;return;}document.documentElement.classList.add('mbo-quick-ready');let closing=false;const reduced=matchMedia('(prefers-reduced-motion: reduce)');function open(){if(dialog.open)return;panel.querySelectorAll('.mbo-quick-tile').forEach(n=>n.remove());document.querySelectorAll('#menuList .nav-item').forEach((nav,i)=>{const tile=document.createElement('button');tile.type='button';tile.className='mbo-quick-tile';tile.style.setProperty('--i',i);const icon=nav.querySelector('svg');if(icon)tile.append(icon.cloneNode(true));const label=document.createElement('span');label.textContent=nav.textContent.trim();tile.append(label);if(nav.classList.contains('active'))tile.setAttribute('aria-current','page');tile.addEventListener('click',()=>dismiss(()=>nav.click()));panel.append(tile)});if(typeof closeLangMenu==='function')closeLangMenu();if(typeof closeThemeMenu==='function')closeThemeMenu();dialog.showModal();toggle.setAttribute('aria-expanded','true');close.focus();}function dismiss(action){if(!dialog.open||closing)return;closing=true;dialog.classList.add('mbo-closing');setTimeout(()=>{dialog.close();dialog.classList.remove('mbo-closing');closing=false;toggle.setAttribute('aria-expanded','false');if(action)action();else toggle.focus();},reduced.matches?0:180)}toggle.addEventListener('click',open);close.addEventListener('click',()=>dismiss());dialog.addEventListener('cancel',e=>{e.preventDefault();dismiss()});dialog.addEventListener('click',e=>{if(e.target===dialog)dismiss()});})();</script>
 </body>
 </html>
