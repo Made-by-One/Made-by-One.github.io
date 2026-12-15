@@ -1,0 +1,25 @@
+/* Spatial motion — content only, never the navigation or background. */
+@keyframes mbo-enter {from{opacity:0;transform:perspective(1200px) translateX(var(--mbo-direction,24px)) translateZ(-55px) rotateY(var(--mbo-angle,3deg));}to{opacity:1;transform:none;}}
+@keyframes mbo-leave {to{opacity:0;transform:perspective(1200px) translateX(var(--mbo-direction,-24px)) translateZ(-55px) rotateY(var(--mbo-angle,-3deg));}}
+.page.mbo-enter {animation:mbo-enter .42s cubic-bezier(.2,.72,.2,1) both;}
+.page.mbo-leave {animation:mbo-leave .17s ease-in both;pointer-events:none;}
+#page-home .home-project-card {transition:transform .24s ease,border-color .24s ease!important;}
+#page-home .home-project-card .home-project-art {border-bottom:1px solid var(--line);}
+#page-home .home-project-card .home-project-art img {object-fit:contain!important;transition:transform .4s cubic-bezier(.2,.75,.2,1)!important;}
+#page-home #homeTools .home-project-card,#page-home #homeGameFeature .home-project-card {grid-template-rows:minmax(0,1fr) 60px!important;}
+#page-home .home-feature-grid {--tile-height:190px;}
+#page-home .home-project-card .home-project-meta {height:60px!important;}
+#projectsList .product-showcase,#gamesList .game-card {transition:border-color .22s ease,transform .22s ease!important;}
+@media(hover:hover) and (pointer:fine){
+ #page-home .home-project-card:hover,#projectsList .product-showcase:hover,#gamesList .game-card:hover {transform:translateY(-3px);border-color:var(--fg)!important;}
+ #page-home .home-project-card:hover .home-project-art img {transform:scale(1.035)!important;}
+}
+@media(max-width:600px){#page-home .home-feature-grid {--tile-height:165px;} .page.mbo-enter {animation-duration:.3s;} }
+#mbo-boot {position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:var(--bg,#050505);color:var(--fg,#fff);transition:opacity .32s ease;pointer-events:none;}
+#mbo-boot.done {opacity:0;}
+.mbo-boot-chip {display:flex;align-items:center;gap:12px;padding:12px 17px;border:1px solid var(--line-strong);background:var(--surface);font-size:14px;letter-spacing:.015em;}
+.mbo-boot-grid {width:35px;height:35px;display:grid;grid-template-columns:repeat(7,1fr);gap:2px;}
+.mbo-boot-grid i {display:block;aspect-ratio:1;background:currentColor;opacity:.10;}
+.mbo-boot-label {animation:mbo-label 1.4s ease-in-out infinite alternate;}
+@keyframes mbo-label {from{opacity:.5}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.page.mbo-enter,.page.mbo-leave,.mbo-boot-label{animation:none!important;}#mbo-boot{transition:none;} }
