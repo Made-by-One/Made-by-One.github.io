@@ -12,95 +12,63 @@
       "status": "dev",
       "license": "MIT",
       "desc": {
-        "en": "Workmods is a mod management tool: a desktop client (Python + PyQt6) for players to browse, install, update and remove mods per game, a public registry updated by GitHub Actions, and a Unity SDK that any game developer drops into their project to discover and load mods. Mods live in the modder's own GitHub repository and are distributed through GitHub Releases. Currently in public beta (v1.3b).",
-        "ru": "Workmods — инструмент управления модами: десктоп-клиент (Python + PyQt6) для просмотра, установки, обновления и удаления модов для каждой игры, публичный реестр, обновляемый через GitHub Actions, и Unity SDK, который разработчик игры подключает для обнаружения и загрузки модов. Моды хранятся в собственном репозитории моддера на GitHub и распространяются через GitHub Releases. Сейчас в публичной бете (v1.3b).",
-        "uk": "Workmods — інструмент керування модами: десктоп-клієнт (Python + PyQt6) для перегляду, встановлення, оновлення та видалення модів для кожної гри, публічний реєстр, що оновлюється через GitHub Actions, та Unity SDK, який розробник гри підключає для виявлення та завантаження модів. Моди зберігаються у власному репозиторії моддера на GitHub і поширюються через GitHub Releases. Зараз у публічній беті (v1.3b).",
-        "es": "Workmods es una herramienta de gestión de mods: un cliente de escritorio (Python + PyQt6) para que los jugadores exploren, instalen, actualicen y eliminen mods por juego, un registro público actualizado por GitHub Actions y un Unity SDK que cualquier desarrollador de juegos integra para descubrir y cargar mods. Los mods viven en el propio repositorio GitHub del modder y se distribuyen a través de GitHub Releases. Actualmente en beta pública (v1.3b).",
-        "de": "Workmods ist ein Mod-Management-Tool: ein Desktop-Client (Python + PyQt6) für Spieler zum Durchsuchen, Installieren, Aktualisieren und Entfernen von Mods pro Spiel, ein öffentliches Register, das über GitHub Actions aktualisiert wird, und ein Unity SDK, das jeder Spieleentwickler integriert, um Mods zu entdecken und zu laden. Mods leben im eigenen GitHub-Repository des Modders und werden über GitHub Releases verteilt. Derzeit in öffentlicher Beta (v1.3b).",
-        "fr": "Workmods est un outil de gestion de mods : un client de bureau (Python + PyQt6) pour que les joueurs parcourent, installent, mettent à jour et suppriment des mods par jeu, un registre public mis à jour par GitHub Actions et un SDK Unity que tout développeur de jeu intègre pour découvrir et charger des mods. Les mods vivent dans le propre dépôt GitHub du modder et sont distribués via GitHub Releases. Actuellement en bêta publique (v1.3b).",
-        "pt": "Workmods é uma ferramenta de gestão de mods: um cliente de desktop (Python + PyQt6) para que os jogadores naveguem, instalem, atualizem e removam mods por jogo, um registro público atualizado por GitHub Actions e um Unity SDK que qualquer desenvolvedor de jogos integra para descobrir e carregar mods. Os mods vivem no próprio repositório GitHub do modder e são distribuídos via GitHub Releases. Atualmente em beta pública (v1.3b).",
-        "zh": "Workmods 是一款模组管理工具：为玩家提供桌面客户端（Python + PyQt6），可按游戏浏览、安装、更新和移除模组；提供由 GitHub Actions 更新的公共注册表；以及 Unity SDK，任何游戏开发者都可集成以发现和加载模组。模组存储在模组作者自己的 GitHub 仓库中，通过 GitHub Releases 分发。目前处于公开测试版（v1.3b）。"
+        "en": "Mod manager with a GitHub catalog and Unity SDK.",
+        "ru": "Менеджер модов с каталогом GitHub и Unity SDK.",
+        "uk": "Менеджер модів із каталогом GitHub та Unity SDK.",
+        "es": "Gestor de mods con catálogo GitHub y SDK de Unity.",
+        "de": "Mod-Manager mit GitHub-Katalog und Unity SDK.",
+        "fr": "Gestionnaire de mods avec catalogue GitHub et SDK Unity.",
+        "pt": "Gerenciador de mods com catálogo GitHub e SDK Unity.",
+        "zh": "支持 GitHub 模组目录和 Unity SDK 的模组管理器。"
       },
       "features": {
         "en": [
-          "Mod browser & install",
-          "Per-game profiles",
-          "Client self-update",
-          "Unity SDK",
-          "GitHub registry",
-          "SHA-256 verification",
-          "Cross-platform",
-          "MIT license"
+          "Mod catalog",
+          "Batch updates & rollback",
+          "Local ZIP import",
+          "Unity SDK"
         ],
         "ru": [
-          "Браузер и установка модов",
-          "Профили по играм",
-          "Обновление клиента",
-          "Unity SDK",
-          "Реестр на GitHub",
-          "Проверка SHA-256",
-          "Кроссплатформенность",
-          "MIT-лицензия"
+          "Каталог модов",
+          "Обновления и откат",
+          "Импорт ZIP",
+          "Unity SDK"
         ],
         "uk": [
-          "Браузер і встановлення модів",
-          "Профілі за іграми",
-          "Оновлення клієнта",
-          "Unity SDK",
-          "Реєстр на GitHub",
-          "Перевірка SHA-256",
-          "Кросплатформність",
-          "MIT-ліцензія"
+          "Каталог модів",
+          "Оновлення та відкат",
+          "Імпорт ZIP",
+          "Unity SDK"
         ],
         "es": [
-          "Navegador e instalación de mods",
-          "Perfiles por juego",
-          "Actualización del cliente",
-          "Unity SDK",
-          "Registro en GitHub",
-          "Verificación SHA-256",
-          "Multiplataforma",
-          "Licencia MIT"
+          "Catálogo de mods",
+          "Actualizaciones y reversión",
+          "Importar ZIP",
+          "SDK Unity"
         ],
         "de": [
-          "Mod-Browser & Installation",
-          "Profile pro Spiel",
-          "Client-Updates",
-          "Unity SDK",
-          "GitHub-Register",
-          "SHA-256-Prüfung",
-          "Plattformübergreifend",
-          "MIT-Lizenz"
+          "Mod-Katalog",
+          "Updates & Rollback",
+          "ZIP-Import",
+          "Unity SDK"
         ],
         "fr": [
-          "Navigateur et installation de mods",
-          "Profils par jeu",
-          "Mise à jour du client",
-          "Unity SDK",
-          "Registre GitHub",
-          "Vérification SHA-256",
-          "Multiplateforme",
-          "Licence MIT"
+          "Catalogue de mods",
+          "Mises à jour et restauration",
+          "Import ZIP",
+          "SDK Unity"
         ],
         "pt": [
-          "Navegador e instalação de mods",
-          "Perfis por jogo",
-          "Atualização do cliente",
-          "Unity SDK",
-          "Registro no GitHub",
-          "Verificação SHA-256",
-          "Multiplataforma",
-          "Licença MIT"
+          "Catálogo de mods",
+          "Atualizações e reversão",
+          "Importar ZIP",
+          "SDK Unity"
         ],
         "zh": [
-          "模组浏览与安装",
-          "按游戏分组",
-          "客户端更新",
-          "Unity SDK",
-          "GitHub 注册表",
-          "SHA-256 校验",
-          "跨平台",
-          "MIT 许可证"
+          "模组目录",
+          "批量更新与回滚",
+          "本地 ZIP 导入",
+          "Unity SDK"
         ]
       },
       "download": {
@@ -114,8 +82,8 @@
         "zh": "按系统下载"
       },
       "platform": "Windows / Linux / macOS",
-      "fallbackVersion": "v1.3b",
-      "fallbackDownload": "https://github.com/Made-by-One/Devers-Workmods/releases/tag/v1.3b",
+      "fallbackVersion": "v1.4b",
+      "fallbackDownload": "https://github.com/Made-by-One/Devers-Workmods/releases/tag/v1.4b",
       "includePrereleases": true
     },
     {
@@ -127,102 +95,62 @@
       "fallbackVersion": "v1.9",
       "fallbackDownload": "https://github.com/Made-by-One/Devers-Launcher/releases/download/v1.9/Devers-Launcher-1.9-windows.zip",
       "desc": {
-        "en": "A minimal game library for local games, Steam, DVP and ZIP packages. Version 1.9 adds Android companion control through Devers Connect: browse the desktop library, manage favorites and control supported games from your phone. Windows is established; Linux and macOS support is experimental.",
-        "ru": "Минималистичная библиотека локальных игр, Steam, DVP и ZIP. Версия 1.9 добавляет управление с Android через Devers Connect: просматривайте библиотеку компьютера, управляйте избранным и поддерживаемыми играми с телефона. Windows — основная платформа; Linux и macOS поддерживаются экспериментально.",
-        "uk": "Мінімалістична бібліотека локальних ігор, Steam, DVP та ZIP. Версія 1.9 додає керування з Android через Devers Connect: переглядайте бібліотеку комп’ютера, керуйте обраним і підтримуваними іграми з телефона. Windows — основна платформа; Linux і macOS підтримуються експериментально.",
-        "es": "Una biblioteca minimalista para juegos locales, Steam, DVP y ZIP. La versión 1.9 añade control desde Android mediante Devers Connect: explora la biblioteca del PC, gestiona favoritos y controla juegos compatibles desde el móvil. Windows es la plataforma principal; Linux y macOS son experimentales.",
-        "de": "Eine minimalistische Spielebibliothek für lokale Spiele, Steam, DVP und ZIP. Version 1.9 ergänzt die Android-Steuerung über Devers Connect: Durchsuche die PC-Bibliothek, verwalte Favoriten und steuere unterstützte Spiele vom Smartphone. Windows ist die Hauptplattform; Linux und macOS sind experimentell.",
-        "fr": "Une bibliothèque minimaliste pour les jeux locaux, Steam, DVP et ZIP. La version 1.9 ajoute le contrôle depuis Android via Devers Connect : parcourez la bibliothèque du PC, gérez les favoris et contrôlez les jeux compatibles depuis votre téléphone. Windows est la plateforme principale ; Linux et macOS restent expérimentaux.",
-        "pt": "Uma biblioteca minimalista para jogos locais, Steam, DVP e ZIP. A versão 1.9 adiciona controle pelo Android via Devers Connect: navegue pela biblioteca do PC, gerencie favoritos e controle jogos compatíveis pelo celular. Windows é a plataforma principal; Linux e macOS são experimentais.",
-        "zh": "一款适用于本地游戏、Steam、DVP 和 ZIP 的极简游戏库。1.9 版通过 Devers Connect 增加 Android 手机控制：浏览电脑游戏库、管理收藏，并从手机控制受支持的游戏。Windows 为主要平台，Linux 和 macOS 支持仍属实验性质。"
+        "en": "One library for local games, Steam and DVP/ZIP packages.",
+        "ru": "Единая библиотека локальных игр, Steam и архивов DVP/ZIP.",
+        "uk": "Єдина бібліотека локальних ігор, Steam та архівів DVP/ZIP.",
+        "es": "Una biblioteca para juegos locales, Steam y archivos DVP/ZIP.",
+        "de": "Eine Bibliothek für lokale Spiele, Steam und DVP/ZIP-Archive.",
+        "fr": "Une bibliothèque pour les jeux locaux, Steam et les archives DVP/ZIP.",
+        "pt": "Uma biblioteca para jogos locais, Steam e arquivos DVP/ZIP.",
+        "zh": "统一管理本地游戏、Steam 和 DVP/ZIP 游戏包。"
       },
       "features": {
         "en": [
           "Steam & local games",
           "DVP / ZIP",
-          "Adaptive library",
-          "Extraction progress",
-          "Command palette",
           "Favorites & playtime",
-          "Built-in browser",
-          "Auto-cleanup",
           "Android companion app"
         ],
         "ru": [
           "Steam и локальные игры",
           "DVP / ZIP",
-          "Адаптивная библиотека",
-          "Прогресс распаковки",
-          "Палитра команд",
           "Избранное и время игры",
-          "Встроенный браузер",
-          "Автоочистка",
           "Управление с Android"
         ],
         "uk": [
           "Steam і локальні ігри",
           "DVP / ZIP",
-          "Адаптивна бібліотека",
-          "Прогрес розпакування",
-          "Палітра команд",
           "Обране й час гри",
-          "Вбудований браузер",
-          "Автоочищення",
           "Керування з Android"
         ],
         "es": [
           "Steam y juegos locales",
           "DVP / ZIP",
-          "Biblioteca adaptable",
-          "Progreso de extracción",
-          "Paleta de comandos",
           "Favoritos y tiempo de juego",
-          "Navegador integrado",
-          "Limpieza automática",
           "Control desde Android"
         ],
         "de": [
           "Steam & lokale Spiele",
           "DVP / ZIP",
-          "Adaptive Bibliothek",
-          "Entpackfortschritt",
-          "Befehlspalette",
           "Favoriten & Spielzeit",
-          "Integrierter Browser",
-          "Auto-Aufräumen",
           "Steuerung per Android"
         ],
         "fr": [
           "Steam et jeux locaux",
           "DVP / ZIP",
-          "Bibliothèque adaptative",
-          "Progression d’extraction",
-          "Palette de commandes",
           "Favoris et temps de jeu",
-          "Navigateur intégré",
-          "Nettoyage automatique",
           "Contrôle depuis Android"
         ],
         "pt": [
           "Steam e jogos locais",
           "DVP / ZIP",
-          "Biblioteca adaptável",
-          "Progresso de extração",
-          "Paleta de comandos",
           "Favoritos e tempo de jogo",
-          "Navegador integrado",
-          "Limpeza automática",
           "Controle pelo Android"
         ],
         "zh": [
           "Steam 与本地游戏",
           "DVP / ZIP",
-          "自适应游戏库",
-          "解压进度",
-          "命令面板",
           "收藏与游玩时间",
-          "内置浏览器",
-          "自动清理",
           "Android 手机控制"
         ]
       },
@@ -250,95 +178,63 @@
       "fallbackDownload": "https://github.com/Made-by-One/Devers-Connect/releases/download/v1.0.1/Devers-Connect-1.0.1.apk",
       "projectVersion": "v1.0.1",
       "desc": {
-        "en": "The Android companion for Devers Launcher 1.9. Pair over your local network, browse and search your desktop game library, manage favorites, launch or stop supported games and follow operations from your phone.",
-        "ru": "Мобильное приложение-компаньон для Devers Launcher 1.9. Подключайте телефон к компьютеру по локальной сети, просматривайте и ищите игры, управляйте избранным, запускайте и останавливайте поддерживаемые игры и следите за операциями.",
-        "uk": "Мобільний застосунок-компаньйон для Devers Launcher 1.9. Підключайте телефон до комп’ютера через локальну мережу, переглядайте й шукайте ігри, керуйте обраним, запускайте та зупиняйте підтримувані ігри й стежте за операціями.",
-        "es": "La aplicación complementaria de Android para Devers Launcher 1.9. Conéctate por la red local, explora y busca la biblioteca de juegos del PC, gestiona favoritos, inicia o detén juegos compatibles y sigue las operaciones desde el móvil.",
-        "de": "Die Android-Begleit-App für Devers Launcher 1.9. Verbinde dich über das lokale Netzwerk, durchsuche die PC-Spielebibliothek, verwalte Favoriten, starte oder stoppe unterstützte Spiele und verfolge Vorgänge auf dem Smartphone.",
-        "fr": "L’application Android compagnon de Devers Launcher 1.9. Connectez-vous via le réseau local, parcourez et recherchez la bibliothèque de jeux du PC, gérez les favoris, lancez ou arrêtez les jeux compatibles et suivez les opérations depuis votre téléphone.",
-        "pt": "O aplicativo complementar Android do Devers Launcher 1.9. Conecte-se pela rede local, navegue e pesquise a biblioteca de jogos do PC, gerencie favoritos, inicie ou pare jogos compatíveis e acompanhe operações pelo celular.",
-        "zh": "Devers Launcher 1.9 的 Android 配套应用。通过局域网连接电脑，浏览和搜索游戏库、管理收藏、启动或停止受支持的游戏，并在手机上查看操作状态。"
+        "en": "Control your Devers Launcher library from Android over your local network.",
+        "ru": "Управление библиотекой Devers Launcher с Android по локальной сети.",
+        "uk": "Керування бібліотекою Devers Launcher з Android через локальну мережу.",
+        "es": "Controla la biblioteca de Devers Launcher desde Android por red local.",
+        "de": "Devers-Launcher-Bibliothek per Android im lokalen Netzwerk steuern.",
+        "fr": "Contrôlez la bibliothèque Devers Launcher depuis Android sur le réseau local.",
+        "pt": "Controle a biblioteca do Devers Launcher pelo Android na rede local.",
+        "zh": "通过局域网在 Android 上控制 Devers Launcher 游戏库。"
       },
       "features": {
         "en": [
           "QR pairing & desktop approval",
           "HTTPS certificate pinning",
-          "Browse and search library",
           "Favorites & game controls",
-          "Operation progress & cancellation",
-          "Optional Android notifications",
-          "Eight languages",
-          "MIT license"
+          "Operation progress & cancellation"
         ],
         "ru": [
           "Подключение по QR и подтверждение на ПК",
           "Проверка TLS-сертификата",
-          "Просмотр и поиск библиотеки",
           "Избранное и управление играми",
-          "Статус и отмена операций",
-          "Уведомления Android по желанию",
-          "8 языков",
-          "Лицензия MIT"
+          "Статус и отмена операций"
         ],
         "uk": [
           "З’єднання за QR і підтвердження на ПК",
           "Перевірка TLS-сертифіката",
-          "Перегляд і пошук бібліотеки",
           "Обране та керування іграми",
-          "Стан і скасування операцій",
-          "Сповіщення Android за бажанням",
-          "8 мов",
-          "Ліцензія MIT"
+          "Стан і скасування операцій"
         ],
         "es": [
           "Emparejamiento QR y aprobación en PC",
           "Verificación de certificado HTTPS",
-          "Explorar y buscar la biblioteca",
           "Favoritos y controles de juegos",
-          "Progreso y cancelación de operaciones",
-          "Notificaciones Android opcionales",
-          "Ocho idiomas",
-          "Licencia MIT"
+          "Progreso y cancelación de operaciones"
         ],
         "de": [
           "QR-Kopplung und PC-Freigabe",
           "HTTPS-Zertifikatsprüfung",
-          "Bibliothek durchsuchen",
           "Favoriten und Spielsteuerung",
-          "Vorgangsfortschritt und Abbruch",
-          "Optionale Android-Benachrichtigungen",
-          "Acht Sprachen",
-          "MIT-Lizenz"
+          "Vorgangsfortschritt und Abbruch"
         ],
         "fr": [
           "Appairage QR et validation sur PC",
           "Vérification du certificat HTTPS",
-          "Parcourir et rechercher la bibliothèque",
           "Favoris et commandes de jeu",
-          "Progression et annulation des opérations",
-          "Notifications Android facultatives",
-          "Huit langues",
-          "Licence MIT"
+          "Progression et annulation des opérations"
         ],
         "pt": [
           "Pareamento por QR e aprovação no PC",
           "Verificação do certificado HTTPS",
-          "Navegar e pesquisar a biblioteca",
           "Favoritos e controles de jogos",
-          "Progresso e cancelamento de operações",
-          "Notificações Android opcionais",
-          "Oito idiomas",
-          "Licença MIT"
+          "Progresso e cancelamento de operações"
         ],
         "zh": [
           "二维码配对与电脑端批准",
           "HTTPS 证书指纹校验",
-          "浏览和搜索游戏库",
           "收藏与游戏控制",
-          "操作进度与取消",
-          "可选 Android 通知",
-          "支持八种语言",
-          "MIT 许可证"
+          "操作进度与取消"
         ]
       },
       "download": {
@@ -362,79 +258,63 @@
       "fallbackVersion": "v1.1",
       "fallbackDownload": "https://github.com/Made-by-One/Devers-Packer/releases/download/v1.1/Devers-Packer-Windows-v1.1.zip",
       "desc": {
-        "en": "Turns any game folder into a single .dvp archive — ZIP-based, maximum compression, with an embedded manifest and a cover. The cover editor lets you crop and scale any image to 240×175 with a live preview.",
-        "ru": "Превращает любую папку с игрой в один .dvp архив — ZIP-основа, максимальное сжатие, встроенный манифест и обложка. Редактор обложек позволяет обрезать и масштабировать изображение до 240×175 с живым превью.",
-        "uk": "Перетворює будь-яку папку з грою на один .dvp архів — на основі ZIP, максимальне стиснення, вбудований маніфест та обкладинка. Редактор обкладинок дозволяє обрізати й масштабувати будь-яке зображення до 240×175 з живим превʼю.",
-        "es": "Convierte cualquier carpeta de juego en un único archivo .dvp — basado en ZIP, compresión máxima, con manifiesto integrado y portada. El editor de portadas permite recortar y escalar cualquier imagen a 240×175 con vista previa en vivo.",
-        "de": "Verwandelt jeden Spielordner in ein einziges .dvp-Archiv — ZIP-basiert, maximale Kompression, mit eingebettetem Manifest und Cover. Der Cover-Editor ermöglicht Zuschneiden und Skalieren beliebiger Bilder auf 240×175 mit Live-Vorschau.",
-        "fr": "Transforme n'importe quel dossier de jeu en une seule archive .dvp — basée sur ZIP, compression maximale, avec manifeste intégré et couverture. L'éditeur de couverture permet de rogner et redimensionner n'importe quelle image en 240×175 avec aperçu en direct.",
-        "pt": "Transforma qualquer pasta de jogo em um único arquivo .dvp — baseado em ZIP, compressão máxima, com manifesto integrado e capa. O editor de capas permite recortar e redimensionar qualquer imagem para 240×175 com pré-visualização ao vivo.",
-        "zh": "将任意游戏文件夹转换为单个 .dvp 归档——基于 ZIP、最大压缩，内置清单和封面。封面编辑器可让你裁剪和缩放任意图片至 240×175，并实时预览。"
+        "en": "Package game folders into DVP archives with a manifest and cover.",
+        "ru": "Упаковка игр в DVP-архивы с манифестом и обложкой.",
+        "uk": "Пакування ігор у DVP-архіви з маніфестом та обкладинкою.",
+        "es": "Empaqueta juegos en archivos DVP con manifiesto y portada.",
+        "de": "Spieleordner als DVP-Archive mit Manifest und Cover verpacken.",
+        "fr": "Créez des archives DVP avec manifeste et couverture.",
+        "pt": "Empacote jogos em arquivos DVP com manifesto e capa.",
+        "zh": "将游戏文件夹打包为带清单和封面的 DVP 归档。"
       },
       "features": {
         "en": [
           ".dvp format",
-          "Max compression",
           "Cover editor",
           "Auto .exe detect",
-          "Manifest",
-          "Multi-language"
+          "Manifest"
         ],
         "ru": [
           "Формат .dvp",
-          "Макс. сжатие",
           "Редактор обложек",
           "Авто-поиск .exe",
-          "Манифест",
-          "Мультиязычность"
+          "Манифест"
         ],
         "uk": [
           "Формат .dvp",
-          "Макс. стиснення",
           "Редактор обкладинок",
           "Авто-пошук .exe",
-          "Маніфест",
-          "Багатомовність"
+          "Маніфест"
         ],
         "es": [
           "Formato .dvp",
-          "Compresión máx.",
           "Editor de portadas",
           "Detección auto .exe",
-          "Manifiesto",
-          "Multi-idioma"
+          "Manifiesto"
         ],
         "de": [
           ".dvp-Format",
-          "Max. Kompression",
           "Cover-Editor",
           "Auto-.exe-Erkennung",
-          "Manifest",
-          "Mehrsprachig"
+          "Manifest"
         ],
         "fr": [
           "Format .dvp",
-          "Compression max",
           "Éditeur de couverture",
           "Détection auto .exe",
-          "Manifeste",
-          "Multi-langue"
+          "Manifeste"
         ],
         "pt": [
           "Formato .dvp",
-          "Compressão máx.",
           "Editor de capas",
           "Detecção auto .exe",
-          "Manifesto",
-          "Multi-idioma"
+          "Manifesto"
         ],
         "zh": [
           ".dvp 格式",
-          "最大压缩",
           "封面编辑器",
           "自动检测 .exe",
-          "清单",
-          "多语言"
+          "清单"
         ]
       },
       "download": {
@@ -493,14 +373,14 @@
         "zh": "PC"
       },
       "desc": {
-        "en": "Return Me is a surreal road movie about climbing out of a mental pit. More details will be revealed as development progresses. Stay tuned for updates.",
-        "ru": "Return Me — это сюрреалистичное роуд-муви о выходе из ментальной ямы. Подробности будут раскрываться по мере разработки. Следите за обновлениями.",
-        "uk": "Return Me — це сюрреалістичне роуд-муві про вихід із ментальної ями. Подробиці будуть розкриватися в міру розробки. Слідкуйте за оновленнями.",
-        "es": "Return Me es una road movie surrealista sobre salir de un pozo mental. Se revelarán más detalles a medida que avance el desarrollo. Mantente atento.",
-        "de": "Return Me ist ein surrealer Roadmovie über den Ausstieg aus einer mentalen Grube. Mit der Entwicklung werden weitere Details folgen. Bleib dran.",
-        "fr": "Return Me est un road movie surréaliste sur le fait de sortir d'un trou mental. Plus de détails seront révélés au fur et à mesure du développement. Restez à l'écoute.",
-        "pt": "Return Me é um road movie surrealista sobre sair de um buraco mental. Mais detalhes serão revelados conforme o desenvolvimento avança. Fique atento.",
-        "zh": "《Return Me》是一部关于走出心理低谷的超现实公路电影。更多细节将随开发进度公布，敬请期待。"
+        "en": "A surreal journey through places of memory.",
+        "ru": "Сюрреалистичное путешествие по локациям памяти.",
+        "uk": "Сюрреалістична подорож локаціями пам'яті.",
+        "es": "Un viaje surrealista por lugares de la memoria.",
+        "de": "Eine surreale Reise durch Orte der Erinnerung.",
+        "fr": "Un voyage surréaliste à travers les lieux de la mémoire.",
+        "pt": "Uma viagem surrealista por lugares da memória.",
+        "zh": "一场穿越记忆之地的超现实旅程。"
       },
       "link": "https://madebyone.itch.io/",
       "details": {
