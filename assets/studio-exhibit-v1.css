@@ -59,3 +59,27 @@
 }
 @media(max-width:340px){#page-home #homeTools,#page-home #homeGameFeature {grid-template-columns:minmax(0,1fr)!important;}}
 @media(prefers-reduced-motion:reduce){#page-home .home-project-card * {transition:none!important;transform:none!important;}}
+
+/* Refined exhibit: quieter electronics, clean typography and a stronger focus on the work. */
+#page-home .home-project-card .home-project-art {
+ background:var(--surface)!important;border-color:var(--line-strong)!important;
+}
+#page-home .home-project-card .home-project-art::after {opacity:.22;}
+#page-home .home-project-card .home-project-meta {min-height:64px!important;align-content:center;}
+#page-home .home-project-card .home-project-kind {letter-spacing:.025em!important;line-height:1.35;}
+#page-home .home-project-card .home-project-meta strong {line-height:1.35;}
+#page-home .home-section-head {padding-top:15px;}
+#page-home .hero .hero-sub {max-width:42ch;}
+#page-home .home-project-card:focus-visible {outline:2px solid var(--fg)!important;outline-offset:4px;}
+@media(hover:hover) and (pointer:fine){
+ #page-home .home-project-card:hover .home-project-art img {transform:translateZ(8px) rotateY(-1deg) scale(1.025)!important;}
+ #page-home .home-project-card:hover .home-project-art::after {opacity:0;}
+}
+@media(min-width:901px){
+ #page-home .home-feature-grid {--tile-gap:16px;gap:16px!important;}
+ #page-home .home-project-card .home-project-art {aspect-ratio: 4/3;}
+}
+@media(max-width:600px){
+ #page-home .home-project-card .home-project-meta {min-height:60px!important;}
+ #page-home .home-project-card .home-project-kind {font-size:9px!important;}
+}
