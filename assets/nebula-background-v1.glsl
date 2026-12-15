@@ -65,8 +65,8 @@ float dotField(vec2 pixel, float density) {
     vec2 cell = floor(grid);
 
     float cellRandom = hash12(cell);
-    float radius = mix(0.105, 0.405, smoothstep(0.04, 0.72, density));
-    float dotShape = 1.0 - smoothstep(radius, radius + 0.075, length(local));
+    float radius = mix(0.115, 0.365, smoothstep(0.04, 0.72, density));
+    float dotShape = 1.0 - smoothstep(radius, radius + 0.095, length(local));
     float visibility = smoothstep(0.075, 0.28, density);
 
     return dotShape * visibility * mix(0.36, 1.0, cellRandom);
@@ -79,8 +79,7 @@ float densityField(
     vec2 pointerVelocity,
     vec2 wakePosition,
     float wakeStrength,
-    out float bandHint,
-    out vec2 particleSpace
+    out float bandHint
 ) {
     float t = uTime;
     float depthBias = 1.0 - z;
@@ -128,7 +127,6 @@ float densityField(
     warped += wakeTangent * wakeFalloff * 0.022;
     warped -= wakeRel * wakeFalloff * 0.008;
 
-    particleSpace = warped;
     float broadNoise = fbm(warped * (3.55 + z * 0.65) + vec2(t * 0.05, -t * 0.04));
     float fineNoise = fbm(warped * (8.1 + z * 1.4) + vec2(-t * 0.12, t * 0.095));
     float microNoise = perlin(warped * (22.0 + z * 5.0) + vec2(t * 0.20, -t * 0.16));
@@ -214,17 +212,15 @@ void main() {
         sampleP += cameraShift;
 
         float bandHint = 0.0;
-        vec2 particleSpace;
         float d = densityField(
             sampleP, z, pointer * mix(1.16, 0.72, z) + vec2(-0.08*z,0.03*z) + cameraShift + pointer*(0.015*depth), pointerVelocity,
-            wakePosition * mix(1.16, 0.72, z) + vec2(-0.08*z,0.03*z) + cameraShift + pointer*(0.015*depth), uWakeStrength, bandHint, particleSpace
+            wakePosition * mix(1.16, 0.72, z) + vec2(-0.08*z,0.03*z) + cameraShift + pointer*(0.015*depth), uWakeStrength, bandHint
         );
 
-        // The lattice lives in the same moving material coordinates as the fog.
-        // Keep the original nominal pitch and use a restrained amount of local
-        // deformation to avoid folding or stretching the individual dots.
-        vec2 lattice = pixel + (cameraShift + pointer*(0.015*depth)
-            + (particleSpace-sampleP)*0.32) * uResolution.y / mix(1.16,0.72,z);
+        // Rigid particle planes share the camera transform with the volume.
+        // Turbulence changes density, never the shape or spacing of the dots.
+        vec2 lattice = pixel + (cameraShift + pointer*(0.015*depth))
+            * uResolution.y / mix(1.16,0.72,z);
 
         float weight = mix(0.15, 0.045, z);
         accum += d * weight * (1.0 - alpha);
@@ -250,7 +246,7 @@ void main() {
     float haze = pow(volume, 1.18) * 0.28 + pow(midDensity, 1.35) * 0.10;
 
     float dots = dotField(frontGrid, densityForDots);
-    float dotsFine = dotField(midGrid + vec2(1.6, -0.9), densityForDots * 0.52) * 0.18;
+    float dotsFine = dotField(midGrid + vec2(1.6, -0.9), midDensity * 0.65) * 0.12;
 
     vec2 starCell = floor(midGrid / 3.1);
     float starSeed = hash12(starCell);
