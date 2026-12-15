@@ -18,7 +18,7 @@
     antialias: false,
     depth: false,
     stencil: false,
-    premultipliedAlpha: true,
+    premultipliedAlpha: false,
     preserveDrawingBuffer: false,
     powerPreference: "low-power"
   });
