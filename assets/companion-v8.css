@@ -1,0 +1,44 @@
+/* Persistent companion — isolated from the navigation and page content. */
+#mbo-companion {
+  display:block;
+  flex:0 0 46px;
+  width:46px;
+  height:46px;
+  max-width:none;
+  aspect-ratio:1;
+  background:transparent!important;
+  border:0!important;
+  padding:0;
+  margin:0;
+  cursor:pointer;
+  touch-action:manipulation;
+  align-self:center;
+  outline-offset:2px;
+  filter:none;
+}
+#mbo-companion:focus-visible {outline:1px solid var(--fg)!important;}
+/* On wide screens, use the empty outer gutter rather than covering content. */
+@media(min-width:1320px) {
+  #mbo-companion {
+    --companion-size:min(104px,calc((100vw - 1120px)/2 - 16px));
+    position:fixed;
+    right:max(8px,calc((100vw - 1120px)/4 - var(--companion-size)/2));
+    bottom:24px;
+    width:var(--companion-size);
+    height:var(--companion-size);
+    z-index:10;
+  }
+}
+@media(max-width:1319px) {
+  .site-header .header-inner {gap:8px!important;}
+  .site-header .brand {margin-left:0!important;}
+}
+@media(max-width:1100px) {
+  .site-header .brand .brand-mark {display:none!important;}
+}
+@media(max-width:560px) {
+  #mbo-companion {flex-basis:44px;width:44px;height:44px;}
+  .site-header .header-inner {gap:5px!important;}
+  .site-header .brand {padding-right:0!important;}
+}
+body:has(#lightbox:not(.hidden)) #mbo-companion {visibility:hidden;}
