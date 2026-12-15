@@ -108,7 +108,7 @@
         height = Math.max(1, window.innerHeight);
 
         // Keep the full-screen shader inside a pixel budget on high-DPI displays.
-        const pixelBudgetScale = Math.sqrt(1450000 / (width * height));
+        const pixelBudgetScale = Math.sqrt(1050000 / (width * height));
         const renderScale = Math.max(0.55, Math.min(1, pixelBudgetScale));
         const dpr = Math.min(window.devicePixelRatio || 1, renderScale);
 
