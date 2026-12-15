@@ -239,7 +239,7 @@ main {
   align-items: center;
   gap: 24px;
   min-height: 468px;
-  padding: 28px 36px 48px;
+  padding: 64px 36px 48px;
 }
 .hero::before { content: none !important; }
 .hero::after {
@@ -341,7 +341,7 @@ main {
 
 .home-feature-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
   gap: 40px;
   align-items: stretch;
   margin-top: 38px;
@@ -352,7 +352,7 @@ main {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  margin-bottom: 14px;
+  margin-bottom: 18px;
 }
 .home-section-head h2 {
   margin: 0;
