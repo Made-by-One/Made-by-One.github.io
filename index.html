@@ -207,18 +207,28 @@ html body :is(#themeMenu,#langMenu) button.lang-item.active::after {content:"✓
   dots.forEach(d=>{const q=d.getBoundingClientRect();ctx.globalAlpha=Number(getComputedStyle(d).opacity);ctx.fillRect(q.x,q.y,q.width,q.height);});
   ctx.globalAlpha=Number(ls.opacity);ctx.font=ls.fontSize+' '+ls.fontFamily;ctx.textBaseline='middle';ctx.fillText(label.textContent,lr.x,lr.y+lr.height/2);ctx.globalAlpha=1;
   root.append(canvas);chip.style.visibility='hidden';root.style.background='transparent';root.style.transition='none';
-  const size=Math.max(7,Math.ceil(Math.sqrt(W*H/18000))),cells=[];
+  // A coherent noise front breaks the transmission into drifting pixel fragments.
+  const size=Math.max(5,Math.ceil(Math.sqrt(W*H/22000))),cells=[];
+  const hash=(x,y)=>{const n=Math.sin(x*127.1+y*311.7)*43758.5453;return n-Math.floor(n);};
+  function noise(x,y){const ix=Math.floor(x),iy=Math.floor(y);let u=x-ix,v=y-iy;u=u*u*(3-2*u);v=v*v*(3-2*v);return (hash(ix,iy)*(1-u)+hash(ix+1,iy)*u)*(1-v)+(hash(ix,iy+1)*(1-u)+hash(ix+1,iy+1)*u)*v;}
+  const ink=styles.color,paper=styles.backgroundColor;
   for(let y=0;y<H;y+=size)for(let x=0;x<W;x+=size){
-   const distance=Math.hypot((x-W/2)/W,(y-H/2)/H);
-   cells.push({x,y,at:distance*.38+Math.random()*.62});
+   const nx=x/W,ny=y/H,seed=hash(x/size,y/size);
+   const field=noise(nx*8,ny*7)*.65+noise(nx*22,ny*18)*.35;
+   const distance=Math.hypot((nx-.5)*.8,ny-.5);
+   cells.push({x,y,at:.56*distance+.30*field+.10*seed,seed,dx:(noise(nx*9+17,ny*9)-.5)*60,dy:-12-36*seed});
   }
-  cells.sort((a,b)=>a.at-b.at);let index=0;const start=performance.now(),duration=780;
+  cells.sort((a,b)=>a.at-b.at);let index=0,active=[];const start=performance.now(),duration=880;
+  const particles=document.createElement('canvas');particles.width=canvas.width;particles.height=canvas.height;particles.style.cssText=canvas.style.cssText;
+  const fx=particles.getContext('2d');if(fx){fx.scale(scale,scale);root.append(particles);}
   function dissolve(now){
-   const p=Math.min(1,(now-start)/duration),threshold=p*p*(3-2*p);
-   while(index<cells.length&&cells[index].at<=threshold){const c=cells[index++];ctx.clearRect(c.x,c.y,size,size);}
+   if(!root.isConnected)return;
+   const p=Math.min(1,(now-start)/duration),threshold=p*.86;
+   while(index<cells.length&&cells[index].at<=threshold){const c=cells[index++];ctx.clearRect(c.x,c.y,size,size);if(c.seed>.76)active.push({...c,born:now});}
+   if(fx){fx.clearRect(0,0,W,H);active=active.filter(c=>now-c.born<210);for(const c of active){const t=(now-c.born)/210;fx.globalAlpha=(1-t)*Math.min(1,(1-p)*5);fx.fillStyle=c.seed>.94?ink:paper;const s=size*(1-.65*t);fx.fillRect(c.x+c.dx*t,c.y+c.dy*t,s,s);}fx.globalAlpha=1;}
    if(p<1)requestAnimationFrame(dissolve);else root.remove();
   }
-  requestAnimationFrame(dissolve);setTimeout(()=>root.remove(),1000);
+  requestAnimationFrame(dissolve);setTimeout(()=>root.remove(),1250);
  }
  function ready(){const actual=document.documentElement.lang;if(supported(actual)){label.textContent=translations[actual];root.lang=actual;root.setAttribute('aria-label',translations[actual]);}setTimeout(finish,Math.max(0,(reduced?0:1850)-(performance.now()-begin)));}
  if(window.__mboContentReady)ready();else window.addEventListener('mbo-content-ready',ready,{once:true});setTimeout(finish,6500);
@@ -472,7 +482,7 @@ html body :is(#themeMenu,#langMenu) button.lang-item.active::after {content:"✓
   </main>
 
 <script src="./assets/studio-v48.js?v=6.4.15"></script>
-<script src="./assets/nebula-background-v1.js?v=1.0.5"></script>
+<script src="./assets/nebula-background-v1.js?v=1.0.6"></script>
 <script defer src="./assets/companion-v8.js?v=7"></script>
 </body>
 </html>
