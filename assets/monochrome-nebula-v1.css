@@ -291,3 +291,236 @@ html, body {
   border-color: var(--line-strong) !important;
   background: var(--surface-2) !important;
 }
+
+
+/* v1.0.3 — quieter nebula + identifiable, sharp project/game previews. */
+#mbo-nebula-bg {
+  opacity: .18 !important;
+}
+:root[data-theme="light"] #mbo-nebula-bg {
+  opacity: .10 !important;
+}
+.site-header,
+#mobileNavSlot {
+  background: var(--surface) !important;
+}
+
+/* Project cards use real screenshots or a crisp product UI preview, never blurred glow blobs. */
+#homeTools {
+  gap: 16px !important;
+}
+#homeTools .home-project-card {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 168px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid var(--line-strong) !important;
+  background: var(--surface) !important;
+  color: var(--fg) !important;
+  text-decoration: none !important;
+  filter: none !important;
+}
+#homeTools .home-project-card::before,
+#homeTools .home-project-card::after {
+  content: none !important;
+  display: none !important;
+}
+.home-project-art {
+  position: relative;
+  display: block;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.home-project-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: grayscale(1) contrast(1.08) !important;
+  opacity: .96;
+  transform: none;
+  transition: transform .28s ease, opacity .28s ease;
+}
+#homeTools .home-project-card[data-project-id="launcher"] .home-project-art img {
+  object-position: center 34%;
+}
+#homeTools .home-project-card[data-project-id="connect"] .home-project-art img {
+  object-position: center 24%;
+}
+#homeTools .home-project-card:hover .home-project-art img {
+  transform: scale(1.025);
+  opacity: 1;
+}
+.home-project-meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 26px;
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 3px 10px;
+  min-height: 56px;
+  padding: 8px 11px 9px;
+  background: var(--surface) !important;
+}
+.home-project-kind {
+  grid-column: 1;
+  grid-row: 1;
+  color: var(--muted) !important;
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.1;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.home-project-meta strong {
+  grid-column: 1;
+  grid-row: 2;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--fg) !important;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.home-project-arrow {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 30px;
+  border-left: 1px solid var(--line);
+  color: var(--fg) !important;
+  font-size: 17px;
+  line-height: 1;
+}
+
+/* The featured game now shows its actual cover and title/metadata. */
+.studio-feature .home-game-card,
+#homeGameFeature .home-game-card {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr) !important;
+  align-items: stretch !important;
+  gap: 0 !important;
+  min-height: 176px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid var(--line-strong) !important;
+  background: var(--surface) !important;
+  background-image: none !important;
+  color: var(--fg) !important;
+}
+.home-game-art-wrap {
+  position: relative;
+  display: block;
+  min-width: 0;
+  min-height: 176px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.home-game-art {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  object-fit: cover !important;
+  object-position: center 42% !important;
+  border-radius: 0 !important;
+  background: none !important;
+  filter: grayscale(.28) contrast(1.08) !important;
+  animation: none !important;
+  transform: none !important;
+}
+.home-game-art::after {
+  display: none !important;
+}
+.home-game-info {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  min-width: 0;
+  padding: 15px 17px !important;
+  background: var(--surface) !important;
+  filter: none !important;
+}
+.home-game-kicker {
+  color: var(--muted) !important;
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.2;
+  letter-spacing: .12em;
+}
+.home-game-title {
+  color: var(--fg) !important;
+  font-size: clamp(17px, 1.5vw, 22px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -.035em;
+}
+.home-game-tagline {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--fg-dim) !important;
+  font-size: 11px;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.home-game-meta {
+  color: var(--muted) !important;
+  font-size: 10px;
+  line-height: 1.2;
+}
+.home-game-arrow {
+  display: grid;
+  place-items: center;
+  width: 34px !important;
+  height: 26px !important;
+  margin-top: 2px !important;
+  border: 1px solid var(--line-strong) !important;
+  background: var(--surface-2) !important;
+  color: var(--fg) !important;
+  font-size: 15px;
+}
+#homeGameFeature .home-game-card:hover .home-game-art {
+  transform: scale(1.015) !important;
+  transition: transform .3s ease;
+}
+
+@media (max-width: 900px) {
+  #mbo-nebula-bg { opacity: .16 !important; }
+  :root[data-theme="light"] #mbo-nebula-bg { opacity: .09 !important; }
+  #homeTools { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 12px !important; }
+  #homeTools .home-project-card { height: 154px !important; }
+  .studio-feature .home-game-card,
+  #homeGameFeature .home-game-card { min-height: 160px !important; }
+  .home-game-art-wrap { min-height: 160px; }
+}
+@media (max-width: 560px) {
+  #homeTools { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  #homeTools .home-project-card { height: 148px !important; }
+  .studio-feature .home-game-card,
+  #homeGameFeature .home-game-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    min-height: 148px !important;
+  }
+  .home-game-art-wrap { min-height: 148px; }
+  .home-game-info { padding: 12px !important; gap: 6px !important; }
+  .home-game-title { font-size: 17px; }
+  .home-game-tagline { font-size: 10px; }
+}
+@media (max-width: 390px) {
+  #homeTools { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  #homeTools .home-project-card { height: 140px !important; }
+  .studio-feature .home-game-card,
+  #homeGameFeature .home-game-card { grid-template-columns: 1fr !important; }
+  .home-game-art-wrap { min-height: 170px; }
+}
