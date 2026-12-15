@@ -75,7 +75,9 @@ body::before, body::after {
 }
 :root[data-theme="light"] #mbo-nebula-bg { opacity: .25; }
 
-.site-header, #mobileNavSlot, #mainContent, .site-footer {
+.site-header { z-index: 1000; }
+#mobileNavSlot { z-index: 100; }
+#mainContent, .site-footer {
   position: relative;
   z-index: 2;
 }
