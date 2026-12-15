@@ -52,7 +52,7 @@
 
   async function boot() {
     try {
-      const response = await fetch("./assets/nebula-background-v1.glsl?v=1.0.2", {
+      const response = await fetch("./assets/nebula-background-v1.glsl?v=1.0.3", {
         cache: "force-cache"
       });
       if (!response.ok) throw new Error("Nebula shader could not be loaded.");
@@ -84,7 +84,8 @@
         pointerActive: gl.getUniformLocation(program, "uPointerActive"),
         wakePosition: gl.getUniformLocation(program, "uWakePosition"),
         wakeStrength: gl.getUniformLocation(program, "uWakeStrength"),
-        lightTheme: gl.getUniformLocation(program, "uLightTheme")
+        lightTheme: gl.getUniformLocation(program, "uLightTheme"),
+        scene: gl.getUniformLocation(program, "uSceneOffset")
       };
 
       let width = 1;
@@ -92,6 +93,8 @@
       let elapsed = 0;
       let lastFrame = 0;
       let lastPaint = 0;
+      let sceneX=0,sceneY=0,routeX=0,routeTarget=0;
+      let activePage=document.querySelector('.page:not(.hidden)');
       let lastInput = -Infinity;
       let scrollUntil=0, timer=0;
       const touchDevice=matchMedia('(pointer: coarse)');
@@ -161,6 +164,7 @@
         gl.uniform2f(uniforms.wakePosition, wakePosition.x, wakePosition.y);
         gl.uniform1f(uniforms.wakeStrength, wakeStrength);
         gl.uniform1f(uniforms.lightTheme, lightTheme);
+        gl.uniform2f(uniforms.scene,sceneX,sceneY);
         gl.drawArrays(gl.TRIANGLES, 0, 6);
       }
 
@@ -172,6 +176,13 @@
         const dt = Math.min((now - lastFrame) / 1000, 0.10);
         lastFrame = now;
         elapsed += dt;
+        const ease=1-Math.exp(-dt*3.2);
+        const page=document.querySelector('.page:not(.hidden)');
+        if(page&&page!==activePage){const order=['page-home','page-projects','page-games','page-docs','page-doc','page-about','page-game-detail'];routeTarget=(Math.max(0,order.indexOf(page.id))%4-1.5)*.075;activePage=page;}
+        routeX+=(routeTarget-routeX)*ease;
+        const scroll=window.scrollY/Math.max(1,height);
+        sceneX+=(routeX-sceneX)*ease;
+        sceneY+=(Math.tanh(scroll*.55)*.34-sceneY)*ease;
         // Preserve the original render resolution, all 12 layers and all 5 noise octaves.
         // Integrate in stable substeps, but do not submit redundant expensive GPU frames.
         if(mobileBackground()){pointerActive=0;wakeStrength=0;current.x=target.x=wakePosition.x=.5;current.y=target.y=wakePosition.y=.5;velocity.x=velocity.y=0;}else{let remaining=dt;while(remaining>0){const step=Math.min(remaining,1/60);updateFluid(step);remaining-=step;}}
@@ -186,6 +197,7 @@
 
       function start() {
         if (motion.matches) {
+          sceneX=sceneY=0;
           render();
           return;
         }
