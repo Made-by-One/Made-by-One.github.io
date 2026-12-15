@@ -52,7 +52,7 @@
 
   async function boot() {
     try {
-      const response = await fetch("./assets/nebula-background-v1.glsl?v=1.0.3", {
+      const response = await fetch("./assets/nebula-background-v1.glsl?v=1.0.4", {
         cache: "force-cache"
       });
       if (!response.ok) throw new Error("Nebula shader could not be loaded.");
@@ -94,6 +94,7 @@
       let lastFrame = 0;
       let lastPaint = 0;
       let sceneX=0,sceneY=0,routeX=0,routeTarget=0;
+      let cameraX=0,cameraY=0,aimX=0,aimY=0;
       let activePage=document.querySelector('.page:not(.hidden)');
       let lastInput = -Infinity;
       let scrollUntil=0, timer=0;
@@ -181,8 +182,11 @@
         if(page&&page!==activePage){const order=['page-home','page-projects','page-games','page-docs','page-doc','page-about','page-game-detail'];routeTarget=(Math.max(0,order.indexOf(page.id))%4-1.5)*.075;activePage=page;}
         routeX+=(routeTarget-routeX)*ease;
         const scroll=window.scrollY/Math.max(1,height);
-        sceneX+=(routeX-sceneX)*ease;
-        sceneY+=(Math.tanh(scroll*.55)*.34-sceneY)*ease;
+        const mobileCamera=mobileBackground();
+        cameraX+=((mobileCamera?0:aimX)-cameraX)*ease;
+        cameraY+=((mobileCamera?0:aimY)-cameraY)*ease;
+        sceneX+=(routeX+cameraX*.19-sceneX)*ease;
+        sceneY+=(Math.tanh(scroll*.55)*.34+cameraY*.13-sceneY)*ease;
         // Preserve the original render resolution, all 12 layers and all 5 noise octaves.
         // Integrate in stable substeps, but do not submit redundant expensive GPU frames.
         if(mobileBackground()){pointerActive=0;wakeStrength=0;current.x=target.x=wakePosition.x=.5;current.y=target.y=wakePosition.y=.5;velocity.x=velocity.y=0;}else{let remaining=dt;while(remaining>0){const step=Math.min(remaining,1/60);updateFluid(step);remaining-=step;}}
@@ -197,7 +201,7 @@
 
       function start() {
         if (motion.matches) {
-          sceneX=sceneY=0;
+          sceneX=sceneY=cameraX=cameraY=aimX=aimY=0;
           render();
           return;
         }
@@ -228,6 +232,8 @@
       window.addEventListener("pointermove", event => {
         if(mobileBackground()||event.pointerType==="touch")return;
         lastInput=performance.now();
+        aimX=2*event.clientX/Math.max(1,width)-1;
+        aimY=1-2*event.clientY/Math.max(1,height);
         target.x = event.clientX / Math.max(1, width);
         target.y = 1 - event.clientY / Math.max(1, height);
         pointerActive = 1;
@@ -235,6 +241,7 @@
 
       document.documentElement.addEventListener("pointerleave", () => {
         pointerActive = 0;
+        aimX=aimY=0;
       });
 
       document.addEventListener("visibilitychange", () => {
