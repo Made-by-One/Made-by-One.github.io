@@ -1494,7 +1494,24 @@ async function init() {
 window.addEventListener('load', init);
 
 function renderHomeOverview(){
- const tools=document.getElementById("homeTools"),news=document.getElementById("homeNews");
- if(tools)tools.innerHTML=((SITE_CONFIG&&SITE_CONFIG.products)||[]).slice(0,2).map((p,i)=>`<article class="card home-project-card" data-project-index="${i}"><span class="home-project-art" aria-hidden="true"></span><h3 class="card-title">${escapeHtml(p.name)}</h3><p class="card-desc">${escapeHtml(pickLocalized(p.desc)||"")}</p></article>`).join("");
- if(news){const item=[...(NEWS_CACHE||[])].sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")))[0];news.innerHTML=item?`<article class="news-item"><div class="news-body"><div class="news-meta"><span class="news-date">${escapeHtml(item.date||"")}</span></div><h3 class="news-title">${escapeHtml(pickLocalized(item.title))}</h3><div class="news-text">${escapeHtml(pickLocalized(item.text))}</div></div></article>`:"";}
+ const tools=document.getElementById("homeTools");
+ const gameFeature=document.getElementById("homeGameFeature");
+ const news=document.getElementById("homeNews");
+ if(tools){
+  tools.innerHTML=((SITE_CONFIG&&SITE_CONFIG.products)||[]).slice(0,3).map((p,i)=>
+   `<a class="home-project-card" data-project-index="${i}" href="#projects" onclick="switchPageByKey('projects');return false" aria-label="${escapeHtml(p.name)}"><span class="home-project-surface" aria-hidden="true"></span></a>`
+  ).join("");
+ }
+ if(gameFeature){
+  const game=((SITE_CONFIG&&SITE_CONFIG.games)||[])[0];
+  gameFeature.innerHTML=game?`<a class="home-game-card" href="#games" onclick="switchPageByKey('games');return false" aria-label="${escapeHtml(game.name)}">
+   <span class="home-game-art" aria-hidden="true"></span>
+   <span class="home-game-info" aria-hidden="true"><span class="home-game-line home-game-line-primary"></span><span class="home-game-line"></span><span class="home-game-line home-game-line-short"></span><span class="home-game-arrow">→</span></span>
+   <span class="home-game-sr">${escapeHtml(game.name)}</span>
+  </a>`:"";
+ }
+ if(news){
+  const item=[...(NEWS_CACHE||[])].sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")))[0];
+  news.innerHTML=item?`<article class="news-item"><div class="news-body"><div class="news-meta"><span class="news-date">${escapeHtml(item.date||"")}</span></div><h3 class="news-title">${escapeHtml(pickLocalized(item.title))}</h3><div class="news-text">${escapeHtml(pickLocalized(item.text))}</div></div></article>`:"";
+ }
 }
