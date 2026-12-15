@@ -172,7 +172,56 @@ html body :is(#themeMenu,#langMenu) button.lang-item.active::after {content:"✓
 <link rel="stylesheet" href="./assets/spatial-motion-v1.css?v=2">
 </head>
 <body>
-<div id="mbo-boot" role="status" aria-label="Loading"><div class="mbo-boot-chip"><span class="mbo-boot-grid" aria-hidden="true"></span><span class="mbo-boot-label">Loading</span></div></div><script>(()=>{const root=document.getElementById('mbo-boot');if(!root)return;const grid=root.querySelector('.mbo-boot-grid');const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;const dots=Array.from({length:49},(_,i)=>{const d=document.createElement('i');grid.append(d);return d;});const label=root.querySelector('.mbo-boot-label');const ru=(navigator.language||'').startsWith('ru');label.textContent=ru?'Загрузка':'Loading';let raf=0,stopped=false;const begin=performance.now();function paint(now){if(stopped)return;const t=(now-begin)/1000;dots.forEach((d,i)=>{const x=i%7-3,y=Math.floor(i/7)-3,r=Math.hypot(x,y),a=Math.atan2(y,x);const ring=Math.exp(-Math.pow((r-(1.8+1.1*Math.sin(t*4)))*1.6,2));const spin=Math.pow(Math.max(0,Math.cos(a-t*6+r*.7)),5);d.style.opacity=String(.09+.88*Math.max(ring*.9,spin*.75));});if(!reduced)raf=requestAnimationFrame(paint);}paint(begin);function finish(){if(stopped)return;stopped=true;cancelAnimationFrame(raf);root.classList.add('done');setTimeout(()=>root.remove(),reduced?0:570);}function ready(){setTimeout(finish,Math.max(0,(reduced?0:1850)-(performance.now()-begin)));}if(window.__mboContentReady)ready();else window.addEventListener('mbo-content-ready',ready,{once:true});setTimeout(finish,6500);})();</script>
+<div id="mbo-boot" role="status" aria-label="Loading"><div class="mbo-boot-chip"><span class="mbo-boot-grid" aria-hidden="true"></span><span class="mbo-boot-label">Loading</span></div></div><script>(()=>{
+ const root=document.getElementById('mbo-boot');if(!root)return;
+ const translations={en:'Loading',ru:'Загрузка',uk:'Завантаження',es:'Cargando',de:'Laden',fr:'Chargement',pt:'Carregando',zh:'加载中'};
+ const supported=code=>Object.prototype.hasOwnProperty.call(translations,code);
+ let lang='en';
+ try{const saved=localStorage.getItem('mbo_lang');if(localStorage.getItem('mbo_lang_manual')&&supported(saved))lang=saved;
+ else lang=(navigator.languages?.length?navigator.languages:[navigator.language]).map(x=>String(x).toLowerCase().split('-')[0]).find(supported)||'en';}
+ catch(e){lang=String(navigator.language||'en').split('-')[0].toLowerCase();if(!supported(lang))lang='en';}
+ const label=root.querySelector('.mbo-boot-label');label.textContent=translations[lang];root.lang=lang;root.setAttribute('aria-label',translations[lang]);
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const grid=root.querySelector('.mbo-boot-grid');
+ const dots=Array.from({length:49},()=>{const d=document.createElement('i');grid.append(d);return d;});
+ const begin=performance.now();let raf=0,stopped=false;
+ function paint(now){if(stopped)return;const t=(now-begin)/1000;dots.forEach((d,i)=>{const x=i%7-3,y=Math.floor(i/7)-3,r=Math.hypot(x,y),a=Math.atan2(y,x);const ring=Math.exp(-Math.pow((r-(1.8+1.1*Math.sin(t*4)))*1.6,2));const spin=Math.pow(Math.max(0,Math.cos(a-t*6+r*.7)),5);d.style.opacity=String(.09+.88*Math.max(ring*.9,spin*.75));});if(!reduced)raf=requestAnimationFrame(paint);}
+ paint(begin);
+ function finish(){
+  if(stopped)return;stopped=true;cancelAnimationFrame(raf);
+  if(reduced){root.remove();return;}
+  // Rasterize the small loading panel, then dissolve the whole overlay in a single canvas.
+  const chip=root.querySelector('.mbo-boot-chip'),box=chip.getBoundingClientRect(),r=grid.getBoundingClientRect(),lr=label.getBoundingClientRect();
+  const W=root.clientWidth,H=root.clientHeight;
+  const canvas=document.createElement('canvas'),scale=Math.min(devicePixelRatio||1,2);
+  canvas.width=Math.ceil(W*scale);canvas.height=Math.ceil(H*scale);
+  canvas.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
+  const ctx=canvas.getContext('2d');
+  if(!ctx||!W||!H){root.classList.add('done');setTimeout(()=>root.remove(),570);return;}
+  const styles=getComputedStyle(root),cs=getComputedStyle(chip),ls=getComputedStyle(label);
+  ctx.scale(scale,scale);ctx.fillStyle=styles.backgroundColor;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle=cs.backgroundColor;ctx.fillRect(box.x,box.y,box.width,box.height);
+  ctx.strokeStyle=cs.borderTopColor;ctx.lineWidth=1;ctx.strokeRect(box.x+.5,box.y+.5,box.width-1,box.height-1);
+  ctx.fillStyle=styles.color;
+  dots.forEach(d=>{const q=d.getBoundingClientRect();ctx.globalAlpha=Number(getComputedStyle(d).opacity);ctx.fillRect(q.x,q.y,q.width,q.height);});
+  ctx.globalAlpha=Number(ls.opacity);ctx.font=ls.fontSize+' '+ls.fontFamily;ctx.textBaseline='middle';ctx.fillText(label.textContent,lr.x,lr.y+lr.height/2);ctx.globalAlpha=1;
+  root.append(canvas);chip.style.visibility='hidden';root.style.background='transparent';root.style.transition='none';
+  const size=Math.max(7,Math.ceil(Math.sqrt(W*H/18000))),cells=[];
+  for(let y=0;y<H;y+=size)for(let x=0;x<W;x+=size){
+   const distance=Math.hypot((x-W/2)/W,(y-H/2)/H);
+   cells.push({x,y,at:distance*.38+Math.random()*.62});
+  }
+  cells.sort((a,b)=>a.at-b.at);let index=0;const start=performance.now(),duration=520;
+  function dissolve(now){
+   const p=Math.min(1,(now-start)/duration),threshold=p*p*(3-2*p);
+   while(index<cells.length&&cells[index].at<=threshold){const c=cells[index++];ctx.clearRect(c.x,c.y,size,size);}
+   if(p<1)requestAnimationFrame(dissolve);else root.remove();
+  }
+  requestAnimationFrame(dissolve);setTimeout(()=>root.remove(),1000);
+ }
+ function ready(){const actual=document.documentElement.lang;if(supported(actual)){label.textContent=translations[actual];root.lang=actual;root.setAttribute('aria-label',translations[actual]);}setTimeout(finish,Math.max(0,(reduced?0:1850)-(performance.now()-begin)));}
+ if(window.__mboContentReady)ready();else window.addEventListener('mbo-content-ready',ready,{once:true});setTimeout(finish,6500);
+})();</script>
   <script>
     /* Класс ставится до отрисовки: без JS и при reduced motion контент виден сразу */
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
