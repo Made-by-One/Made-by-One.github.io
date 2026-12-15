@@ -89,15 +89,14 @@
 #projectsList .product-showcase .card-actions .btn{min-height:44px}
 #projectsList .product-showcase .feature-list{line-height:1.55}
 #gamesList .game-card .card-actions .btn{min-height:44px}
-</style><style>#newsList .news-media{aspect-ratio:2/1;overflow:hidden;border-radius:16px;background:var(--surface)}#newsList .news-media img{display:block;width:100%;height:100%;object-fit:cover}#newsList .news-text{line-height:1.65;white-space:pre-line}#newsList .news-downloads{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#newsList .news-downloads .btn{min-height:40px}</style><style>/* 6.0 composition only */
+</style><style>/* 6.0 composition only */
 .home-section{margin-block:clamp(30px,5vw,64px)}
 .home-section-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
 .home-section-head h2{font-size:clamp(22px,3vw,32px);margin:0;letter-spacing:-.025em}
 #homeTools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 #homeTools .card{display:flex;flex-direction:column;gap:10px;min-width:0;padding:20px}
 #homeTools .card-title{font-size:clamp(18px,2vw,24px);overflow-wrap:anywhere}
-#homeNews .news-item{margin:0}
-#homeNews .news-text{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
 @media(max-width:700px){#homeTools{grid-template-columns:1fr}.home-section-head .btn{flex-shrink:0}.home-section-head h2{overflow-wrap:anywhere}}
 </style><style>/* 6.1 information hierarchy; existing materials retained */
 #gamesList .game-meta{grid-template-columns:repeat(2,minmax(0,1fr));padding-block:12px;border-block:1px solid var(--line)}
@@ -106,13 +105,6 @@
 #projectsList .card-desc{margin-block:8px}
 #projectsList .feature-list{margin-block:8px 16px}
 #projectsList .card-actions .btn:not(.btn-primary){flex:1;justify-content:center}
-</style><style>/* 6.3 news topic navigation */
-.news-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;align-items:center}
-.news-filters:empty{display:none}
-.news-filters .news-filter{display:inline-flex;align-items:center;gap:8px;min-height:44px;white-space:nowrap}
-.news-filters .news-filter.active{border-color:var(--accent);color:var(--text);box-shadow:inset 0 1px 2px #ffffff40,0 0 0 1px var(--accent)}
-.news-count{font-size:.8em;opacity:.7;font-variant-numeric:tabular-nums}
-@media(max-width:600px){.news-filters{gap:6px;margin-bottom:18px}.news-filters .news-filter{padding-inline:12px;flex:0 1 auto}}
 </style><style id="desktop-composition-v64">
 @media(min-width:901px){
 :root{--measure:1120px;--pad:28px;--section:clamp(32px,4vw,56px)}
@@ -139,9 +131,7 @@
 #projectsList .product-showcase .card-actions .btn,#gamesList .game-card .card-actions .btn,.btn{height:38px;min-height:38px;padding-inline:15px;font-size:13px}
 .growth{padding:20px;margin-top:16px}
 .studio-overview{margin-top:24px;padding-block:18px}
-.news-body{padding:20px}
-.news-media img{max-height:260px}
-.news-title{font-size:20px}
+
 .site-footer{margin-top:40px;padding-top:24px}
 }
 @media(min-width:901px) and (max-height:800px){
@@ -151,7 +141,7 @@
 </style>
 
   <link rel="stylesheet" href="./assets/editorial-v1.css?v=4.1">
-  <link rel="stylesheet" href="./assets/monochrome-nebula-v1.css?v=1.0.3">
+  <link rel="stylesheet" href="./assets/monochrome-nebula-v1.css?v=1.0.4">
 </head>
 <body>
   <script>
@@ -173,7 +163,7 @@
         <button class="nav-item active" data-page="home" onclick="switchPage('home', this)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/></svg><span data-i18n="nav.home">Home</span></button>
         <button class="nav-item" data-page="projects" onclick="switchPage('projects', this)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span data-i18n="nav.projects">Projects</span></button>
         <button class="nav-item" data-page="games" onclick="switchPage('games', this)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10c3 0 5 9 3 10-2 2-4-3-6-3h-4c-2 0-4 5-6 3-2-1 0-10 3-10zM6 10v4m-2-2h4m8-1h.01m3 2h.01"/></svg><span data-i18n="nav.games">Games</span></button>
-        <button class="nav-item" data-page="news" onclick="switchPage('news', this)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span data-i18n="nav.news">News</span></button>
+        
         <button class="nav-item" data-page="docs" onclick="switchPage('docs', this)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5C8 2 4 4 3 5v14c3-2 6-2 9 0 3-2 6-2 9 0V5c-3-2-6-2-9 0v14"/></svg><span data-i18n="nav.docs">Docs</span></button></nav></div>
 
       <div class="header-tools">
@@ -242,10 +232,7 @@
     <div id="homeGameFeature" class="studio-feature"></div>
   </section>
 </div>
-<section class="home-section home-news" aria-labelledby="homeNewsHeading">
-  <div class="home-section-head"><h2 id="homeNewsHeading" data-i18n="news.title">News</h2></div>
-  <div id="homeNews"></div>
-</section>
+
     </section>
 
     <!-- ================= PROJECTS ================= -->
@@ -266,19 +253,6 @@
         <p class="page-sub" data-i18n="games.subtitle">In development — coming soon</p>
       </div>
       <div id="gamesList" class="stack"></div>
-    </section>
-
-    <!-- ================= NEWS ================= -->
-    <section class="page hidden" id="page-news">
-      <div class="page-head" data-reveal>
-        
-        <h1 class="page-title" data-i18n="news.title">News</h1>
-        <p class="page-sub" data-i18n="news.subtitle">Latest updates from the studio</p>
-      </div>
-      <div id="newsFilters" class="news-filters" role="group" aria-label="Filter news"></div>
-      <div id="newsList" class="stack" aria-live="polite">
-        <div class="empty" data-i18n="news.loading">Loading news…</div>
-      </div>
     </section>
 
     <!-- ================= DOCS ================= -->
@@ -417,7 +391,7 @@
     </footer>
   </main>
 
-<script src="./assets/studio-v48.js?v=6.4.9"></script>
+<script src="./assets/studio-v48.js?v=6.4.10"></script>
 <script src="./assets/nebula-background-v1.js?v=1.0.2"></script>
 </body>
 </html>
