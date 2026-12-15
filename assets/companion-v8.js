@@ -155,6 +155,7 @@ if(!renderer){const fresh=canvas.cloneNode();canvas.replaceWith(fresh);canvas=fr
 canvas.dataset.renderer=renderer.name;
 function draw(){if(!W)return;eyeTexture(eyePose());renderer.draw(motion.matches?0:(Math.sin(time*1.65)*.012*(1-.65*sleepy)+reactionBob)*W)}
 function resize(){const r=canvas.getBoundingClientRect();if(r.width<1)return;const n=Math.max(64,Math.min(renderer.name==='webgl'?360:240,Math.round(r.width*Math.min(devicePixelRatio||1,2))));if(n!==W){W=n;canvas.width=canvas.height=W;renderer.resize()}draw()}
+const coarsePointer=matchMedia('(pointer: coarse)');
 let raf=0,last=0,painted=0,blinkI=0;const periods=[3.7,4.6,3.3,5.1,4.2];
 function frame(now){
  raf=0;if(document.hidden||!inView)return;
@@ -201,7 +202,7 @@ function frame(now){
   if(Math.abs(gazeX-gx)<.0005)gazeX=gx;
   if(Math.abs(gazeY-gy)<.0005)gazeY=gy;
  }
- const interval=renderer.name==='webgl'?16:32;if(now-painted>=interval){draw();painted=now;}
+ const interval=coarsePointer.matches?33:(renderer.name==='webgl'?16:32);if(now-painted>=interval){draw();painted=now;}
  if(!motion.matches||time-squintAt<1.15){raf=requestAnimationFrame(frame)}else{draw();last=0;}
 }
 function start(){if(!raf&&!document.hidden&&inView){last=0;raf=requestAnimationFrame(frame)}}
