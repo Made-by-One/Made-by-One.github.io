@@ -13,6 +13,7 @@ uniform vec2 uWakePosition;
 uniform float uWakeStrength;
 uniform float uLightTheme;
 uniform vec2 uSceneOffset;
+uniform sampler2D uGradientLUT;
 
 const int VOLUME_STEPS = 12;
 
@@ -23,8 +24,8 @@ float hash12(vec2 p) {
 }
 
 vec2 gradient2(vec2 p) {
-    float angle = hash12(p) * 6.28318530718;
-    return vec2(cos(angle), sin(angle));
+    vec4 packed = texture2D(uGradientLUT, (mod(p, 256.0) + 0.5) / 256.0);
+    return (packed.rb * 65280.0 + packed.ga * 255.0) / 65535.0 * 2.0 - 1.0;
 }
 
 float perlin(vec2 p) {
