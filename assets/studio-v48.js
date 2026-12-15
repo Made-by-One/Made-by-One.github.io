@@ -185,6 +185,7 @@ document.getElementById('langBtn').addEventListener('click', e => {
   e.stopPropagation();
   const menu = document.getElementById('langMenu');
   const open = !menu.classList.contains('open');
+  closeThemeMenu();
   menu.classList.toggle('open', open);
   document.getElementById('langBtn').setAttribute('aria-expanded', String(open));
 });
@@ -204,7 +205,7 @@ const THEME_OPTIONS = [
 
 function getThemePref() {
   const saved = localStorage.getItem(THEME_KEY);
-  return THEME_OPTIONS.some(([key]) => key === saved) ? saved : "light";
+  return THEME_OPTIONS.some(([key]) => key === saved) ? saved : "system";
 }
 
 function systemTheme() {
