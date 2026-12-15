@@ -36,13 +36,36 @@ const eyes=eyeSpec.map((e,k)=>{
 const MAX_YAW=14*Math.PI/180, MAX_PITCH=9*Math.PI/180;
 let maskState='',gazeX=0,gazeY=0,lookX=0,lookY=0,secondBlink=-99;
 let routeAt=-99, lastPage=null, pointerPresent=false, inView=true, lastHello=-99;
+// Contextual expressions use the original eye contours and bounded head angles.
+let emotion={kind:'neutral',at:-99,duration:1,priority:0}, sleepy=0, activity=performance.now(), attention=null;
+let lastAction=-99,lastScroll=-99,previousScroll=window.scrollY,scrollDirection=1,reactionPitch=0,reactionYaw=0,reactionBob=0;
+function react(kind,duration=1,priority=1){
+ if(motion.matches||!inView||document.hidden)return;
+ if(time-emotion.at<emotion.duration&&priority<emotion.priority)return;
+ emotion={kind,at:time,duration,priority};
+}
+function expression(){
+ const phase=(time-emotion.at)/emotion.duration;
+ const e=phase>=0&&phase<1?smooth(Math.min(phase*5,1))*smooth(Math.min((1-phase)*3,1)):0;
+ return {e,kind:emotion.kind,phase};
+}
+function wake(){
+ const wasIdle=performance.now()-activity>25000;
+ activity=performance.now();
+ if(wasIdle&&sleepy>.28)react('wake',1.25,4);
+}
 function eyePose(){
  const a=time-squintAt;
  let happy=0;
  if(a>=0&&a<1.12){if(a<.16)happy=smooth(a/.16);else if(a<.63)happy=1;else happy=1-smooth((a-.63)/.49);}
  let blink=0;const b=time-blinkAt;
  if(b>=0&&b<.31){if(b<.09)blink=smooth(b/.09);else if(b<.125)blink=1;else blink=1-smooth((b-.125)/.185);}
- return {open:(1-.68*happy)*(1-blink),happy};
+ const {e,kind}=expression();
+ const delight=kind==='delight'||kind==='theme'||kind==='greet'?e*.42:0;
+ const curious=kind==='curious'||kind==='wake'?e:0;
+ happy=Math.max(happy,delight);
+ const open=(1-.68*happy)*(1-blink)*(1-.83*sleepy)*(1+.11*curious);
+ return {open,happy};
 }
 function eyeTexture(pose){
  // Quantized state avoids texture uploads when the visible eye pose is unchanged.
@@ -120,29 +143,44 @@ return {name:'canvas',resize,draw(bob){colors();draw(bob)}};}
 let renderer;try{renderer=gpu()}catch(e){console.warn('WebGL fallback',e)}
 if(!renderer){const fresh=canvas.cloneNode();canvas.replaceWith(fresh);canvas=fresh;renderer=cpu()}
 canvas.dataset.renderer=renderer.name;
-function draw(){if(!W)return;eyeTexture(eyePose());renderer.draw(motion.matches?0:Math.sin(time*1.65)*W*.012)}
+function draw(){if(!W)return;eyeTexture(eyePose());renderer.draw(motion.matches?0:(Math.sin(time*1.65)*.012*(1-.65*sleepy)+reactionBob)*W)}
 function resize(){const r=canvas.getBoundingClientRect();if(r.width<1)return;const n=Math.max(64,Math.min(renderer.name==='webgl'?360:240,Math.round(r.width*Math.min(devicePixelRatio||1,2))));if(n!==W){W=n;canvas.width=canvas.height=W;renderer.resize()}draw()}
 let raf=0,last=0,painted=0,blinkI=0;const periods=[3.7,4.6,3.3,5.1,4.2];
 function frame(now){
  raf=0;if(document.hidden||!inView)return;
  const dt=last?Math.min(.10,(now-last)/1000):0;last=now;time+=dt;
  if(!motion.matches){
-  if(time>=nextBlink){blinkAt=time;nextBlink=time+periods[blinkI++%periods.length];if(blinkI%4===0)secondBlink=time+.39;}
+  if(time>=nextBlink&&sleepy<.85){blinkAt=time;nextBlink=time+periods[blinkI++%periods.length];if(blinkI%4===0)secondBlink=time+.39;}
   if(secondBlink>0&&time>=secondBlink){blinkAt=time;secondBlink=-99;}
   // Exponential interpolation is monotonic, with no spring overshoot.
   const f=1-Math.exp(-dt*5.8),g=1-Math.exp(-dt*13);
+  const inactive=(performance.now()-activity)/1000;
+  sleepy+=((inactive>25?1:0)-sleepy)*(1-Math.exp(-dt*1.8));
+  if(attention&&time>attention.until)attention=null;
+  const {kind,e,phase}=expression();
+  const wave=Math.sin(Math.PI*clamp(phase,0,1))*e;
+  let nodTarget=0,yawTarget=0,bobTarget=0;
+  if(kind==='delight'||kind==='greet'){nodTarget=-.055*wave;bobTarget=-.024*wave;}
+  if(kind==='curious'){nodTarget=.035*e;yawTarget=.018*e;}
+  if(kind==='theme'){nodTarget=-.035*wave;bobTarget=-.016*wave;}
+  if(kind==='scroll'){nodTarget=.032*e*scrollDirection;}
+  if(kind==='wake'){nodTarget=.055*wave;bobTarget=-.028*wave;}
+  reactionPitch+=(nodTarget-reactionPitch)*f;
+  reactionYaw+=(yawTarget-reactionYaw)*f;
+  reactionBob+=(bobTarget-reactionBob)*f;
   // The same head geometry follows the cursor, with a tiny idle tilt and a single greeting nod.
   const a=time-routeAt;
   const nod=a>=0&&a<.84 ? Math.sin(Math.PI*a/.84)*Math.sin(Math.PI*a/.84)*.045 : 0;
   const idleYaw=pointerPresent?0:Math.sin(time*.66)*.027;
   const idlePitch=pointerPresent?0:Math.sin(time*.85)*.018;
-  const targetYaw=clamp(ty+idleYaw,-MAX_YAW,MAX_YAW);
-  const targetPitch=clamp(tp+idlePitch-nod,-MAX_PITCH,MAX_PITCH);
+  const focusX=attention?attention.x:lookX,focusY=attention?attention.y:lookY;
+  const targetYaw=clamp((attention?focusX*MAX_YAW:ty)*(1-.85*sleepy)+idleYaw+reactionYaw,-MAX_YAW,MAX_YAW);
+  const targetPitch=clamp((attention?-focusY*MAX_PITCH:tp)*(1-.85*sleepy)+idlePitch-nod+reactionPitch-.035*sleepy,-MAX_PITCH,MAX_PITCH);
   yaw+=(targetYaw-yaw)*f;pitch+=(targetPitch-pitch)*f;
   // Eyes catch the target first, then settle as the head catches up.
   // Both eyes share the same displacement; no widening or independent wobble.
-  const gx=clamp(lookX*.40+(ty-yaw)/MAX_YAW*.60,-1,1);
-  const gy=clamp(lookY*.40-(tp-pitch)/MAX_PITCH*.60,-1,1);
+  const gx=clamp(focusX*.40+(targetYaw-yaw)/MAX_YAW*.60,-1,1);
+  const gy=clamp(focusY*.40-(targetPitch-pitch)/MAX_PITCH*.60,-1,1);
   gazeX+=(gx-gazeX)*g;gazeY+=(gy-gazeY)*g;
   if(Math.abs(gazeX-gx)<.0005)gazeX=gx;
   if(Math.abs(gazeY-gy)<.0005)gazeY=gy;
@@ -152,7 +190,7 @@ function frame(now){
 }
 function start(){if(!raf&&!document.hidden&&inView){last=0;raf=requestAnimationFrame(frame)}}
 function stop(){if(raf)cancelAnimationFrame(raf);raf=0;last=0}
-function squint(){squintAt=time;blinkAt=secondBlink=-99;nextBlink=time+3.4;start()}
+function squint(){wake();react('delight',1.12,5);squintAt=time;blinkAt=secondBlink=-99;nextBlink=time+3.4;start()}
 canvas.addEventListener('click',squint);
 canvas.addEventListener('pointerenter',e=>{
  if(e.pointerType==='touch'||motion.matches||time-lastHello<3||time-squintAt<1.12||time-blinkAt<.4)return;
@@ -160,7 +198,7 @@ canvas.addEventListener('pointerenter',e=>{
 });canvas.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();squint()}});
 window.addEventListener('pointermove',e=>{
  if(motion.matches||e.pointerType==='touch')return;
- pointerPresent=true;
+ pointerPresent=true;wake();attention=null;
  const r=canvas.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
  // Normalize to the available screen space rather than snapping at the model edge.
  const dx=e.clientX-cx,dy=e.clientY-cy;
@@ -172,7 +210,7 @@ window.addEventListener('pointermove',e=>{
 },{passive:true});
 function resetLook(){pointerPresent=false;ty=tp=lookX=lookY=0;}
 document.documentElement.addEventListener('pointerleave',resetLook);window.addEventListener('blur',resetLook);
-const syncTheme=()=>{dark=isDark();draw()};theme.addEventListener('change',syncTheme);new MutationObserver(syncTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});motion.addEventListener('change',()=>{if(motion.matches){resetLook();yaw=pitch=gazeX=gazeY=0;blinkAt=secondBlink=squintAt=-99;stop();draw()}else start()});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else if(!motion.matches||time-squintAt<1.15)start()});
+const syncTheme=()=>{const next=isDark();if(next!==dark){dark=next;wake();react('theme',1.1,3);}draw()};theme.addEventListener('change',syncTheme);new MutationObserver(syncTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});motion.addEventListener('change',()=>{if(motion.matches){resetLook();yaw=pitch=gazeX=gazeY=0;sleepy=reactionPitch=reactionYaw=reactionBob=0;emotion.at=-99;attention=null;blinkAt=secondBlink=squintAt=-99;stop();draw()}else start()});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else if(!motion.matches||time-squintAt<1.15)start()});
 // Move the one existing canvas, never create a second renderer.
 // Every section reserves its own space so the companion cannot cover links or cards.
 const pages=[...document.querySelectorAll('main .page')];
@@ -194,10 +232,43 @@ function placeCompanion(){
  }
  if(!slot)return;
  if(canvas.parentElement!==slot)slot.append(canvas);
- if(lastPage&&!motion.matches){routeAt=time;resetLook();if(time-squintAt>=1.12){blinkAt=time+.12;secondBlink=-99;nextBlink=time+3.6;}}
+ if(lastPage&&!motion.matches){wake();react('greet',1.05,3);routeAt=time;resetLook();if(time-squintAt>=1.12){blinkAt=time+.12;secondBlink=-99;nextBlink=time+3.6;}}
  lastPage=page;
  requestAnimationFrame(resize);
 }
+// Observe interactions without canceling or altering normal site behavior.
+const actionable='a[href],button:not([disabled]),summary,input,select,textarea,[role="button"]';
+function lookAt(el){
+ const r=el.getBoundingClientRect(),c=canvas.getBoundingClientRect();
+ const cx=c.left+c.width/2,cy=c.top+c.height/2,dx=r.left+r.width/2-cx,dy=r.top+r.height/2-cy;
+ attention={x:clamp(dx/Math.max(1,dx<0?cx:innerWidth-cx),-1,1),y:clamp(dy/Math.max(1,dy<0?cy:innerHeight-cy),-1,1),until:time+1.35};
+}
+document.addEventListener('focusin',event=>{
+ if(!(event.target instanceof Element))return;
+ const el=event.target.closest(actionable);
+ if(!el||el===canvas)return;
+ wake();lookAt(el);react('curious',1.1,1);
+});
+document.addEventListener('pointerover',event=>{
+ if(event.pointerType==='touch'||!(event.target instanceof Element))return;
+ const el=event.target.closest(actionable);
+ if(!el||el===canvas||(event.relatedTarget instanceof Node&&el.contains(event.relatedTarget))||time-lastAction<1.4)return;
+ lastAction=time;wake();react('curious',.85,1);
+},{passive:true});
+document.addEventListener('click',event=>{
+ if(!(event.target instanceof Element))return;
+ const el=event.target.closest(actionable);
+ if(!el||el===canvas)return;
+ wake();lookAt(el);react('delight',.85,2);
+},{passive:true});
+window.addEventListener('keydown',wake,{passive:true});
+window.addEventListener('touchstart',wake,{passive:true});
+window.addEventListener('scroll',()=>{
+ const y=window.scrollY,delta=y-previousScroll;previousScroll=y;
+ if(Math.abs(delta)<3)return;
+ wake();
+ if(time-lastScroll>.8){lastScroll=time;scrollDirection=Math.sign(delta);react('scroll',.65,1);}
+},{passive:true});
 const pageObserver=new MutationObserver(placeCompanion);
 pages.forEach(page=>pageObserver.observe(page,{attributes:true,attributeFilter:['class']}));
 placeCompanion();
@@ -205,7 +276,7 @@ new ResizeObserver(resize).observe(canvas);
 if('IntersectionObserver' in window){
  new IntersectionObserver(([entry])=>{
   inView=entry.isIntersecting;
-  if(!inView)stop();else {resize();if(!motion.matches||time-squintAt<1.15)start();}
+  if(!inView)stop();else {wake();resize();if(!motion.matches||time-squintAt<1.15)start();}
  },{threshold:0}).observe(canvas);
 }
 resize();if(!motion.matches)start();
