@@ -524,3 +524,209 @@ html, body {
   #homeGameFeature .home-game-card { grid-template-columns: 1fr !important; }
   .home-game-art-wrap { min-height: 170px; }
 }
+
+
+/* v1.0.4 — compact layout: tighter header, smaller cards, no oversized page blocks. */
+@media (min-width: 901px) {
+  :root {
+    --measure: 1120px;
+    --pad: 24px;
+    --section: 30px;
+  }
+
+  .site-header {
+    width: calc(100% - 32px) !important;
+    max-width: 1120px !important;
+    top: 8px !important;
+    margin: 8px auto 0 !important;
+  }
+  .header-inner {
+    height: 54px !important;
+    padding-inline: 20px !important;
+    gap: 12px !important;
+  }
+  .brand {
+    gap: 8px !important;
+    margin-right: 16px !important;
+    padding-right: 18px !important;
+    font-size: 14px !important;
+  }
+  .brand-mark { width: 26px !important; height: 26px !important; font-size: 16px !important; }
+  #desktopNavSlot #menuList { gap: 4px !important; }
+  #desktopNavSlot #menuList .nav-item {
+    min-height: 34px !important;
+    padding: 6px 10px !important;
+    gap: 6px !important;
+    font-size: 12px !important;
+  }
+  #desktopNavSlot #menuList .nav-item svg { width: 14px; height: 14px; }
+  .header-tools { gap: 7px !important; margin-left: auto !important; }
+  .header-tools .lang-btn {
+    min-width: 104px !important;
+    min-height: 34px !important;
+    height: 34px !important;
+    padding-inline: 9px !important;
+    font-size: 11px !important;
+  }
+
+  main {
+    width: calc(100% - 32px) !important;
+    max-width: 1120px !important;
+  }
+  .page { padding-top: 14px !important; }
+  #page-home { padding-top: 10px !important; }
+  .page-head { padding-bottom: 14px !important; }
+  .page-title {
+    margin-top: 0 !important;
+    font-size: clamp(30px, 3vw, 40px) !important;
+    line-height: 1 !important;
+  }
+  .page-sub { margin-top: 8px !important; font-size: 13px !important; line-height: 1.5 !important; }
+
+  .hero {
+    min-height: 330px !important;
+    padding: 34px 20px 24px !important;
+    gap: 28px !important;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr) !important;
+  }
+  .hero-title { font-size: clamp(48px, 4.6vw, 62px) !important; line-height: .9 !important; }
+  .hero-sub { max-width: 44ch !important; margin-top: 16px !important; font-size: 14px !important; }
+  .hero-actions { gap: 12px !important; margin-top: 20px !important; }
+  .hero-actions .btn {
+    min-width: 116px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    padding-inline: 14px !important;
+    font-size: 12px !important;
+  }
+  .hero-visual { min-height: 240px !important; max-height: 300px !important; }
+  .home-feature-grid { gap: 24px !important; margin-top: 22px !important; }
+  .home-section-head { margin-bottom: 10px !important; }
+  .home-section-head h2 { font-size: 20px !important; }
+  .home-games { padding-left: 20px !important; }
+  #homeTools { gap: 10px !important; }
+  #homeTools .home-project-card { height: 132px !important; }
+  .studio-feature .home-game-card,
+  #homeGameFeature .home-game-card { min-height: 136px !important; }
+  .home-game-art-wrap { min-height: 136px !important; }
+  .home-game-info { padding: 10px 12px !important; gap: 6px !important; }
+  .home-game-title { font-size: 18px !important; }
+  .home-game-tagline { font-size: 11px !important; }
+
+  /* Two readable columns instead of three oversized project panels. */
+  #projectsList {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+  #projectsList .product-showcase {
+    min-width: 0;
+    padding: 16px !important;
+    border-radius: 0 !important;
+  }
+  #projectsList .card-head {
+    flex-direction: row !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 7px 10px !important;
+  }
+  #projectsList .product-icon {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 0 !important;
+    font-size: 20px !important;
+  }
+  #projectsList .card-title { font-size: 21px !important; line-height: 1.15 !important; }
+  #projectsList .card-meta { font-size: 9px !important; letter-spacing: .07em !important; }
+  #projectsList .product-version { padding: 3px 7px !important; font-size: 10px !important; }
+  #projectsList .card-desc {
+    max-width: none !important;
+    margin: 8px 0 !important;
+    font-size: 13px !important;
+    line-height: 1.48 !important;
+  }
+  #projectsList .feature-list {
+    margin: 8px 0 12px !important;
+    gap: 6px 12px !important;
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+  }
+  #projectsList .feature-list li { gap: 6px !important; }
+  #projectsList .card-actions {
+    margin-top: auto !important;
+    padding-top: 12px !important;
+    gap: 6px !important;
+  }
+  #projectsList .card-actions .btn {
+    height: 34px !important;
+    min-height: 34px !important;
+    padding-inline: 10px !important;
+    font-size: 11px !important;
+  }
+
+  /* Game cards become compact horizontal panels instead of tall posters. */
+  #gamesList { grid-template-columns: 1fr !important; gap: 14px !important; }
+  #gamesList .game-card {
+    display: grid !important;
+    grid-template-columns: minmax(0, 280px) minmax(0, 1fr) !important;
+    align-items: stretch !important;
+    border-radius: 0 !important;
+  }
+  #gamesList .game-cover {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 4 / 3 !important;
+  }
+  #gamesList .game-body { padding: 16px !important; gap: 10px !important; }
+  #gamesList .card-title { font-size: 22px !important; }
+  #gamesList .game-desc { font-size: 13px !important; line-height: 1.5 !important; }
+  #gamesList .game-meta { padding-block: 8px !important; gap: 8px 12px !important; }
+  #gamesList .progress { margin-top: 8px !important; }
+  #gamesList .card-actions { margin-top: 8px !important; padding-top: 10px !important; }
+  #gamesList .card-actions .btn {
+    height: 34px !important;
+    min-height: 34px !important;
+    padding-inline: 12px !important;
+    font-size: 11px !important;
+  }
+  .site-footer { margin-top: 28px !important; padding-top: 18px !important; }
+}
+
+@media (min-width: 701px) and (max-width: 900px) {
+  #mobileNavSlot #menuList { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  #projectsList { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
+  #projectsList .product-showcase { padding: 14px !important; }
+  #projectsList .product-icon { width: 36px !important; height: 36px !important; font-size: 19px !important; }
+  #projectsList .card-title { font-size: 20px !important; }
+  #projectsList .card-desc { font-size: 13px !important; line-height: 1.5 !important; }
+  #projectsList .feature-list { margin: 8px 0 12px !important; gap: 6px 10px !important; font-size: 12px !important; }
+  #gamesList { grid-template-columns: 1fr !important; }
+  #gamesList .game-card { display: grid !important; grid-template-columns: minmax(0, 240px) minmax(0, 1fr) !important; }
+  #gamesList .game-cover { aspect-ratio: 4 / 3 !important; }
+  #gamesList .game-body { padding: 14px !important; gap: 9px !important; }
+}
+
+@media (max-width: 900px) {
+  #mobileNavSlot #menuList { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  #mobileNavSlot #menuList .nav-item { min-height: 48px !important; }
+  .page { padding-top: 14px !important; }
+  .page-title { font-size: clamp(30px, 6vw, 40px) !important; }
+  .page-sub { margin-top: 8px !important; font-size: 13px !important; }
+  #homeTools { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  #homeTools .home-project-card { height: 128px !important; }
+  #projectsList .product-showcase { padding: 14px !important; }
+  #projectsList .product-icon { width: 36px !important; height: 36px !important; font-size: 19px !important; }
+  #projectsList .card-title { font-size: 20px !important; }
+  #projectsList .card-desc { font-size: 13px !important; line-height: 1.5 !important; }
+  #projectsList .feature-list { margin: 8px 0 12px !important; gap: 6px 10px !important; font-size: 12px !important; }
+  #gamesList { grid-template-columns: 1fr !important; }
+}
+
+@media (max-width: 700px) {
+  #projectsList { grid-template-columns: minmax(0, 1fr) !important; }
+  #gamesList .game-card { display: flex !important; flex-direction: column !important; }
+  #gamesList .game-cover { aspect-ratio: 16 / 9 !important; }
+  #gamesList .game-body { padding: 14px !important; gap: 9px !important; }
+  #gamesList .card-title { font-size: 20px !important; }
+  #gamesList .game-desc { font-size: 13px !important; line-height: 1.5 !important; }
+}
