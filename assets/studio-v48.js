@@ -321,7 +321,29 @@ function replayMeters() {
   });
 }
 
-function switchPage(key, el) {
+let mboRouteTimer=0,mboRouteSeq=0;
+function switchPage(key,el){
+ const next=document.getElementById('page-'+key);
+ if(!next)return;
+ const old=document.querySelector('.page:not(.hidden)');
+ clearTimeout(mboRouteTimer);
+ const seq=++mboRouteSeq;
+ document.querySelectorAll('.page.mbo-leave,.page.mbo-enter').forEach(p=>p.classList.remove('mbo-leave','mbo-enter'));
+ if(key==='doc'||key==='game-detail'||!old||old===next||matchMedia('(prefers-reduced-motion: reduce)').matches||document.getElementById('mbo-boot')){commitPage(key,el);return;}
+ const order=['home','projects','games','docs','doc','about','game-detail'];
+ const dir=order.indexOf(key)>=order.indexOf(old.id.slice(5))?1:-1;
+ old.style.setProperty('--mbo-direction',(-dir*24)+'px');old.style.setProperty('--mbo-angle',(-dir*3)+'deg');
+ old.classList.add('mbo-leave');
+ mboRouteTimer=setTimeout(()=>{
+  if(seq!==mboRouteSeq)return;
+  old.classList.remove('mbo-leave');
+  commitPage(key,el);
+  next.style.setProperty('--mbo-direction',(dir*24)+'px');next.style.setProperty('--mbo-angle',(dir*3)+'deg');
+  next.classList.add('mbo-enter');
+  next.addEventListener('animationend',()=>next.classList.remove('mbo-enter'),{once:true});
+ },170);
+}
+function commitPage(key, el) {
   if (key !== "doc" && window.location.hash.indexOf("#docs/") === 0) {
     try {
       history.replaceState(null, "", window.location.pathname + window.location.search);
