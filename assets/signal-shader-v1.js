@@ -36,7 +36,11 @@
   `;
 
   const fragmentSource = `
+    #ifdef GL_FRAGMENT_PRECISION_HIGH
+    precision highp float;
+    #else
     precision mediump float;
+    #endif
     varying vec2 v_uv;
     uniform vec2 u_resolution;
     uniform float u_time;
@@ -71,7 +75,7 @@
       vec2 uv = v_uv;
       float x = uv.x;
       float y = 1.0 - uv.y;
-      float t = u_time * 0.42;
+      float t = u_time * 0.76;
 
       float warp = noise2(uv * vec2(8.0, 6.0) + vec2(t * 0.32, -t * 0.24));
       float detail = noise2(uv * vec2(19.0, 13.0) + vec2(-t * 0.48, t * 0.34));
@@ -79,8 +83,8 @@
 
       float curve = 0.585
                   - 0.285 * smoothstep(0.48, 0.99, x)
-                  + 0.022 * sin(x * 13.0 - t * 1.7)
-                  + 0.012 * sin(x * 25.0 + t * 0.9)
+                  + 0.022 * sin(x * 13.0 - t * 2.0)
+                  + 0.012 * sin(x * 25.0 + t * 1.2)
                   + (warp - 0.5) * 0.045
                   + (u_mouse.y - 0.5) * mouseField * 0.035;
 
@@ -91,8 +95,8 @@
       float core = exp(-pow(distanceToFlow / 0.039, 2.0)) * envelope;
       float haze = exp(-pow(distanceToFlow / 0.205, 2.0)) * envelope;
 
-      float flowPulse = 0.66 + 0.34 * sin(x * 14.0 - u_time * 1.25 + warp * 3.2);
-      vec2 flowUV = uv + vec2(t * 0.026, sin(u_time * 0.32) * 0.003);
+      float flowPulse = 0.66 + 0.34 * sin(x * 14.0 - u_time * 1.95 + warp * 3.2);
+      vec2 flowUV = uv + vec2(t * 0.052, sin(u_time * 0.55) * 0.004);
       float dotRadius = mix(0.16, 0.34, smoothstep(0.08, 0.88, cloud * (0.52 + detail)));
       float dots = particle(flowUV, dotRadius);
       float broken = 0.22 + 0.78 * smoothstep(0.12, 0.84, detail);
@@ -108,17 +112,17 @@
       float columnX = (columnId + 0.5 + (columnSeed - 0.5) * 0.28) / 188.0;
       float columnWidth = 0.0008 + columnSeed * 0.00115;
       float columnLine = exp(-pow((x - columnX) / columnWidth, 2.0));
-      float streakPhase = fract(columnSeed + u_time * 0.105);
+      float streakPhase = fract(columnSeed + u_time * 0.18);
       float streakTrail = smoothstep(streakPhase - 0.19, streakPhase - 0.12, y)
                         * (1.0 - smoothstep(streakPhase - 0.018, streakPhase + 0.028, y));
       float columnZone = smoothstep(0.40, 0.51, x) * (1.0 - smoothstep(0.77, 0.86, x));
       float streaks = columnLine * streakTrail * columnZone * step(0.48, columnSeed);
-      streaks *= 0.55 + 0.45 * sin(u_time * 1.7 + columnId * 0.16);
+      streaks *= 0.55 + 0.45 * sin(u_time * 2.4 + columnId * 0.16);
 
       float rowId = floor(y * 245.0);
       float rowSeed = hash21(vec2(rowId, 21.4));
       float rowLine = 1.0 - smoothstep(0.0007, 0.0019, abs(y - (rowId + 0.5) / 245.0));
-      float glitchStart = fract(rowSeed + u_time * 0.035) * 0.84;
+      float glitchStart = fract(rowSeed + u_time * 0.065) * 0.84;
       float glitchEnd = glitchStart + 0.025 + hash21(vec2(rowId, 7.1)) * 0.075;
       float glitchSegment = smoothstep(glitchStart, glitchStart + 0.008, x)
                           * (1.0 - smoothstep(glitchEnd - 0.008, glitchEnd, x));
