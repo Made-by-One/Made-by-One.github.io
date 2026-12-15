@@ -1392,9 +1392,9 @@ function renderHomeOverview(){
   const platform=game?pickLocalized(game.platform):"";
   const meta=game?[genre,platform,game.release].filter(Boolean).join(" · "):"";
   gameFeature.innerHTML=game?
-   '<a class="home-game-card" href="#games" onclick="switchPageByKey(&quot;games&quot;);return false" aria-label="'+escapeHtml(game.name)+'">'+
-    '<span class="home-game-art-wrap"><img class="home-game-art" src="'+escapeHtml(game.cover||"./data/Devers.png")+'" alt="" loading="lazy" decoding="async"></span>'+
-    '<span class="home-game-info"><span class="home-game-kicker">'+escapeHtml(status)+'</span><strong class="home-game-title">'+escapeHtml(game.name)+'</strong><span class="home-game-tagline">'+escapeHtml(tagline)+'</span><span class="home-game-meta">'+escapeHtml(meta)+'</span><span class="home-game-arrow" aria-hidden="true">→</span></span>'+
+   '<a class="home-project-card home-game-tile" href="#games" onclick="switchPageByKey(&quot;games&quot;);return false" aria-label="'+escapeHtml(game.name)+'">'+
+    '<span class="home-project-art"><img src="'+escapeHtml(game.cover||"./data/Devers.png")+'" alt="" loading="lazy" decoding="async"></span>'+
+    '<span class="home-project-meta"><span class="home-project-kind">'+escapeHtml(status||genre)+'</span><strong>'+escapeHtml(game.name)+'</strong><span class="home-project-arrow" aria-hidden="true">↗</span></span>'+
    '</a>':"";
  }
 
