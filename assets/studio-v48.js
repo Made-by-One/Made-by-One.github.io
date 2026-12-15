@@ -783,8 +783,6 @@ document.addEventListener("keydown", (e) => {
   else if (e.key === "ArrowRight") { e.preventDefault(); stepLightbox(1); }
 });
 
-/* ============ НОВОСТИ ============ */
-
 // Выбор значения из объекта переводов по текущему языку
 function pickLocalized(value) {
   if (value == null) return "";
