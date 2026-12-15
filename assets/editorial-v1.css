@@ -686,3 +686,106 @@ main {
   .mbo-signal-canvas, .home-section-link, .home-project-card, .home-game-card { transition: none !important; }
   .home-project-card:hover, .home-game-card:hover { transform: none !important; }
 }
+
+/* 4.1 — keep the animated signal strictly inside the hero composition */
+#page-home .hero {
+  position: relative;
+  isolation: isolate;
+}
+#page-home .hero .mbo-signal-canvas {
+  position: absolute;
+  inset: 0 0 0 28%;
+  z-index: 0;
+  display: block;
+  width: 72%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: screen;
+  transition: opacity .55s ease;
+}
+body.mbo-signal-ready #page-home .hero .mbo-signal-canvas { opacity: .94; }
+:root[data-theme="light"] body.mbo-signal-ready #page-home .hero .mbo-signal-canvas {
+  opacity: .16;
+  mix-blend-mode: multiply;
+}
+#page-home .hero .hero-copy,
+#page-home .hero .hero-visual {
+  position: relative;
+  z-index: 2;
+}
+#page-home .hero .hero-copy { max-width: 470px; }
+#page-home .home-feature-grid,
+#page-home .home-news { position: relative; z-index: 1; }
+
+#homeTools .home-project-card::before {
+  transform-origin: center;
+  animation: home-card-drift 9s ease-in-out infinite alternate;
+  will-change: transform;
+}
+#homeTools .home-project-card:nth-child(2)::before { animation-delay: -3s; }
+#homeTools .home-project-card:nth-child(3)::before { animation-delay: -6s; }
+.home-game-art {
+  animation: home-game-breathe 8s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+.home-game-art::after {
+  background-size: 100% 8px;
+  animation: home-scan-drift 4.5s linear infinite;
+}
+.home-game-line-primary { animation: home-line-pulse 3.8s ease-in-out infinite alternate; }
+
+@keyframes home-card-drift {
+  from { transform: translate3d(-1.5%, 1%, 0) scale(1.02); }
+  to { transform: translate3d(1.8%, -1.8%, 0) scale(1.10); }
+}
+@keyframes home-game-breathe {
+  from { filter: saturate(.9) brightness(.92); }
+  to { filter: saturate(1.22) brightness(1.14); }
+}
+@keyframes home-scan-drift {
+  from { background-position: 0 0; }
+  to { background-position: 0 32px; }
+}
+@keyframes home-line-pulse {
+  from { opacity: .55; transform: scaleX(.94); transform-origin: left center; }
+  to { opacity: 1; transform: scaleX(1); transform-origin: left center; }
+}
+
+/* Static gradient fallback if WebGL is unavailable */
+body.mbo-signal-fallback #page-home .hero::before {
+  content: "" !important;
+  position: absolute;
+  inset: 0 0 0 28%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 28% 72%, rgba(230,135,255,.62), transparent 28%),
+    radial-gradient(ellipse at 63% 55%, rgba(142,104,255,.46), transparent 42%),
+    radial-gradient(ellipse at 94% 28%, rgba(78,157,255,.46), transparent 32%);
+  filter: blur(20px);
+  animation: home-card-drift 9s ease-in-out infinite alternate;
+}
+
+@media (max-width: 900px) {
+  #page-home .hero .mbo-signal-canvas {
+    inset: 0;
+    width: 100%;
+    opacity: .48;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 18%, rgba(0,0,0,.45) 48%, #000 78%);
+    mask-image: linear-gradient(90deg, transparent 0%, transparent 18%, rgba(0,0,0,.45) 48%, #000 78%);
+  }
+  body.mbo-signal-ready #page-home .hero .mbo-signal-canvas { opacity: .52; }
+  :root[data-theme="light"] body.mbo-signal-ready #page-home .hero .mbo-signal-canvas { opacity: .10; }
+  body.mbo-signal-fallback #page-home .hero::before { inset: 0; opacity: .62; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #homeTools .home-project-card::before,
+  .home-game-art,
+  .home-game-art::after,
+  .home-game-line-primary,
+  body.mbo-signal-fallback #page-home .hero::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
