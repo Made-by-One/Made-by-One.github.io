@@ -93,10 +93,10 @@ body::before, body::after {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  opacity: .43;
+  opacity: 1;
   mix-blend-mode: normal;
 }
-:root[data-theme="light"] #mbo-nebula-bg { opacity: .25; }
+:root[data-theme="light"] #mbo-nebula-bg { opacity: 1; }
 
 .site-header { z-index: 1000; }
 #mobileNavSlot { z-index: 100; }
@@ -202,12 +202,18 @@ a:hover { color: var(--fg); }
 }
 #page-home .hero .hero-copy { position: relative; z-index: 2; }
 #page-home .hero .hero-visual { display: none !important; }
-#homeGameFeature .home-game-card { background-image: none !important; }
 #page-home .hero::before, #page-home .hero::after { display: none !important; }
 #page-home .home-feature-grid, #page-home .home-news { position: relative; z-index: 2; }
 #homeTools .home-project-card::before,
-#homeTools .home-project-card::after { display: none !important; }
+#homeTools .home-project-card::after { filter: grayscale(1) !important; }
 .home-game-art, .home-project-card, .home-game-card { animation: none !important; }
+.home-game-art, .home-game-info { filter: grayscale(1) !important; }
+#homeGameFeature .home-game-card {
+  background-image: none !important;
+  background-color: var(--surface) !important;
+  border-color: var(--line) !important;
+  color: var(--fg) !important;
+}
 .studio-nav-lens, .glass-edge, .glass-control::after, .optical-rim {
   display: none !important;
 }
@@ -222,14 +228,66 @@ a:hover { color: var(--fg); }
 #mobileNavSlot #menuList { background: transparent !important; }
 
 @media (max-width: 760px) {
-  #mbo-nebula-bg { opacity: .30; }
-  :root[data-theme="light"] #mbo-nebula-bg { opacity: .18; }
   #mobileNavSlot {
     background: var(--surface) !important;
     border-color: var(--line-strong) !important;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  #mbo-nebula-bg { opacity: .28; }
-  :root[data-theme="light"] #mbo-nebula-bg { opacity: .16; }
+}
+
+/* v1.0.2 — actual uploaded shader is an opaque monochrome page background. */
+html, body {
+  background-color: var(--bg) !important;
+  background-image: none !important;
+}
+#mbo-nebula-bg {
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+  background: var(--bg) !important;
+}
+:root[data-theme="light"] #mbo-nebula-bg {
+  opacity: 1 !important;
+}
+#page-home .hero .hero-title span {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  color: var(--fg) !important;
+  -webkit-text-fill-color: var(--fg) !important;
+}
+#page-home .hero .hero-sub {
+  color: var(--fg-dim) !important;
+}
+#page-home .home-section-link {
+  color: var(--fg) !important;
+}
+#homeTools .home-project-card {
+  background-color: var(--surface) !important;
+  border-color: var(--line-strong) !important;
+}
+#homeTools .home-project-card::before,
+#homeTools .home-project-card::after {
+  filter: grayscale(1) !important;
+}
+.home-game-art,
+.home-game-info {
+  filter: grayscale(1) !important;
+}
+#homeGameFeature .home-game-card {
+  background-image: none !important;
+  background-color: var(--surface) !important;
+  border-color: var(--line-strong) !important;
+  color: var(--fg) !important;
+}
+.home-game-line {
+  background: color-mix(in srgb, var(--fg) 16%, transparent) !important;
+}
+.home-game-line-primary {
+  background: var(--fg) !important;
+}
+.home-game-arrow {
+  color: var(--fg) !important;
+  border-color: var(--line-strong) !important;
+  background: var(--surface-2) !important;
 }
