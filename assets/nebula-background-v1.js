@@ -52,7 +52,7 @@
 
   async function boot() {
     try {
-      const response = await fetch("./assets/nebula-background-v1.glsl?v=1.0.4", {
+      const response = await fetch("./assets/nebula-background-v1.glsl?v=1.0.5", {
         cache: "force-cache"
       });
       if (!response.ok) throw new Error("Nebula shader could not be loaded.");
