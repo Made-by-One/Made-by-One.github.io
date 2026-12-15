@@ -52,7 +52,7 @@
 
   async function boot() {
     try {
-      const response = await fetch("./assets/nebula-background-v1.glsl?v=1.0.7", {
+      const response = await fetch("./assets/nebula-background-v1.glsl?v=1.0.8", {
         cache: "force-cache"
       });
       if (!response.ok) throw new Error("Nebula shader could not be loaded.");
@@ -76,22 +76,6 @@
       gl.enableVertexAttribArray(position);
       gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
 
-      // One-time gradient bake; nearest lookup preserves the lattice interpolation.
-      const lut = new Uint8Array(256*256*4);
-      const fract=x=>x-Math.floor(x);
-      for(let y=0;y<256;y++)for(let x=0;x<256;x++){
-        let a=fract(x*.1031),b=fract(y*.1031),c=a;
-        const d=a*(b+33.33)+b*(c+33.33)+c*(a+33.33);
-        a+=d;b+=d;c+=d;
-        const angle=fract((a+b)*c)*Math.PI*2;
-        const vx=Math.round((Math.cos(angle)*.5+.5)*65535),vy=Math.round((Math.sin(angle)*.5+.5)*65535),i=(y*256+x)*4;
-        lut[i]=vx>>8;lut[i+1]=vx&255;lut[i+2]=vy>>8;lut[i+3]=vy&255;
-      }
-      const gradient=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,gradient);
-      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,256,0,gl.RGBA,gl.UNSIGNED_BYTE,lut);
-      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
-      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);
-      gl.uniform1i(gl.getUniformLocation(program,"uGradientLUT"),0);
       const uniforms = {
         resolution: gl.getUniformLocation(program, "uResolution"),
         time: gl.getUniformLocation(program, "uTime"),
