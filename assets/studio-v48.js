@@ -300,12 +300,11 @@ const revealObserver = ("IntersectionObserver" in window)
   : null;
 
 function setupReveal(root) {
-  if (!revealObserver) return;
-  const scope = root || document;
-  scope.querySelectorAll("[data-reveal]:not(.is-revealed)").forEach((el, i) => {
-    el.style.setProperty("--reveal-delay", `${Math.min(i, 4) * 45}ms`);
-    revealObserver.observe(el);
-  });
+ const scope=root||document;
+ scope.querySelectorAll('[data-reveal]').forEach(el=>{
+  el.classList.add('is-revealed');
+  if(revealObserver)revealObserver.unobserve(el);
+ });
 }
 
 setupReveal(document);
@@ -321,27 +320,24 @@ function replayMeters() {
   });
 }
 
-let mboRouteTimer=0,mboRouteSeq=0;
+// One synchronous page commit, one animation. No empty frame or staggered reveal.
+let mboRouteAnimation=null;
 function switchPage(key,el){
  const next=document.getElementById('page-'+key);
  if(!next)return;
  const old=document.querySelector('.page:not(.hidden)');
- clearTimeout(mboRouteTimer);
- const seq=++mboRouteSeq;
- document.querySelectorAll('.page.mbo-leave,.page.mbo-enter').forEach(p=>p.classList.remove('mbo-leave','mbo-enter'));
- if(key==='doc'||key==='game-detail'||!old||old===next||matchMedia('(prefers-reduced-motion: reduce)').matches||document.getElementById('mbo-boot')){commitPage(key,el);return;}
+ if(mboRouteAnimation){mboRouteAnimation.cancel();mboRouteAnimation=null;}
  const order=['home','projects','games','docs','doc','about','game-detail'];
- const dir=order.indexOf(key)>=order.indexOf(old.id.slice(5))?1:-1;
- old.style.setProperty('--mbo-direction',(-dir*24)+'px');old.style.setProperty('--mbo-angle',(-dir*3)+'deg');
- old.classList.add('mbo-leave');
- mboRouteTimer=setTimeout(()=>{
-  if(seq!==mboRouteSeq)return;
-  old.classList.remove('mbo-leave');
-  commitPage(key,el);
-  next.style.setProperty('--mbo-direction',(dir*24)+'px');next.style.setProperty('--mbo-angle',(dir*3)+'deg');
-  next.classList.add('mbo-enter');
-  next.addEventListener('animationend',()=>next.classList.remove('mbo-enter'),{once:true});
- },170);
+ const dir=old&&order.indexOf(key)<order.indexOf(old.id.slice(5))?-1:1;
+ commitPage(key,el);
+ if(!old||old===next||matchMedia('(prefers-reduced-motion: reduce)').matches||document.getElementById('mbo-boot'))return;
+ if(typeof next.animate!=='function')return;
+ const animation=next.animate([
+  {opacity:.78,transform:'perspective(1200px) translateX('+dir*16+'px) translateZ(-28px) rotateY('+dir*1.6+'deg)'},
+  {opacity:1,transform:'none'}
+ ],{duration:innerWidth<=600?300:440,easing:'cubic-bezier(.2,.72,.2,1)'});
+ mboRouteAnimation=animation;
+ animation.onfinish=()=>{if(mboRouteAnimation===animation)mboRouteAnimation=null;};
 }
 function commitPage(key, el) {
   if (key !== "doc" && window.location.hash.indexOf("#docs/") === 0) {
@@ -377,7 +373,7 @@ function commitPage(key, el) {
   scrollRoot.style.scrollBehavior = prevBehavior;
 
   setupReveal(page);
-  if (key === 'games') replayMeters();
+  // Keep the existing meter state; do not replay on navigation.
   if (key === "about" && typeof STATS !== "undefined" && STATS) {renderGrowthFacts();renderGrowth();}
 
   if (key === 'docs') renderDocsArchive();
@@ -1375,7 +1371,7 @@ async function init() {
   restoreDocRoute();
 }
 
-window.addEventListener('load', init);
+window.addEventListener('load',()=>{init().finally(()=>{window.__mboContentReady=true;window.dispatchEvent(new Event('mbo-content-ready'));});});
 
 function renderHomeOverview(){
  const tools=document.getElementById("homeTools");
