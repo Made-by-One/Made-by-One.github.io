@@ -37,7 +37,7 @@
     uniform vec3 u_fg;
     float hash21(vec2 p) {
       p = fract(p * vec2(123.34, 456.21));
-      p += dot(p, p + 45.32);
+      p += dot(p, p + vec2(45.32));
       return fract(p.x * p.y);
     }
     float noise2(vec2 p) {
@@ -65,7 +65,7 @@
       vec2 cell = p * scale;
       vec2 id = floor(cell);
       vec2 local = fract(cell) - 0.5;
-      vec2 jitter = (vec2(hash21(id), hash21(id + 17.3)) - 0.5) * 0.055;
+      vec2 jitter = (vec2(hash21(id), hash21(id + vec2(17.3))) - 0.5) * 0.055;
       return 1.0 - smoothstep(radius, radius + 0.045, length(local + jitter));
     }
     void main() {
@@ -89,8 +89,8 @@
       float upperBias = smoothstep(-0.92, -0.04, q.y);
       float cloudMass = smoothstep(0.43, 0.73, atmosphere) * rightBias * (0.28 + upperBias * 0.72);
       float lowMist = exp(-pow((q.y + 0.56 + q.x * 0.10) * 2.0, 2.0)) * rightBias;
-      float dots = halftone(q, vec2(112.0, 86.0), 0.105 + flow * 0.075 + cloudMass * 0.035);
-      float fineDots = halftone(q + vec2(0.002, -0.001), vec2(168.0, 128.0), 0.055);
+      float dots = halftone(q, vec2(92.0, 70.0), 0.145 + flow * 0.085 + cloudMass * 0.035);
+      float fineDots = halftone(q + vec2(0.002, -0.001), vec2(142.0, 108.0), 0.065);
       float dotEnergy = dots * (flow * 0.70 + cloudMass * 0.34 + lowMist * 0.12) * rightBias;
       float fineEnergy = fineDots * (flow * 0.20 + cloudMass * 0.16) * rightBias;
       float columnId = floor((q.x + 1.85) * 92.0);
@@ -122,7 +122,7 @@
       color.b += u_accent2.b * fringeRight * 0.055;
       float vignette = 1.0 - smoothstep(1.15, 2.25, length(p * vec2(0.52, 0.88)));
       float scanline = 0.965 + 0.035 * sin(gl_FragCoord.y * 1.18);
-      float grain = hash21(gl_FragCoord.xy + floor(u_time * 7.0)) - 0.5;
+      float grain = hash21(gl_FragCoord.xy + vec2(floor(u_time * 7.0))) - 0.5;
       color *= scanline * vignette;
       color += u_fg * grain * 0.009;
       float alpha = dotEnergy * 0.62 + fineEnergy * 0.12
