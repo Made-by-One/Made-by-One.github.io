@@ -150,7 +150,7 @@
 }
 </style>
 
-  <link rel="stylesheet" href="./assets/editorial-v1.css?v=3.1">
+  <link rel="stylesheet" href="./assets/editorial-v1.css?v=3.2">
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="mbo-refract"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
   <script>
@@ -225,10 +225,32 @@
         </div>
       </div>
 
-      <section class="home-section" aria-labelledby="homeGamesHeading"><div class="home-section-head"><h2 id="homeGamesHeading" data-i18n="games.title">Games</h2></div><div class="studio-feature"><a href="#games" onclick="switchPageByKey('games');return false"><img class="studio-return-cover" src="./data/games/ReturnMe.webp" alt="" decoding="async"><strong>Return Me</strong></a></div></section>
-<section class="home-section" aria-labelledby="homeToolsHeading"><div class="home-section-head"><h2 id="homeToolsHeading" data-i18n="projects.title">Projects</h2></div><div id="homeTools"></div></section>
-<section class="home-section" aria-labelledby="homeNewsHeading"><div class="home-section-head"><h2 id="homeNewsHeading" data-i18n="news.title">News</h2></div><div id="homeNews"></div></section>
-<section class="studio-overview" aria-label="Studio facts"><div id="homeFacts" class="growth-facts"></div><button class="btn" onclick="switchPageByKey('about')" data-i18n="growth.title">Studio growth</button></section>
+      <div class="home-feature-grid">
+  <section class="home-section home-projects" aria-labelledby="homeToolsHeading">
+    <div class="home-section-head">
+      <h2 id="homeToolsHeading" data-i18n="projects.title">Projects</h2>
+      <a class="home-section-link" href="#projects" onclick="switchPageByKey('projects');return false" aria-label="All projects">→</a>
+    </div>
+    <div id="homeTools"></div>
+  </section>
+  <section class="home-section home-games" aria-labelledby="homeGamesHeading">
+    <div class="home-section-head">
+      <h2 id="homeGamesHeading" data-i18n="games.title">Games</h2>
+      <a class="home-section-link" href="#games" onclick="switchPageByKey('games');return false" aria-label="All games">→</a>
+    </div>
+    <div class="studio-feature">
+      <a href="#games" onclick="switchPageByKey('games');return false">
+        <img class="studio-return-cover" src="./data/games/ReturnMe.webp" alt="" decoding="async">
+        <strong>Return Me</strong>
+        <span class="home-game-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+</div>
+<section class="home-section home-news" aria-labelledby="homeNewsHeading">
+  <div class="home-section-head"><h2 id="homeNewsHeading" data-i18n="news.title">News</h2></div>
+  <div id="homeNews"></div>
+</section>
     </section>
 
     <!-- ================= PROJECTS ================= -->
@@ -400,6 +422,6 @@
     </footer>
   </main>
 
-<script src="./assets/studio-v48.js?v=6.4.5"></script>
-<script type="module" src="./assets/signal-shader-v1.js?v=2.1"></script><script src="./assets/glass-v48.js"></script><script src="./assets/optical-v54.js?v=6.0.2"></script></body>
+<script src="./assets/studio-v48.js?v=6.4.6"></script>
+<script type="module" src="./assets/signal-shader-v1.js?v=3.0"></script><script src="./assets/glass-v48.js"></script><script src="./assets/optical-v54.js?v=6.0.2"></script></body>
 </html>
