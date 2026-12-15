@@ -130,7 +130,6 @@ function applyTranslations() {
   renderProducts();
   renderGames();
   renderHomeOverview();
-  renderAlmanac();
   renderCurrentGameDetail();
   refreshDocs();
   if (STATS) {
@@ -359,7 +358,6 @@ function switchPage(key, el) {
   scrollRoot.style.scrollBehavior = prevBehavior;
 
   setupReveal(page);
-  showAlmanac(key==='almanac');
   if (key === 'games') replayMeters();
   if (key === "about" && typeof STATS !== "undefined" && STATS) {renderGrowthFacts();renderGrowth();}
 
@@ -575,7 +573,7 @@ function renderGames() {
     }
 
         const follow = g.link
-      ? `<a class="btn ${g.id === "jack-revenant" ? "btn-primary" : ""}" href="${g.link}" target="_blank" rel="noopener">${escapeHtml(g.id === "jack-revenant" ? (currentLang === "ru" ? "Сайт игры ↗" : "Website ↗") : cleanLabel(t("games.follow")))}</a>`
+      ? `<a class="btn" href="${g.link}" target="_blank" rel="noopener">${escapeHtml(cleanLabel(t("games.follow")))}</a>`
       : "";
 
     return `
@@ -595,7 +593,7 @@ function renderGames() {
           <div class="game-meta">${meta}</div>
           ${progress}
           <div class="card-actions">
-            ${g.id !== "jack-revenant" ? `<button type="button" class="btn btn-primary" onclick="openGame('${escapeHtml(g.id)}')">${escapeHtml(({ru:"Подробнее",uk:"Докладніше",de:"Details",fr:"Détails",es:"Detalles",pt:"Detalhes",zh:"详情"}[currentLang]||"Explore"))} ↗</button>` : ""}
+            <button type="button" class="btn btn-primary" onclick="openGame('${escapeHtml(g.id)}')">${escapeHtml(({ru:"Подробнее",uk:"Докладніше",de:"Details",fr:"Détails",es:"Detalles",pt:"Detalhes",zh:"详情"}[currentLang]||"Explore"))} ↗</button>
             ${follow}
           </div>
         </div>
@@ -612,7 +610,6 @@ let currentDetailArt = [];
 
 function openGame(id, event) {
   if (event && event.target.closest("a, button")) return;
-  if(id==="jack-revenant"){window.location.href="https://jack-revenant-website.vercel.app/#case";return;}
   const game = ((SITE_CONFIG && SITE_CONFIG.games) || []).find(g => g.id === id);
   if (!game) return;
 
@@ -899,7 +896,6 @@ function renderNews() {
   // Ручные новости (news.json) + автоматические из релизов GitHub
   const all = [...(NEWS_CACHE || []), ...autoReleaseNews()];
   renderNewsFilters(all);
-  renderAlmanacArchive();
   const filtered=all.filter(item=>newsFilter==='all'||newsCategories(item).includes(newsFilter));
 
   if (filtered.length === 0) {
@@ -960,7 +956,7 @@ async function loadStats() {
   const panel = document.getElementById("growthPanel");
   try {
     STATS = await fetchJson(STATS_URL);
-    if(STATS?.totals) STATS.totals.plannedGames = STATS.totals.plannedGames ?? 2;
+    if(STATS?.totals) STATS.totals.plannedGames = STATS.totals.plannedGames ?? 1;
   } catch (e) {
     console.warn("stats.json недоступен, график скрыт:", e);
     STATS = null;
@@ -1032,7 +1028,7 @@ function renderGrowthFacts() {
     ["growth.stat.commits", (Object.keys(activityResults).length===activityRepos.length ? growthNumber(Object.values(activityResults).reduce((sum,m)=>sum+Object.values(m).reduce((a,b)=>a+b,0),0)) : "≥"+growthNumber(Math.max(totals.commits||0,Object.values(activitySnapshot).reduce((a,b)=>a+b,0),Object.values(activityResults).reduce((sum,m)=>sum+Object.values(m).reduce((a,b)=>a+b,0),0))))],
     ["growth.stat.releases", growthNumber(totals.releases)],
     ["growth.stat.docs", growthNumber(totals.docs)],
-    ["growth.stat.game", growthNumber(totals.plannedGames ?? 2)]
+    ["growth.stat.game", growthNumber(totals.plannedGames ?? 1)]
   ];
 
   host.innerHTML = items.map(([key, value]) => `
@@ -1511,64 +1507,4 @@ function renderHomeOverview(){
  const tools=document.getElementById("homeTools"),news=document.getElementById("homeNews");
  if(tools)tools.innerHTML=((SITE_CONFIG&&SITE_CONFIG.products)||[]).map(p=>`<article class="card"><span class="product-icon" aria-hidden="true">${p.id==="launcher"?"◇":p.id==="packer"?"▣":"▦"}</span><h3 class="card-title">${escapeHtml(p.name)}</h3><p class="card-desc">${escapeHtml(pickLocalized(p.desc)||"")}</p></article>`).join("");
  if(news){const item=[...(NEWS_CACHE||[])].sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")))[0];news.innerHTML=item?`<article class="news-item"><div class="news-body"><div class="news-meta"><span class="news-date">${escapeHtml(item.date||"")}</span></div><h3 class="news-title">${escapeHtml(pickLocalized(item.title))}</h3><div class="news-text">${escapeHtml(pickLocalized(item.text))}</div></div></article>`:"";}
-}
-
-const almanacNames=["Made by One","Devers","Return Me","Jack Revenant","Technology","2027"];
-const almanacDescriptions={
-en:["An independent studio exploring games and software.","Three software projects: Workmods, Launcher and Packer.","An adventure game in development.","A detective horror game in development.","Exploring independent game technology and voxel worlds.","Planned game releases. The next chapter is still being written."],
-ru:["Независимая студия, развивающая игры и программы.","Три программных проекта: Workmods, Launcher и Packer.","Приключенческая игра в разработке.","Детективный хоррор в разработке.","Развитие собственных игровых технологий и воксельных миров.","Запланированные игровые релизы. Следующая глава ещё пишется."],
-uk:["Незалежна студія ігор і програм.","Три проєкти: Workmods, Launcher і Packer.","Пригодницька гра в розробці.","Детективний горор у розробці.","Власні ігрові технології та воксельні світи.","Заплановані ігрові релізи."],
-es:["Estudio independiente de juegos y software.","Tres proyectos: Workmods, Launcher y Packer.","Aventura en desarrollo.","Terror detectivesco en desarrollo.","Tecnología de juegos y mundos vóxel.","Lanzamientos previstos."],
-de:["Unabhängiges Studio für Spiele und Software.","Drei Projekte: Workmods, Launcher und Packer.","Abenteuerspiel in Entwicklung.","Detektiv-Horror in Entwicklung.","Eigene Spieltechnologie und Voxelwelten.","Geplante Spielveröffentlichungen."],
-fr:["Studio indépendant de jeux et logiciels.","Trois projets : Workmods, Launcher et Packer.","Jeu d’aventure en développement.","Jeu d’horreur et d’enquête en développement.","Technologies de jeu et mondes voxel.","Sorties de jeux prévues."],
-pt:["Estúdio independente de jogos e software.","Três projetos: Workmods, Launcher e Packer.","Aventura em desenvolvimento.","Terror de investigação em desenvolvimento.","Tecnologia de jogos e mundos voxel.","Lançamentos de jogos previstos."],
-zh:["独立游戏与软件工作室。","三个软件项目：Workmods、Launcher 和 Packer。","开发中的冒险游戏。","开发中的侦探恐怖游戏。","探索自主游戏技术和体素世界。","计划中的游戏发布。"]};
-let almanacChapter=0,almanacScene=null,almanacLoading=null,almanacVisible=false;
-let almanacExpanded=false,almanacMoving=false,almanacBound=false;
-function renderAlmanac(){
- const host=document.getElementById("almanacChapters");if(!host)return;
- document.getElementById("almanacIndex").textContent=String(almanacChapter+1).padStart(2,"0")+" / 06";
- document.getElementById("almanacTitle").textContent=almanacNames[almanacChapter];
- document.getElementById("almanacText").textContent=(almanacDescriptions[currentLang]||almanacDescriptions.en)[almanacChapter];
- if(!host.children.length)host.innerHTML=almanacNames.map(()=>'<span></span>').join("")+'<i class="almanac-liquid-indicator"></i>';
- const indicator=host.lastElementChild;const previous=Number(host.dataset.chapter??almanacChapter);host.dataset.chapter=String(almanacChapter);host.style.setProperty("--chapter",almanacChapter);if(previous!==almanacChapter&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&indicator.animate){indicator.getAnimations().forEach(a=>a.cancel());const delta=(previous-almanacChapter)*18;indicator.animate([{transform:"translateX("+delta+"px) scaleX(1)"},{transform:"translateX("+(delta*.5)+"px) scaleX(2.3)",offset:.48},{transform:"translateX(0) scaleX(1)"}],{duration:520,easing:"cubic-bezier(.22,.8,.25,1)"})}
- const links=[[["GitHub","https://github.com/Made-by-One"]],[["Workmods","https://github.com/Made-by-One/Devers-Workmods"],["Launcher","https://github.com/Made-by-One/Devers-Launcher"],["Packer","https://github.com/Made-by-One/Devers-Packer"]],[["Return Me","games"]],[["Jack Revenant","https://jack-revenant-website.vercel.app/"]],[["GitHub","https://github.com/Made-by-One"]],[["2027","games"]]][almanacChapter];
- const target=document.getElementById("almanacLinks");target.replaceChildren();for(const [name,url] of links){const el=document.createElement(url==="games"?"button":"a");el.className="btn";el.textContent=name;if(url==="games")el.onclick=()=>switchPageByKey("games");else{el.href=url;el.target="_blank";el.rel="noopener"}target.append(el)}
- renderAlmanacArchive();bindAlmanacGallery();
-}
-function expandAlmanac(v){almanacExpanded=v;const d=document.getElementById("almanacDetails");d.classList.toggle("open",v);d.inert=!v;d.setAttribute("aria-hidden",String(!v));document.getElementById("almanacCard").setAttribute("aria-expanded",String(v));almanacScene?.setExpanded(v)}
-async function chooseAlmanac(i){
- if(almanacMoving)return;const wasOpen=almanacExpanded;expandAlmanac(false);if(i<0||i>=6||i===almanacChapter)return;
- almanacMoving=true;const card=document.getElementById("almanacCard"),dir=Math.sign(i-almanacChapter),reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
- const wait=ms=>new Promise(r=>setTimeout(r,ms));
- async function motion(frames,duration){if(reduced||!card.animate)return;const animation=card.animate(frames,{duration,easing:"linear",fill:"forwards"});try{await animation.finished}finally{animation.cancel()}}
- try{
- if(wasOpen&&!reduced)await wait(140);if(!almanacVisible)return;almanacScene?.preview?.(i,dir);
- await motion([{transform:"translate3d(0,0,0) rotateZ(0deg) rotateY(0deg) scale(1)",opacity:1},{transform:"translate3d("+(-dir*48)+"%,12%,0) rotateZ("+(-dir*12)+"deg) rotateY("+(dir*18)+"deg) scale(.88)",opacity:.85,offset:.55},{transform:"translate3d("+(-dir*110)+"%,38%,0) rotateZ("+(-dir*27)+"deg) rotateY("+(dir*32)+"deg) scale(.68)",opacity:0}],150);
- almanacChapter=i;renderAlmanac();almanacScene?.select(i);
- if(!almanacVisible)return;
- await motion([{transform:"translate3d("+(dir*110)+"%,38%,0) rotateZ("+(dir*27)+"deg) rotateY("+(-dir*32)+"deg) scale(.68)",opacity:0},{transform:"translate3d("+(dir*38)+"%,8%,0) rotateZ("+(dir*9)+"deg) rotateY("+(-dir*12)+"deg) scale(.92)",opacity:.9,offset:.48},{transform:"translate3d(0,0,0) rotateZ(0deg) rotateY(0deg) scale(1)",opacity:1}],190);
- }finally{almanacMoving=false}
-}
-function showAlmanac(v){almanacVisible=v;if(!v&&almanacExpanded)expandAlmanac(false);if(almanacScene){almanacScene.show(v);return}if(!v||almanacLoading)return;renderAlmanac();if(!NEWS_CACHE?.length)loadNews();almanacLoading=import("./almanac-v62.js?v=6.2.14").then(m=>{almanacScene=m.mountAlmanac(document.getElementById("almanacStage"));almanacScene.select(almanacChapter);almanacScene.setExpanded(almanacExpanded);almanacScene.show(almanacVisible);document.getElementById("almanacFallback").hidden=true}).catch(e=>{console.warn("Almanac 3D unavailable",e);almanacLoading=null})}
-
-function renderAlmanacArchive(){
- const host=document.getElementById("almanacArchive");if(!host)return;
- const labels={en:["Development archive","No published materials for this chapter"],ru:["Архив разработки","Для этой главы пока нет опубликованных материалов"],uk:["Архів розробки","Поки немає матеріалів"],es:["Archivo de desarrollo","Sin materiales publicados"],de:["Entwicklungsarchiv","Noch keine Materialien"],fr:["Archives de développement","Aucun document publié"],pt:["Arquivo de desenvolvimento","Sem materiais publicados"],zh:["开发档案","暂无公开资料"]};
- const l=labels[currentLang]||labels.en;document.getElementById("almanacArchiveTitle").textContent=l[0];
- const all=[...(NEWS_CACHE||[]),...autoReleaseNews()];const items=all.filter(x=>{const c=newsCategories(x);const title=typeof x.title==="string"?x.title:x.title?.en||"";return almanacChapter===0?c.includes("studio"):almanacChapter===1?c.includes("software"):almanacChapter===2?/Return Me/i.test(title):almanacChapter===3?/Jack Revenant/i.test(title):false}).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
- host.innerHTML=items.length?items.map(x=>'<button type="button" class="btn almanac-record" style="white-space:normal;text-align:left;justify-content:space-between"><span>'+escapeHtml(pickLocalized(x.title))+'</span><span class="news-count">'+escapeHtml(x.date||"")+' ↗</span></button>').join(""):'<p class="card-desc">'+escapeHtml(l[1])+'</p>';
- host.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{newsFilter="all";switchPageByKey("news");requestAnimationFrame(()=>{const title=pickLocalized(items[i].title);const match=[...document.querySelectorAll("#newsList .news-title")].find(e=>e.textContent===title);match?.closest("article")?.scrollIntoView({block:"center"})})});
-}
-
-function bindAlmanacGallery(){
- if(almanacBound)return;almanacBound=true;const card=document.getElementById("almanacCard"),page=document.getElementById("page-almanac"),viewport=card.parentElement;let start=null,suppress=0,wheelAt=0;
- viewport.addEventListener("pointerdown",e=>{if(!e.isPrimary||e.button!==0)return;start={x:e.clientX,y:e.clientY,id:e.pointerId};viewport.setPointerCapture(e.pointerId)});
- viewport.addEventListener("pointerup",e=>{if(!start||start.id!==e.pointerId)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;start=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3){suppress=performance.now()+500;chooseAlmanac(almanacChapter-Math.sign(dx))}else if(Math.hypot(dx,dy)<12&&!almanacMoving){suppress=performance.now()+500;expandAlmanac(!almanacExpanded)}});
- viewport.addEventListener("pointercancel",()=>start=null);
- card.addEventListener("click",()=>{if(performance.now()>suppress&&!almanacMoving)expandAlmanac(!almanacExpanded)});
- card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();expandAlmanac(!almanacExpanded)}if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();chooseAlmanac(almanacChapter+(e.key==="ArrowRight"?1:-1))}});
- page.addEventListener("wheel",e=>{if(e.ctrlKey||e.target.closest("#almanacDetails"))return;const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(!d)return;const next=almanacChapter+Math.sign(d);if(next<0||next>=6){expandAlmanac(false);return}e.preventDefault();if(almanacMoving||performance.now()-wheelAt<360)return;wheelAt=performance.now();chooseAlmanac(next)},{passive:false});
- document.addEventListener("pointerdown",e=>{if(almanacVisible&&almanacExpanded&&!e.target.closest("#almanacCard,#almanacDetails"))expandAlmanac(false)});
- document.addEventListener("keydown",e=>{if(almanacVisible&&e.key==="Escape")expandAlmanac(false)});
 }
