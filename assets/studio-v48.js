@@ -1,7 +1,6 @@
 
 const SITE_URL     = "./data/site.json";
 const RELEASES_URL = "./data/releases.json";
-const NEWS_URL     = "./data/news/news.json";
 const STATS_URL    = "./data/stats.json";
 const GITHUB_API   = "https://api.github.com/repos/";
 
@@ -15,7 +14,6 @@ const LANG_FILES = ["en", "ru", "uk", "es", "de", "fr", "pt", "zh"];
 
 let TRANSLATIONS = {};
 let currentLang = DEFAULT_LANG;
-let NEWS_CACHE = null;
 
 /* Курсор заголовка: зацикленный терминальный спиннер */
 const SPINNER_FRAMES = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
@@ -141,11 +139,6 @@ function applyTranslations() {
   const growthTabs = document.querySelector(".growth-tabs");
   if (growthTabs) {
     growthTabs.setAttribute("aria-label", t("growth.tablist"));
-  }
-  // Если вкладка новостей открыта — перерисовываем на текущем языке
-  const newsPage = document.getElementById("page-news");
-  if (newsPage && !newsPage.classList.contains("hidden")) {
-    renderNews();
   }
   updateThemeButton();
   renderThemeMenu();
@@ -361,7 +354,6 @@ function switchPage(key, el) {
   if (key === 'games') replayMeters();
   if (key === "about" && typeof STATS !== "undefined" && STATS) {renderGrowthFacts();renderGrowth();}
 
-  if (key === 'news') loadNews();
   if (key === 'docs') renderDocsArchive();
 }
 function switchPageByKey(key) { switchPage(key, null); }
@@ -801,137 +793,6 @@ function pickLocalized(value) {
     return value[currentLang] || value[DEFAULT_LANG] || Object.values(value)[0] || "";
   }
   return String(value);
-}
-
-async function loadNews() {
-  const container = document.getElementById("newsList");
-  if (!container) return;
-
-  // Если ещё не загружали — показываем "загрузка" и фетчим
-  if (!NEWS_CACHE) {
-    container.innerHTML = `<div class="empty">${escapeHtml(t("news.loading"))}</div>`;
-    try {
-      const res = await fetch(NEWS_URL, { cache: "no-store" });
-      if (!res.ok) throw new Error("news.json not found");
-      const data = await res.json();
-      NEWS_CACHE = Array.isArray(data) ? data : [];
-    } catch (e) {
-      console.error("Failed to load news:", e);
-      container.innerHTML = `<div class="empty">${escapeHtml(t("news.error"))}</div>`;
-      return;
-    }
-  }
-  renderNews();
-  renderHomeOverview();
-}
-
-// Автоматические новости из релизов GitHub (публикуются без ручного редактирования)
-// Если ручная новость уже освещает продукт (поле "products": ["launcher"]),
-// авто-новость для него не дублируется. Версии в заголовке не показываем.
-function autoReleaseNews() {
-  const covered = new Set();
-  (NEWS_CACHE || []).forEach(item =>
-    (item.products || []).forEach(id => covered.add(id))
-  );
-
-  const products = (SITE_CONFIG && SITE_CONFIG.products) || [];
-  return products.filter(p => !covered.has(p.id)).map(p => {
-    const r = productRelease(p);
-    if (!r.publishedAt && !r.version) return null;
-
-    const vars = { product: p.name };
-    const titleTemplate = String(t("news.release.title")).replace(/\s*\{version\}/g, "").trim();
-    const text = (currentLang === DEFAULT_LANG && r.body)
-      ? r.body.replace(/\r/g, "").trim().slice(0, 600)
-      : fillTemplate(t("news.release.text"), vars);
-
-    return {
-      categories: ["software"],
-      date: r.publishedAt ? String(r.publishedAt).slice(0, 10) : "",
-      tag: t("news.release.tag"),
-      title: fillTemplate(titleTemplate, vars),
-      text,
-      link: r.htmlUrl,
-      image: ['workmods','launcher','packer','connect'].includes(p.id) ? './data/news/'+p.id+'.svg' : ''
-    };
-  }).filter(Boolean);
-}
-
-let newsFilter="all";
-const newsTopics=["all","studio","games","software","devlog"];
-const newsLabels={
-en:["All","Studio","Games","Software","Devlogs","Filter news","No news in this section"],
-ru:["Все","Студия","Игры","Программы","Девлоги","Фильтр новостей","В этом разделе пока нет новостей"],
-uk:["Усі","Студія","Ігри","Програми","Девлоги","Фільтр новин","У цьому розділі поки немає новин"],
-es:["Todas","Estudio","Juegos","Software","Diarios","Filtrar noticias","No hay noticias en esta sección"],
-de:["Alle","Studio","Spiele","Software","Devlogs","News filtern","Keine Nachrichten in diesem Bereich"],
-fr:["Toutes","Studio","Jeux","Logiciels","Devlogs","Filtrer les actualités","Aucune actualité dans cette section"],
-pt:["Todas","Estúdio","Jogos","Software","Devlogs","Filtrar notícias","Sem notícias nesta seção"],
-zh:["全部","工作室","游戏","软件","开发日志","筛选新闻","此分类暂无新闻"]};
-function newsCategories(item){return Array.isArray(item.categories)?item.categories:item.products?.length?["software"]:item.tag?.en==="Devlog"?["games","devlog"]:["studio"]}
-function renderNewsFilters(all){
- const host=document.getElementById("newsFilters");if(!host)return;
- const labels=newsLabels[currentLang]||newsLabels.en;
- host.setAttribute("aria-label",labels[5]);
- const focused=host.contains(document.activeElement)?document.activeElement.dataset.topic:null;
- host.innerHTML=newsTopics.map((key,i)=>{const count=all.filter(x=>key==="all"||newsCategories(x).includes(key)).length;return '<button type="button" class="btn news-filter '+(key===newsFilter?'active':'')+'" data-topic="'+key+'" aria-pressed="'+(key===newsFilter)+'">'+escapeHtml(labels[i])+' <span class="news-count">'+count+'</span></button>'}).join("");
- host.querySelectorAll("button").forEach(b=>b.onclick=()=>{newsFilter=b.dataset.topic;renderNews()});
- if(focused)host.querySelector('[data-topic="'+focused+'"]')?.focus({preventScroll:true});
-}
-
-function renderNews() {
-  const container = document.getElementById("newsList");
-  if (!container) return;
-
-  // Ручные новости (news.json) + автоматические из релизов GitHub
-  const all = [...(NEWS_CACHE || []), ...autoReleaseNews()];
-  renderNewsFilters(all);
-  const filtered=all.filter(item=>newsFilter==='all'||newsCategories(item).includes(newsFilter));
-
-  if (filtered.length === 0) {
-    container.innerHTML = `<div class="empty">${escapeHtml((newsLabels[currentLang]||newsLabels.en)[6])}</div>`;
-    return;
-  }
-
-  // Сортировка по дате (новые сверху)
-  const sorted = [...filtered].sort((a, b) => {
-    const da = new Date(a.date || 0).getTime();
-    const db = new Date(b.date || 0).getTime();
-    return db - da;
-  });
-
-  container.innerHTML = sorted.map(item => {
-    const title = escapeHtml(pickLocalized(item.title));
-    const text = escapeHtml(pickLocalized(item.text));
-    const tagRaw = pickLocalized(item.tag);
-    const tag = tagRaw ? `<span class="news-tag">[ ${escapeHtml(tagRaw)} ]</span>` : "";
-    const link = item.link
-      ? `<a class="news-link" href="${escapeHtml(item.link)}" target="_blank" rel="noopener">${escapeHtml(t("news.release.more"))} ↗</a>`
-      : "";
-    const downloads = Array.isArray(item.downloads) && item.downloads.length
-      ? `<div class="news-downloads">${item.downloads.map(download => `<a class="btn btn-quiet" href="${escapeHtml(download.url)}" target="_blank" rel="noopener">${escapeHtml(pickLocalized(download.label) || "Download")} ↗</a>`).join("")}</div>`
-      : "";
-    const image = item.image
-      ? `<div class="news-media"><img src="${escapeHtml(item.image)}" alt="${title}" loading="lazy" decoding="async" onerror="this.parentElement.remove()"></div>`
-      : "";
-
-    return `
-      <article class="news-item" data-reveal>
-        ${image}
-        <div class="news-body">
-          <div class="news-meta">
-            ${item.date ? `<span class="news-date">${escapeHtml(item.date)}</span>` : ""}
-            ${tag}
-          </div>
-          <h3 class="news-title">${title}</h3>
-          <div class="news-text">${text}</div>
-          ${link}
-          ${downloads}
-        </div>
-      </article>`;
-  }).join("");
-
-  setupReveal(container);
 }
 
 /* ============ ГРАФИК РОСТА (data/stats.json) ============ */
@@ -1488,7 +1349,6 @@ async function init() {
   setLang(langToUse);
   applyProductMeta();
   restoreDocRoute();
-  loadNews();
 }
 
 window.addEventListener('load', init);
@@ -1496,7 +1356,6 @@ window.addEventListener('load', init);
 function renderHomeOverview(){
  const tools=document.getElementById("homeTools");
  const gameFeature=document.getElementById("homeGameFeature");
- const news=document.getElementById("homeNews");
  if(tools){
   const previews={
    workmods:{
@@ -1540,8 +1399,5 @@ function renderHomeOverview(){
     '<span class="home-game-info"><span class="home-game-kicker">'+escapeHtml(status)+'</span><strong class="home-game-title">'+escapeHtml(game.name)+'</strong><span class="home-game-tagline">'+escapeHtml(tagline)+'</span><span class="home-game-meta">'+escapeHtml(meta)+'</span><span class="home-game-arrow" aria-hidden="true">→</span></span>'+
    '</a>':"";
  }
- if(news){
-  const item=[...(NEWS_CACHE||[])].sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")))[0];
-  news.innerHTML=item?'<article class="news-item"><div class="news-body"><div class="news-meta"><span class="news-date">'+escapeHtml(item.date||"")+'</span></div><h3 class="news-title">'+escapeHtml(pickLocalized(item.title))+'</h3><div class="news-text">'+escapeHtml(pickLocalized(item.text))+'</div></div></article>':"";
- }
+
 }
