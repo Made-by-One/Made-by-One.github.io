@@ -109,14 +109,14 @@
       vec2 q = p * scale;
       vec2 id = floor(q);
       vec2 f = fract(q) - 0.5;
-      f += (vec2(hash21(id), hash21(id + 19.7)) - 0.5) * 0.12;
+      f += (vec2(hash21(id), hash21(id + vec2(19.7))) - 0.5) * 0.12;
       float d = length(f);
       return 1.0 - smoothstep(radius, radius + 0.055, d);
     }
 
     void main() {
       float aspect = u_resolution.x / max(u_resolution.y, 1.0);
-      vec2 p = (v_uv - 0.5) * vec2(aspect, 1.0) * 2.0;
+      vec2 p = (v_uv - 0.5) * vec2(aspect, 1.72) * 2.0;
       p += u_mouse * vec2(0.035, 0.026);
 
       float time = u_time;
@@ -209,7 +209,7 @@
       float strand = 1.0 - smoothstep(0.045, 0.16, abs(fract(strandX) - 0.5));
       float strandNoise = hash21(vec2(strandCell, 8.0));
       float strandPulse = 0.35 + 0.65 * (0.5 + 0.5 * sin(time * 1.25 + strandCell * 0.31 + p.y * 3.8));
-      float strandTop = 1.0 - smoothstep(-1.18, -1.28, p.y);
+      float strandTop = 1.0 - smoothstep(-1.28, -1.18, p.y);
       float strandBottom = smoothstep(-1.82 - strandNoise * 0.18, -1.62 - strandNoise * 0.12, p.y);
       float strandMask = strand * strandTop * strandBottom * step(0.0, 0.94 - abs(p.x));
       float strandFade = (0.18 + 0.82 * strandPulse) * (0.35 + 0.65 * strandNoise);
@@ -222,9 +222,14 @@
       vec2 dustGrid = p * vec2(35.0, 42.0);
       vec2 dustId = floor(dustGrid);
       float dustPoint = dotGrid(p + vec2(time * 0.0015, 0.0), vec2(35.0, 42.0), 0.045);
-      float dust = dustPoint * step(0.82, hash21(dustId + 4.3));
+      float dust = dustPoint * step(0.82, hash21(dustId + vec2(4.3)));
       float dustFade = smoothstep(-1.95, -0.45, p.y) * (1.0 - smoothstep(1.1, 1.8, abs(p.x)));
       color += u_fg * dust * dustFade * 0.19;
+
+      float sweepY = 0.94 - mod(time * 0.17, 2.5);
+      float sweep = exp(-abs(p.y - sweepY) * 68.0) * (cloudMask + core * 0.55);
+      color += u_accent2 * sweep * 0.12;
+      alpha = max(alpha, sweep * 0.16);
 
       float scan = 0.975 + 0.025 * sin(gl_FragCoord.y * 0.72);
       float grain = hash21(floor(gl_FragCoord.xy * 0.5) + floor(time * 7.0)) - 0.5;
@@ -346,7 +351,7 @@
     const rect = host.getBoundingClientRect();
     width = Math.max(1, rect.width);
     height = Math.max(1, rect.height);
-    dpr = Math.min(window.devicePixelRatio || 1, width < 500 ? 1.35 : 1.7);
+    dpr = Math.min(window.devicePixelRatio || 1, width < 500 ? 1.2 : 1.5);
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     gl.viewport(0, 0, canvas.width, canvas.height);
