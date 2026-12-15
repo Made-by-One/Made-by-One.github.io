@@ -7,7 +7,7 @@
   /* Тема применяется до отрисовки, чтобы не было вспышки */
   (function () {
     try {
-      var pref = localStorage.getItem("mbo_theme") || "light";
+      var pref = localStorage.getItem("mbo_theme") || "system";
       var light = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
       var resolved = (pref === "light" || pref === "dark") ? pref : (light ? "light" : "dark");
       document.documentElement.dataset.theme = resolved;
@@ -18,7 +18,8 @@
 <title>MADE BY ONE — STUDIO</title>
 <meta name="description" content="Made by One — independent games and developer tools. Jack Revenant, Return Me and Devers.">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#f3f4f1">
+<meta name="theme-color" content="#08080a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf9fc" media="(prefers-color-scheme: light)">
 <link rel="canonical" href="https://made-by-one.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Made by One">
@@ -283,7 +284,7 @@
  #desktopNavSlot #menuList .nav-item{padding-inline:6px;font-size:12px}
 }
 </style>
-  <link rel="stylesheet" href="./assets/editorial-v1.css?v=1.0">
+  <link rel="stylesheet" href="./assets/editorial-v1.css?v=2.0">
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="mbo-refract"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
   <script>
@@ -553,5 +554,5 @@
   </main>
 
 <script src="./assets/studio-v48.js?v=6.4.2"></script>
-<script type="module" src="./assets/star-v48.js"></script><script src="./assets/glass-v48.js"></script><script src="./assets/optical-v54.js?v=6.0.2"></script></body>
+<script type="module" src="./assets/signal-shader-v1.js?v=1.0"></script><script src="./assets/glass-v48.js"></script><script src="./assets/optical-v54.js?v=6.0.2"></script></body>
 </html>
