@@ -151,7 +151,8 @@ function renderLangMenu() {
   Object.entries(TRANSLATIONS).forEach(([code, dict]) => {
     const btn = document.createElement('button');
     btn.className = 'lang-item' + (code === currentLang ? ' active' : '');
-    btn.setAttribute('role', 'menuitem');
+    btn.setAttribute('role', 'menuitemradio');
+    btn.setAttribute('aria-checked', String(code === currentLang));
     btn.innerHTML = `<span class="flag">[${escapeHtml(code)}]</span><span>${escapeHtml(dict._name || code)}</span>`;
     btn.onclick = () => {
       setLang(code);
@@ -177,6 +178,7 @@ document.getElementById('langBtn').addEventListener('click', e => {
   e.stopPropagation();
   const menu = document.getElementById('langMenu');
   const open = !menu.classList.contains('open');
+  menu.style.setProperty('--settings-top', Math.ceil(document.getElementById('langBtn').getBoundingClientRect().bottom+8)+'px');
   closeThemeMenu();
   menu.classList.toggle('open', open);
   document.getElementById('langBtn').setAttribute('aria-expanded', String(open));
@@ -246,7 +248,8 @@ function renderThemeMenu() {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "lang-item" + (key === pref ? " active" : "");
-    btn.setAttribute("role", "menuitem");
+    btn.setAttribute("role", "menuitemradio");
+    btn.setAttribute("aria-checked", String(key === pref));
     btn.innerHTML = `<span class="flag">${icon}</span><span>${escapeHtml(themeLabel(key))}</span>`;
     btn.onclick = () => { setTheme(key); closeThemeMenu(); };
     menu.appendChild(btn);
@@ -266,6 +269,7 @@ if (themeBtnEl) {
     e.stopPropagation();
     const menu = document.getElementById("themeMenu");
     const open = !menu.classList.contains("open");
+    menu.style.setProperty("--settings-top", Math.ceil(themeBtnEl.getBoundingClientRect().bottom+8)+"px");
     closeLangMenu();
     menu.classList.toggle("open", open);
     themeBtnEl.setAttribute("aria-expanded", String(open));
