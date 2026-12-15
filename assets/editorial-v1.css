@@ -226,7 +226,7 @@ main {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
   background:
     radial-gradient(ellipse at 72% 78%, color-mix(in srgb, var(--accent) 55%, transparent), transparent 42%),
@@ -239,7 +239,7 @@ main {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
   background: repeating-linear-gradient(90deg, transparent 0 17px, color-mix(in srgb, var(--accent) 30%, transparent) 18px, transparent 20px);
   -webkit-mask-image: linear-gradient(0deg, #000, transparent 75%);
@@ -292,7 +292,7 @@ main {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 1;
   background:
     linear-gradient(0deg, color-mix(in srgb, var(--bg) 88%, transparent), transparent 75%),
     radial-gradient(circle, color-mix(in srgb, var(--accent-2) 65%, transparent) .7px, transparent 1.2px) 0 0 / 7px 7px;
@@ -302,7 +302,7 @@ main {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 1;
   pointer-events: none;
   background: repeating-linear-gradient(0deg, transparent 0 3px, #ffffff08 4px);
   opacity: .4;
@@ -310,7 +310,7 @@ main {
 .studio-feature img {
   position: absolute;
   inset: 0;
-  z-index: -2;
+  z-index: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -319,7 +319,7 @@ main {
 }
 .studio-feature strong {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   font-size: 22px;
   letter-spacing: -.045em;
 }
@@ -327,7 +327,7 @@ main {
   position: absolute;
   right: 16px;
   bottom: 16px;
-  z-index: 1;
+  z-index: 2;
   display: grid;
   place-items: center;
   width: 30px;
