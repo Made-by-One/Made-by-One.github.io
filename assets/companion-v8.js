@@ -38,6 +38,7 @@ let maskState='',gazeX=0,gazeY=0,lookX=0,lookY=0,secondBlink=-99;
 let routeAt=-99, lastPage=null, pointerPresent=false, inView=true, lastHello=-99;
 // Contextual expressions use the original eye contours and bounded head angles.
 let emotion={kind:'neutral',at:-99,duration:1,priority:0}, sleepy=0, activity=performance.now(), attention=null;
+let roll=0,adaptAt=-99,routeGestureAt=-99,routeSide=1;
 let lastAction=-99,lastScroll=-99,previousScroll=window.scrollY,scrollDirection=1,reactionPitch=0,reactionYaw=0,reactionBob=0;
 function react(kind,duration=1,priority=1){
  if(motion.matches||!inView||document.hidden)return;
@@ -61,10 +62,19 @@ function eyePose(){
  let blink=0;const b=time-blinkAt;
  if(b>=0&&b<.31){if(b<.09)blink=smooth(b/.09);else if(b<.125)blink=1;else blink=1-smooth((b-.125)/.185);}
  const {e,kind}=expression();
- const delight=kind==='delight'||kind==='theme'||kind==='greet'?e*.42:0;
+ const delight=kind==='delight'||kind==='greet'?e*.68:0;
  const curious=kind==='curious'||kind==='wake'?e:0;
  happy=Math.max(happy,delight);
- const open=(1-.68*happy)*(1-blink)*(1-.83*sleepy)*(1+.11*curious);
+ const age=time-adaptAt;
+ let adaptation=0;
+ if(age>=0&&age<1.55){
+   adaptation=smooth(age/.10)*(1-smooth((age-.85)/.70));
+   for(const at of [.12,.42,.77]){
+     const t=age-at;
+     if(t>=0&&t<.22)blink=Math.max(blink, t<.065?smooth(t/.065):1-smooth((t-.085)/.135));
+   }
+ }
+ const open=(1-.68*happy)*(1-blink)*(1-.83*sleepy)*(1+.19*curious)*(1-.68*adaptation);
  return {open,happy};
 }
 function eyeTexture(pose){
@@ -94,7 +104,7 @@ function eyeTexture(pose){
 }
 function gpu(){
  const gl=canvas.getContext('webgl',{alpha:true,antialias:true,depth:true,stencil:false,powerPreference:'low-power'});if(!gl)return null;
- const vs=`attribute vec3 a;uniform vec2 angle;uniform float bob;varying vec2 uv;void main(){vec3 p=a-vec3(368.,365.5,0.);float cy=cos(angle.x),sy=sin(angle.x),cp=cos(angle.y),sp=sin(angle.y);float x=cy*p.x+sy*p.z,z=-sy*p.x+cy*p.z,y=cp*p.y-sp*z;z=sp*p.y+cp*z;gl_Position=vec4(x*1.6/621.,-y*1.6/621.-bob,-z/1000.,1.);uv=a.xy/736.;}`;
+ const vs=`attribute vec3 a;uniform vec2 angle;uniform float roll;uniform float bob;varying vec2 uv;void main(){vec3 p=a-vec3(368.,365.5,0.);float cy=cos(angle.x),sy=sin(angle.x),cp=cos(angle.y),sp=sin(angle.y);float x=cy*p.x+sy*p.z,z=-sy*p.x+cy*p.z,y=cp*p.y-sp*z;z=sp*p.y+cp*z;float cr=cos(roll),sr=sin(roll);vec2 xy=vec2(cr*x-sr*y,sr*x+cr*y);gl_Position=vec4(xy.x*1.6/621.,-xy.y*1.6/621.-bob,-z/1000.,1.);uv=a.xy/736.;}`;
  const fs=`precision mediump float;uniform sampler2D eyes;uniform vec3 ink,bg;uniform float front;varying vec2 uv;void main(){float m=texture2D(eyes,uv).a*front;gl_FragColor=vec4(mix(ink,bg,m),1.);}`;
  function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
  const pr=gl.createProgram();for(const [type,src] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const s=shader(type,src);gl.attachShader(pr,s);gl.deleteShader(s)}gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(pr));gl.useProgram(pr);
@@ -102,10 +112,10 @@ function gpu(){
  // Decode the compact positions once, upload the original float-space geometry.
  gl.bufferData(gl.ARRAY_BUFFER,verts,gl.STATIC_DRAW);const a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,0,0);
  const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,faces,gl.STATIC_DRAW);
- const u=Object.fromEntries(['angle','bob','eyes','ink','bg','front'].map(n=>[n,gl.getUniformLocation(pr,n)]));
+ const u=Object.fromEntries(['angle','roll','bob','eyes','ink','bg','front'].map(n=>[n,gl.getUniformLocation(pr,n)]));
  const tx=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tx);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.uniform1i(u.eyes,0);gl.enable(gl.DEPTH_TEST);
  let uploaded=null;
- return {name:'webgl',resize(){gl.viewport(0,0,W,W)},draw(bob){if(uploaded!==maskState){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tex);uploaded=maskState}const bg=(dark?[21,21,21]:[243,242,238]).map(x=>x/255),ink=(dark?[243,242,238]:[21,21,21]).map(x=>x/255);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform3fv(u.bg,bg);gl.uniform3fv(u.ink,ink);gl.uniform2f(u.angle,yaw,pitch);gl.uniform1f(u.bob,bob*2/W);gl.uniform1f(u.front,0);gl.drawElements(gl.TRIANGLES,model.back,gl.UNSIGNED_SHORT,0);gl.uniform1f(u.front,1);gl.drawElements(gl.TRIANGLES,faces.length-model.back,gl.UNSIGNED_SHORT,model.back*2)}};
+ return {name:'webgl',resize(){gl.viewport(0,0,W,W)},draw(bob){if(uploaded!==maskState){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tex);uploaded=maskState}const bg=(dark?[21,21,21]:[243,242,238]).map(x=>x/255),ink=(dark?[243,242,238]:[21,21,21]).map(x=>x/255);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform3fv(u.bg,bg);gl.uniform3fv(u.ink,ink);gl.uniform2f(u.angle,yaw,pitch);gl.uniform1f(u.roll,roll);gl.uniform1f(u.bob,bob*2/W);gl.uniform1f(u.front,0);gl.drawElements(gl.TRIANGLES,model.back,gl.UNSIGNED_SHORT,0);gl.uniform1f(u.front,1);gl.drawElements(gl.TRIANGLES,faces.length-model.back,gl.UNSIGNED_SHORT,model.back*2)}};
 }
 function cpu(){
  const ctx=canvas.getContext("2d",{alpha:true});
@@ -117,7 +127,7 @@ function colors(){ink=dark?[243,242,238]:[21,21,21];bg=dark?[21,21,21]:[243,242,
 function resize(){H=W;image=ctx.createImageData(W,H);pixels=new Uint32Array(image.data.buffer);depth=new Float32Array(W*H);scale=W*.80/621;}
 function draw(bob){if(!pixels)return;
   if(lastMask!==maskState){mask=tc.getImageData(0,0,736,736).data;lastMask=maskState;}pixels.fill(0);depth.fill(-1e9);
-  const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),cr=1,sr=0;
+  const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),cr=Math.cos(roll),sr=Math.sin(roll);
   for(let i=0;i<N;i++){const j=i*3,x=verts[j]-368,y=verts[j+1]-365.5,z=verts[j+2];const x1=cy*x+sy*z,z1=-sy*x+cy*z,y2=cp*y-sp*z1,z2=sp*y+cp*z1;px[i]=W*.5+scale*(cr*x1-sr*y2);py[i]=H*.5+scale*(sr*x1+cr*y2)+bob;pz[i]=z2;}
   for(let t=0,k=0;t<faces.length;t+=3,k++){
     const a=faces[t],b=faces[t+1],c=faces[t+2],ax=px[a],ay=py[a],bx=px[b],by=py[b],cx=px[c],cy0=py[c];
@@ -150,7 +160,7 @@ function frame(now){
  raf=0;if(document.hidden||!inView)return;
  const dt=last?Math.min(.10,(now-last)/1000):0;last=now;time+=dt;
  if(!motion.matches){
-  if(time>=nextBlink&&sleepy<.85){blinkAt=time;nextBlink=time+periods[blinkI++%periods.length];if(blinkI%4===0)secondBlink=time+.39;}
+  if(time>=nextBlink&&sleepy<.85&&time-adaptAt>1.55){blinkAt=time;nextBlink=time+periods[blinkI++%periods.length];if(blinkI%4===0)secondBlink=time+.39;}
   if(secondBlink>0&&time>=secondBlink){blinkAt=time;secondBlink=-99;}
   // Exponential interpolation is monotonic, with no spring overshoot.
   const f=1-Math.exp(-dt*5.8),g=1-Math.exp(-dt*13);
@@ -160,22 +170,28 @@ function frame(now){
   const {kind,e,phase}=expression();
   const wave=Math.sin(Math.PI*clamp(phase,0,1))*e;
   let nodTarget=0,yawTarget=0,bobTarget=0;
-  if(kind==='delight'||kind==='greet'){nodTarget=-.055*wave;bobTarget=-.024*wave;}
-  if(kind==='curious'){nodTarget=.035*e;yawTarget=.018*e;}
+  if(kind==='delight'||kind==='greet'){nodTarget=-.105*wave;bobTarget=-.045*wave;}
+  if(kind==='curious'){nodTarget=.060*e;yawTarget=.040*e;}
   if(kind==='theme'){nodTarget=-.035*wave;bobTarget=-.016*wave;}
-  if(kind==='scroll'){nodTarget=.032*e*scrollDirection;}
-  if(kind==='wake'){nodTarget=.055*wave;bobTarget=-.028*wave;}
+  if(kind==='scroll'){nodTarget=.055*e*scrollDirection;}
+  if(kind==='wake'){nodTarget=.090*wave;bobTarget=-.045*wave;}
   reactionPitch+=(nodTarget-reactionPitch)*f;
   reactionYaw+=(yawTarget-reactionYaw)*f;
   reactionBob+=(bobTarget-reactionBob)*f;
   // The same head geometry follows the cursor, with a tiny idle tilt and a single greeting nod.
+  const age=time-adaptAt;
+  const adjust=age>=0&&age<1.55?smooth(age/.15)*(1-smooth((age-.85)/.70)):0;
+  const rg=time-routeGestureAt;
+  const greeting=rg>=0&&rg<1.15?Math.sin(Math.PI*rg/1.15)**2:0;
+  const side=(kind==='curious'? .10*e*(lookX<0?-1:1):0)+.10*greeting*routeSide+.065*adjust;
+  roll+=(clamp(side,-.15,.15)-roll)*f;
   const a=time-routeAt;
   const nod=a>=0&&a<.84 ? Math.sin(Math.PI*a/.84)*Math.sin(Math.PI*a/.84)*.045 : 0;
   const idleYaw=pointerPresent?0:Math.sin(time*.66)*.027;
   const idlePitch=pointerPresent?0:Math.sin(time*.85)*.018;
   const focusX=attention?attention.x:lookX,focusY=attention?attention.y:lookY;
   const targetYaw=clamp((attention?focusX*MAX_YAW:ty)*(1-.85*sleepy)+idleYaw+reactionYaw,-MAX_YAW,MAX_YAW);
-  const targetPitch=clamp((attention?-focusY*MAX_PITCH:tp)*(1-.85*sleepy)+idlePitch-nod+reactionPitch-.035*sleepy,-MAX_PITCH,MAX_PITCH);
+  const targetPitch=clamp((attention?-focusY*MAX_PITCH:tp)*(1-.85*sleepy)+idlePitch-nod+reactionPitch-.055*sleepy-.08*adjust-.075*greeting,-MAX_PITCH,MAX_PITCH);
   yaw+=(targetYaw-yaw)*f;pitch+=(targetPitch-pitch)*f;
   // Eyes catch the target first, then settle as the head catches up.
   // Both eyes share the same displacement; no widening or independent wobble.
@@ -185,7 +201,7 @@ function frame(now){
   if(Math.abs(gazeX-gx)<.0005)gazeX=gx;
   if(Math.abs(gazeY-gy)<.0005)gazeY=gy;
  }
- const interval=renderer.name==='webgl'?32:45;if(now-painted>=interval){draw();painted=now;}
+ const interval=renderer.name==='webgl'?16:32;if(now-painted>=interval){draw();painted=now;}
  if(!motion.matches||time-squintAt<1.15){raf=requestAnimationFrame(frame)}else{draw();last=0;}
 }
 function start(){if(!raf&&!document.hidden&&inView){last=0;raf=requestAnimationFrame(frame)}}
@@ -210,7 +226,7 @@ window.addEventListener('pointermove',e=>{
 },{passive:true});
 function resetLook(){pointerPresent=false;ty=tp=lookX=lookY=0;}
 document.documentElement.addEventListener('pointerleave',resetLook);window.addEventListener('blur',resetLook);
-const syncTheme=()=>{const next=isDark();if(next!==dark){dark=next;wake();react('theme',1.1,3);}draw()};theme.addEventListener('change',syncTheme);new MutationObserver(syncTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});motion.addEventListener('change',()=>{if(motion.matches){resetLook();yaw=pitch=gazeX=gazeY=0;sleepy=reactionPitch=reactionYaw=reactionBob=0;emotion.at=-99;attention=null;blinkAt=secondBlink=squintAt=-99;stop();draw()}else start()});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else if(!motion.matches||time-squintAt<1.15)start()});
+const syncTheme=()=>{const next=isDark();if(next!==dark){dark=next;wake();if(!motion.matches){adaptAt=time;blinkAt=secondBlink=-99;nextBlink=Math.max(nextBlink,time+2);start();}}draw()};theme.addEventListener('change',syncTheme);new MutationObserver(syncTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});motion.addEventListener('change',()=>{if(motion.matches){resetLook();yaw=pitch=roll=gazeX=gazeY=0;adaptAt=routeGestureAt=-99;sleepy=reactionPitch=reactionYaw=reactionBob=0;emotion.at=-99;attention=null;blinkAt=secondBlink=squintAt=-99;stop();draw()}else start()});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else if(!motion.matches||time-squintAt<1.15)start()});
 // Move the one existing canvas, never create a second renderer.
 // Every section reserves its own space so the companion cannot cover links or cards.
 const pages=[...document.querySelectorAll('main .page')];
@@ -232,7 +248,7 @@ function placeCompanion(){
  }
  if(!slot)return;
  if(canvas.parentElement!==slot)slot.append(canvas);
- if(lastPage&&!motion.matches){wake();react('greet',1.05,3);routeAt=time;resetLook();if(time-squintAt>=1.12){blinkAt=time+.12;secondBlink=-99;nextBlink=time+3.6;}}
+ if(lastPage&&!motion.matches){routeGestureAt=time;routeSide=-routeSide;/* Preserve emotion, blink phase, gaze, sleep and all animation clocks. */}
  lastPage=page;
  requestAnimationFrame(resize);
 }
@@ -259,10 +275,15 @@ document.addEventListener('click',event=>{
  if(!(event.target instanceof Element))return;
  const el=event.target.closest(actionable);
  if(!el||el===canvas)return;
- wake();lookAt(el);react('delight',.85,2);
+ wake();lookAt(el);if(!el.closest('.nav-item,[data-page],.home-section-link'))react('delight',1.1,2);
 },{passive:true});
 window.addEventListener('keydown',wake,{passive:true});
-window.addEventListener('touchstart',wake,{passive:true});
+window.addEventListener('touchstart',event=>{
+ wake();if(motion.matches||!event.touches.length)return;
+ const t=event.touches[0],r=canvas.getBoundingClientRect();
+ const dx=t.clientX-r.left-r.width/2,dy=t.clientY-r.top-r.height/2;
+ attention={x:clamp(dx/Math.max(1,innerWidth/2),-1,1),y:clamp(dy/Math.max(1,innerHeight/2),-1,1),until:time+1.4};
+},{passive:true});
 window.addEventListener('scroll',()=>{
  const y=window.scrollY,delta=y-previousScroll;previousScroll=y;
  if(Math.abs(delta)<3)return;
@@ -276,7 +297,7 @@ new ResizeObserver(resize).observe(canvas);
 if('IntersectionObserver' in window){
  new IntersectionObserver(([entry])=>{
   inView=entry.isIntersecting;
-  if(!inView)stop();else {wake();resize();if(!motion.matches||time-squintAt<1.15)start();}
+  if(!inView)stop();else {resize();if(!motion.matches||time-squintAt<1.15)start();}
  },{threshold:0}).observe(canvas);
 }
 resize();if(!motion.matches)start();
