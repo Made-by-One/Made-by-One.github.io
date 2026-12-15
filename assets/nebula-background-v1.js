@@ -1,0 +1,232 @@
+(() => {
+  if (window.__mboNebulaBackground) return;
+  window.__mboNebulaBackground = true;
+
+  const canvas = document.createElement("canvas");
+  canvas.id = "mbo-nebula-bg";
+  canvas.setAttribute("aria-hidden", "true");
+  document.body.prepend(canvas);
+
+  const gl = canvas.getContext("webgl", {
+    alpha: true,
+    antialias: false,
+    depth: false,
+    stencil: false,
+    premultipliedAlpha: false,
+    preserveDrawingBuffer: false,
+    powerPreference: "low-power"
+  });
+
+  if (!gl) {
+    canvas.remove();
+    return;
+  }
+
+  const vertexSource = [
+    "attribute vec2 a_position;",
+    "void main(){ gl_Position = vec4(a_position, 0.0, 1.0); }"
+  ].join("\n");
+
+  function compile(type, source) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+      const message = gl.getShaderInfoLog(shader) || "Unknown shader compile error";
+      gl.deleteShader(shader);
+      throw new Error(message);
+    }
+    return shader;
+  }
+
+  function link(vertex, fragment) {
+    const program = gl.createProgram();
+    gl.attachShader(program, vertex);
+    gl.attachShader(program, fragment);
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      throw new Error(gl.getProgramInfoLog(program) || "Shader link error");
+    }
+    return program;
+  }
+
+  async function boot() {
+    try {
+      const response = await fetch("./assets/nebula-background-v1.glsl", {
+        cache: "force-cache"
+      });
+      if (!response.ok) throw new Error("Nebula shader could not be loaded.");
+      const fragmentSource = await response.text();
+
+      const vertex = compile(gl.VERTEX_SHADER, vertexSource);
+      const fragment = compile(gl.FRAGMENT_SHADER, fragmentSource);
+      const program = link(vertex, fragment);
+      gl.deleteShader(vertex);
+      gl.deleteShader(fragment);
+      gl.useProgram(program);
+
+      const quad = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+        -1, -1, 1, -1, -1, 1,
+        -1, 1, 1, -1, 1, 1
+      ]), gl.STATIC_DRAW);
+
+      const position = gl.getAttribLocation(program, "a_position");
+      gl.enableVertexAttribArray(position);
+      gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+
+      const uniforms = {
+        resolution: gl.getUniformLocation(program, "uResolution"),
+        time: gl.getUniformLocation(program, "uTime"),
+        pointer: gl.getUniformLocation(program, "uPointer"),
+        pointerVelocity: gl.getUniformLocation(program, "uPointerVelocity"),
+        pointerActive: gl.getUniformLocation(program, "uPointerActive"),
+        wakePosition: gl.getUniformLocation(program, "uWakePosition"),
+        wakeStrength: gl.getUniformLocation(program, "uWakeStrength"),
+        lightTheme: gl.getUniformLocation(program, "uLightTheme")
+      };
+
+      let width = 1;
+      let height = 1;
+      let elapsed = 0;
+      let lastFrame = 0;
+      let raf = 0;
+      let lightTheme = document.documentElement.dataset.theme === "light" ? 1 : 0;
+
+      const target = { x: 0.5, y: 0.5 };
+      const current = { x: 0.5, y: 0.5 };
+      const velocity = { x: 0, y: 0 };
+      const wakePosition = { x: 0.5, y: 0.5 };
+      let wakeStrength = 0;
+      let pointerActive = 0;
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function resize() {
+        width = Math.max(1, window.innerWidth);
+        height = Math.max(1, window.innerHeight);
+
+        // Keep the full-screen shader inside a pixel budget on high-DPI displays.
+        const pixelBudgetScale = Math.sqrt(1450000 / (width * height));
+        const renderScale = Math.max(0.55, Math.min(1, pixelBudgetScale));
+        const dpr = Math.min(window.devicePixelRatio || 1, renderScale);
+
+        canvas.width = Math.max(1, Math.round(width * dpr));
+        canvas.height = Math.max(1, Math.round(height * dpr));
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.uniform2f(uniforms.resolution, canvas.width, canvas.height);
+        render();
+      }
+
+      function updateFluid(dt) {
+        // Critically damped pointer follow: lag without bounce or jelly-like oscillation.
+        const omega = 5.8;
+        const damping = 2.0 * omega;
+        const ax = omega * omega * (target.x - current.x) - damping * velocity.x;
+        const ay = omega * omega * (target.y - current.y) - damping * velocity.y;
+
+        velocity.x += ax * dt;
+        velocity.y += ay * dt;
+
+        const speed = Math.hypot(velocity.x, velocity.y);
+        if (speed > 1.6) {
+          const scale = 1.6 / speed;
+          velocity.x *= scale;
+          velocity.y *= scale;
+        }
+
+        current.x += velocity.x * dt;
+        current.y += velocity.y * dt;
+
+        // The wake is an energy envelope, not an oscillating spring.
+        const fluidSpeed = Math.hypot(velocity.x, velocity.y);
+        wakeStrength = Math.max(wakeStrength, Math.min(fluidSpeed * 0.18, 0.24));
+        wakeStrength *= Math.exp(-1.35 * dt);
+        wakePosition.x = current.x - velocity.x * 0.055;
+        wakePosition.y = current.y - velocity.y * 0.055;
+      }
+
+      function render() {
+        gl.uniform1f(uniforms.time, elapsed);
+        gl.uniform2f(uniforms.pointer, current.x, current.y);
+        gl.uniform2f(uniforms.pointerVelocity, velocity.x, velocity.y);
+        gl.uniform1f(uniforms.pointerActive, pointerActive);
+        gl.uniform2f(uniforms.wakePosition, wakePosition.x, wakePosition.y);
+        gl.uniform1f(uniforms.wakeStrength, wakeStrength);
+        gl.uniform1f(uniforms.lightTheme, lightTheme);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+      }
+
+      function frame(now) {
+        raf = 0;
+        if (document.hidden) return;
+        if (!lastFrame) lastFrame = now;
+
+        const dt = Math.min((now - lastFrame) / 1000, 0.033);
+        lastFrame = now;
+        elapsed += dt;
+        updateFluid(dt);
+        render();
+        raf = requestAnimationFrame(frame);
+      }
+
+      function start() {
+        if (reducedMotion) {
+          render();
+          return;
+        }
+        if (!raf && !document.hidden) {
+          lastFrame = 0;
+          raf = requestAnimationFrame(frame);
+        }
+      }
+
+      function stop() {
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+        lastFrame = 0;
+      }
+
+      const themeObserver = new MutationObserver(() => {
+        lightTheme = document.documentElement.dataset.theme === "light" ? 1 : 0;
+        render();
+      });
+      themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["data-theme"]
+      });
+
+      window.addEventListener("resize", resize, { passive: true });
+      window.addEventListener("pointermove", event => {
+        target.x = event.clientX / Math.max(1, width);
+        target.y = 1 - event.clientY / Math.max(1, height);
+        pointerActive = 1;
+      }, { passive: true });
+
+      window.addEventListener("pointerleave", () => {
+        pointerActive = 0;
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stop();
+        else start();
+      });
+
+      canvas.addEventListener("webglcontextlost", event => {
+        event.preventDefault();
+        stop();
+        canvas.remove();
+      });
+
+      gl.clearColor(0, 0, 0, 0);
+      resize();
+      start();
+    } catch (error) {
+      canvas.remove();
+      console.warn("[Made by One] Nebula background unavailable:", error);
+    }
+  }
+
+  boot();
+})();
