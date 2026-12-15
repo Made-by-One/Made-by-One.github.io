@@ -211,7 +211,7 @@ html body :is(#themeMenu,#langMenu) button.lang-item.active::after {content:"✓
    const distance=Math.hypot((x-W/2)/W,(y-H/2)/H);
    cells.push({x,y,at:distance*.38+Math.random()*.62});
   }
-  cells.sort((a,b)=>a.at-b.at);let index=0;const start=performance.now(),duration=520;
+  cells.sort((a,b)=>a.at-b.at);let index=0;const start=performance.now(),duration=780;
   function dissolve(now){
    const p=Math.min(1,(now-start)/duration),threshold=p*p*(3-2*p);
    while(index<cells.length&&cells[index].at<=threshold){const c=cells[index++];ctx.clearRect(c.x,c.y,size,size);}
