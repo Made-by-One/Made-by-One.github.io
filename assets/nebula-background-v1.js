@@ -8,13 +8,13 @@
   document.body.prepend(canvas);
 
   const gl = canvas.getContext("webgl", {
-    alpha: true,
+    alpha: false,
     antialias: false,
     depth: false,
     stencil: false,
     premultipliedAlpha: false,
     preserveDrawingBuffer: false,
-    powerPreference: "low-power"
+    powerPreference: "high-performance"
   });
 
   if (!gl) {
@@ -52,7 +52,7 @@
 
   async function boot() {
     try {
-      const response = await fetch("./assets/nebula-background-v1.glsl?v=1.0.1", {
+      const response = await fetch("./assets/nebula-background-v1.glsl?v=1.0.2", {
         cache: "force-cache"
       });
       if (!response.ok) throw new Error("Nebula shader could not be loaded.");
@@ -108,8 +108,9 @@
         height = Math.max(1, window.innerHeight);
 
         // Keep the full-screen shader inside a pixel budget on high-DPI displays.
-        const pixelBudgetScale = Math.sqrt(1050000 / (width * height));
-        const renderScale = Math.max(0.55, Math.min(1, pixelBudgetScale));
+        const pixelBudget = width <= 760 ? 280000 : 720000;
+        const pixelBudgetScale = Math.sqrt(pixelBudget / (width * height));
+        const renderScale = Math.max(0.42, Math.min(1, pixelBudgetScale));
         const dpr = Math.min(window.devicePixelRatio || 1, renderScale);
 
         canvas.width = Math.max(1, Math.round(width * dpr));
@@ -121,7 +122,7 @@
 
       function updateFluid(dt) {
         // Critically damped pointer follow: lag without bounce or jelly-like oscillation.
-        const omega = 5.8;
+        const omega = 7.5;
         const damping = 2.0 * omega;
         const ax = omega * omega * (target.x - current.x) - damping * velocity.x;
         const ay = omega * omega * (target.y - current.y) - damping * velocity.y;
@@ -141,10 +142,10 @@
 
         // The wake is an energy envelope, not an oscillating spring.
         const fluidSpeed = Math.hypot(velocity.x, velocity.y);
-        wakeStrength = Math.max(wakeStrength, Math.min(fluidSpeed * 0.18, 0.24));
-        wakeStrength *= Math.exp(-1.35 * dt);
-        wakePosition.x = current.x - velocity.x * 0.055;
-        wakePosition.y = current.y - velocity.y * 0.055;
+        wakeStrength = Math.max(wakeStrength, Math.min(fluidSpeed * 0.20, 0.30));
+        wakeStrength *= Math.exp(-1.45 * dt);
+        wakePosition.x = current.x - velocity.x * 0.045;
+        wakePosition.y = current.y - velocity.y * 0.045;
       }
 
       function render() {
@@ -219,7 +220,7 @@
         canvas.remove();
       });
 
-      gl.clearColor(0, 0, 0, 0);
+      gl.clearColor(0, 0, 0, 1);
       resize();
       start();
     } catch (error) {
