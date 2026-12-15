@@ -143,6 +143,32 @@
   <link rel="stylesheet" href="./assets/editorial-v1.css?v=4.1">
   <link rel="stylesheet" href="./assets/monochrome-nebula-v1.css?v=1.0.5">
 <link rel="stylesheet" href="./assets/companion-v8.css?v=4">
+<style id="settings-contrast-v5">
+html[data-theme="dark"] {--settings-ink:#f5f5f5;--settings-paper:#0b0b0b;--settings-border:#424242;--settings-hover:#242424;}
+html[data-theme="light"] {--settings-ink:#111;--settings-paper:#fafafa;--settings-border:#b5b5b5;--settings-hover:#e8e8e8;}
+html body #themeBtn,html body #langBtn {
+ color:var(--settings-ink)!important;background:var(--settings-paper)!important;border-color:var(--settings-border)!important;
+}
+html body #themeBtn *,html body #langBtn * {
+ color:var(--settings-ink)!important;-webkit-text-fill-color:var(--settings-ink)!important;opacity:1!important;visibility:visible!important;
+}
+html body #themeMenu,html body #langMenu {background:var(--settings-paper)!important;border-color:var(--settings-border)!important;}
+html body :is(#themeMenu,#langMenu) button.lang-item {
+ --row-ink:var(--settings-ink);--row-paper:var(--settings-paper);
+ display:grid!important;grid-template-columns:32px minmax(0,1fr) 16px!important;gap:8px!important;align-items:center!important;
+ color:var(--row-ink)!important;background:var(--row-paper)!important;border:0!important;
+ text-align:left!important;padding:9px 10px!important;
+}
+html body :is(#themeMenu,#langMenu) button.lang-item.active {--row-ink:var(--settings-paper);--row-paper:var(--settings-ink);}
+html body :is(#themeMenu,#langMenu) button.lang-item:not(.active):hover {--row-paper:var(--settings-hover);}
+html body :is(#themeMenu,#langMenu) button.lang-item *,
+html body :is(#themeMenu,#langMenu) button.lang-item::after {
+ color:var(--row-ink)!important;-webkit-text-fill-color:var(--row-ink)!important;opacity:1!important;visibility:visible!important;
+}
+html body :is(#themeMenu,#langMenu) button.lang-item.active::after {content:"✓"!important;display:block!important;justify-self:end;}
+@media(min-width:1101px){html body #themeLabel,html body #langLabel {display:inline!important;}}
+@media(max-width:1100px){html body #themeLabel,html body #langLabel {display:none!important;}html body #themeBtn,html body #langBtn {min-width:44px!important;width:auto!important;}}
+</style>
 </head>
 <body>
   <script>
@@ -394,7 +420,7 @@
   </main>
 
 <script src="./assets/studio-v48.js?v=6.4.13"></script>
-<script src="./assets/nebula-background-v1.js?v=1.0.4"></script>
+<script src="./assets/nebula-background-v1.js?v=1.0.5"></script>
 <script defer src="./assets/companion-v8.js?v=5"></script>
 </body>
 </html>
