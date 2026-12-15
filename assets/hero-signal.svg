@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 680" fill="none">
+  <defs>
+    <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.25" fill="#2857D4"/>
+    </pattern>
+    <pattern id="fineDots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r=".8" fill="#2857D4"/>
+    </pattern>
+    <pattern id="blueLines" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M8 0V16" stroke="#2857D4" stroke-width="1" opacity=".58"/>
+    </pattern>
+    <pattern id="warmLines" width="17" height="17" patternUnits="userSpaceOnUse">
+      <path d="M8.5 0V17" stroke="#F07850" stroke-width="1.3" opacity=".7"/>
+    </pattern>
+    <linearGradient id="cloudFade" x1="360" y1="70" x2="360" y2="310" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2857D4" stop-opacity=".04"/>
+      <stop offset=".52" stop-color="#2857D4" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#2857D4" stop-opacity=".18"/>
+    </linearGradient>
+    <linearGradient id="leftFace" x1="130" y1="300" x2="360" y2="570" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E9EDF2"/>
+      <stop offset=".55" stop-color="#C9D4E5"/>
+      <stop offset="1" stop-color="#9DAFD0"/>
+    </linearGradient>
+    <linearGradient id="rightFace" x1="360" y1="300" x2="590" y2="570" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#18263C"/>
+      <stop offset=".68" stop-color="#101A2B"/>
+      <stop offset="1" stop-color="#09111E"/>
+    </linearGradient>
+    <linearGradient id="warmGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#F07850" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#F07850" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#F07850" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="0" cy="0" r="1" gradientTransform="matrix(0 245 -265 0 360 350)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2857D4" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#2857D4" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="cloudMask">
+      <ellipse cx="360" cy="190" rx="252" ry="118" fill="#fff"/>
+    </mask>
+    <mask id="baseFade">
+      <path d="M95 250H625V680H95V250Z" fill="url(#warmGlow)"/>
+    </mask>
+    <filter id="blur" x="80" y="350" width="560" height="300" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="25"/>
+    </filter>
+  </defs>
+
+  <ellipse cx="360" cy="366" rx="278" ry="246" fill="url(#halo)"/>
+  <ellipse cx="360" cy="592" rx="218" ry="32" fill="#2857D4" opacity=".08" filter="url(#blur)"/>
+
+  <g mask="url(#cloudMask)" opacity=".86">
+    <path d="M94 72H626V310H94V72Z" fill="url(#dots)"/>
+    <path d="M94 72H626V310H94V72Z" fill="url(#cloudFade)"/>
+    <path d="M130 112H590V275H130V112Z" fill="url(#fineDots)" opacity=".45"/>
+  </g>
+  <g fill="#2857D4" opacity=".55">
+    <circle cx="135" cy="163" r="2"/><circle cx="158" cy="112" r="1.4"/>
+    <circle cx="194" cy="84" r="1.5"/><circle cx="533" cy="98" r="1.8"/>
+    <circle cx="577" cy="156" r="1.3"/><circle cx="601" cy="204" r="1.5"/>
+    <circle cx="116" cy="220" r="1.2"/><circle cx="558" cy="260" r="1.3"/>
+  </g>
+
+  <g>
+    <path d="M126 270 360 184 594 270 360 362 126 270Z" fill="#17243A"/>
+    <path d="M126 270 360 362V584L126 490V270Z" fill="url(#leftFace)"/>
+    <path d="M360 362 594 270V490L360 584V362Z" fill="url(#rightFace)"/>
+    <path d="M126 270 360 362 594 270" stroke="#0D1728" stroke-width="2"/>
+    <path d="M360 362V584" stroke="#0D1728" stroke-opacity=".48" stroke-width="1.5"/>
+
+    <path d="M126 270 360 362V584L126 490V270Z" fill="url(#blueLines)" opacity=".9"/>
+    <path d="M360 362 594 270V490L360 584V362Z" fill="url(#warmLines)" opacity=".78"/>
+
+    <path d="M148 278 360 360 360 576" stroke="#2857D4" stroke-opacity=".34" stroke-width="2"/>
+    <path d="M177 291V509M210 304V523M243 317V537M276 330V550M309 343V563" stroke="#2857D4" stroke-opacity=".52" stroke-width="1.3"/>
+    <path d="M392 349V570M426 336V556M460 323V542M494 309V528M528 296V515M562 283V501" stroke="#F07850" stroke-opacity=".72" stroke-width="1.4"/>
+    <path d="M360 362 594 270" stroke="#8FA7D4" stroke-opacity=".38" stroke-width="1"/>
+    <path d="M145 266 360 187 575 266" stroke="#6D88C0" stroke-opacity=".55" stroke-width="1.2"/>
+    <path d="M126 490 360 584 594 490" stroke="#111C2D" stroke-opacity=".55" stroke-width="1.5"/>
+  </g>
+
+  <g opacity=".8">
+    <path d="M177 506V642M210 520V651M243 534V657M276 547V650M309 560V638" stroke="#2857D4" stroke-width="1.2" stroke-opacity=".38"/>
+    <path d="M392 570V662M426 556V674M460 542V668M494 528V654M528 514V642M562 500V628" stroke="#F07850" stroke-width="1.5" stroke-opacity=".52"/>
+    <path d="M392 570V650M460 542V650M528 514V632" stroke="#F07850" stroke-width="4" stroke-opacity=".18"/>
+  </g>
+  <g fill="#2857D4" opacity=".6">
+    <circle cx="116" cy="296" r="2"/><circle cx="604" cy="282" r="2"/>
+    <circle cx="151" cy="548" r="1.5"/><circle cx="585" cy="535" r="1.5"/>
+  </g>
+</svg>
