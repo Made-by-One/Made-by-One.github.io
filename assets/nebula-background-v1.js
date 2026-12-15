@@ -95,6 +95,7 @@
       let lastInput = -Infinity;
       let scrollUntil=0, timer=0;
       const touchDevice=matchMedia('(pointer: coarse)');
+      const mobileBackground=()=>touchDevice.matches||matchMedia('(any-pointer: coarse) and (hover: none)').matches;
       let raf = 0;
       let lightTheme = document.documentElement.dataset.theme === "light" ? 1 : 0;
 
@@ -173,10 +174,9 @@
         elapsed += dt;
         // Preserve the original render resolution, all 12 layers and all 5 noise octaves.
         // Integrate in stable substeps, but do not submit redundant expensive GPU frames.
-        let remaining=dt;
-        while(remaining>0){const step=Math.min(remaining,1/60);updateFluid(step);remaining-=step;}
+        if(mobileBackground()){pointerActive=0;wakeStrength=0;current.x=target.x=wakePosition.x=.5;current.y=target.y=wakePosition.y=.5;velocity.x=velocity.y=0;}else{let remaining=dt;while(remaining>0){const step=Math.min(remaining,1/60);updateFluid(step);remaining-=step;}}
         const active=now-lastInput<1600||wakeStrength>.025;
-        const mobile=touchDevice.matches;
+        const mobile=mobileBackground();
         const scrolling=mobile&&now<scrollUntil;
         const interval=1000/(mobile?(active?24:15):(active?30:24));
         if(!scrolling&&now-lastPaint>=interval-2){render();lastPaint=now;}
@@ -214,20 +214,13 @@
       window.addEventListener("resize", resize, { passive: true });
       window.addEventListener("scroll",()=>{if(touchDevice.matches)scrollUntil=performance.now()+180;},{passive:true});
       window.addEventListener("pointermove", event => {
-        if(event.pointerType==="touch")return;
+        if(mobileBackground()||event.pointerType==="touch")return;
         lastInput=performance.now();
         target.x = event.clientX / Math.max(1, width);
         target.y = 1 - event.clientY / Math.max(1, height);
         pointerActive = 1;
       }, { passive: true });
 
-      window.addEventListener("pointerdown",event=>{
-        if(event.pointerType!=="touch")return;
-        lastInput=performance.now();
-        target.x=event.clientX/Math.max(1,width);
-        target.y=1-event.clientY/Math.max(1,height);
-        pointerActive=1;
-      },{passive:true});
       document.documentElement.addEventListener("pointerleave", () => {
         pointerActive = 0;
       });
