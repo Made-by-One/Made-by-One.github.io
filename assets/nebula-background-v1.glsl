@@ -13,7 +13,7 @@ uniform vec2 uWakePosition;
 uniform float uWakeStrength;
 uniform float uLightTheme;
 
-const int VOLUME_STEPS = 8;
+const int VOLUME_STEPS = 6;
 
 float hash12(vec2 p) {
     vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -45,7 +45,7 @@ float fbm(vec2 p) {
     float amplitude = 0.5;
     mat2 rotation = mat2(1.62, -1.18, 1.18, 1.62);
 
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < 3; i++) {
         value += amplitude * perlin(p);
         p = rotation * p + 0.13;
         amplitude *= 0.52;
@@ -181,6 +181,11 @@ void main() {
     vec2 pixel = gl_FragCoord.xy;
     vec2 uv = pixel / uResolution;
     float aspect = uResolution.x / max(uResolution.y, 1.0);
+    float ink = mix(1.0, 0.0, uLightTheme);
+    if (uv.x < 0.20 || uv.y < 0.07 || uv.y > 0.95) {
+        gl_FragColor = vec4(vec3(ink), 0.0);
+        return;
+    }
 
     // Shift the nebula slightly right so it lives behind the composition,
     // leaving the left side quieter for headings and copy.
@@ -288,6 +293,5 @@ void main() {
     luminance = pow(clamp(luminance, 0.0, 0.92), 0.90);
 
     // Transparent ink: white particles on black, black particles on white.
-    float ink = mix(1.0, 0.0, uLightTheme);
     gl_FragColor = vec4(vec3(ink), luminance);
 }
