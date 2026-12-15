@@ -212,7 +212,8 @@ function frame(now){
   if(Math.abs(gazeX-gx)<.0005)gazeX=gx;
   if(Math.abs(gazeY-gy)<.0005)gazeY=gy;
  }
- const interval=coarsePointer.matches?33:(renderer.name==='webgl'?16:32);if(now-painted>=interval){draw();painted=now;}
+ const busy=time-emotion.at<emotion.duration||time-squintAt<1.15||time-adaptAt<1.55||Math.abs(ty-yaw)+Math.abs(tp-pitch)>.008||time-blinkAt<.4||time-playfulAt<1.6||time-routeGestureAt<1.15;
+ const interval=coarsePointer.matches?(busy?33:50):(renderer.name==='webgl'?(busy?16:33): (busy?32:50));if(now-painted>=interval){draw();painted=now;}
  if(!motion.matches||time-squintAt<1.15){raf=requestAnimationFrame(frame)}else{draw();last=0;}
 }
 function start(){if(!raf&&!document.hidden&&inView){last=0;raf=requestAnimationFrame(frame)}}
