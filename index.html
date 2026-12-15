@@ -251,6 +251,20 @@ html[data-theme=light] #mbo-nebula-bg{opacity:.065!important;}
  .site-footer .footer-links{flex-wrap:wrap;}
 }
 </style>
+<style id="mbo-compact-footer-style">
+#mainContent .site-footer.mbo-compact-footer {
+ display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap;gap:12px 24px;
+ margin-top:16px!important;padding:14px 0!important;min-height:0!important;height:auto!important;border-top:1px solid var(--line)!important;
+}
+#mainContent .mbo-compact-footer .footer-bottom {
+ margin:0!important;padding:0!important;border:0!important;min-height:0!important;line-height:1.5;
+}
+#mainContent .mbo-compact-footer .footer-links {margin:0!important;padding:0!important;gap:16px;}
+@media(max-width:600px){
+ #mainContent .site-footer.mbo-compact-footer {gap:10px 16px;padding:12px 0!important;}
+ #mainContent .mbo-compact-footer .footer-links {gap:12px;}
+}
+</style>
 </head>
 <body>
 <div id="mbo-boot" role="status" aria-label="Loading"><div class="mbo-boot-chip"><span class="mbo-boot-grid" aria-hidden="true"></span><span class="mbo-boot-label">Loading</span></div></div><script>(()=>{
@@ -539,25 +553,13 @@ html[data-theme=light] #mbo-nebula-bg{opacity:.065!important;}
       <button class="lightbox-nav next" id="lightboxNext" type="button" aria-label="Next">›</button>
     </div>
 
-    <footer class="site-footer">
-      <div class="footer-main">
-        <div class="footer-brand">
-          <span class="footer-mark" aria-hidden="true">✦</span>
-          <div>
-            <div class="footer-name">Made by One</div>
-            <div class="footer-tagline">developer tools &amp; games</div>
-          </div>
-        </div>
-        <div class="footer-links">
+    <footer class="site-footer mbo-compact-footer">
+      <div class="footer-bottom"><span data-i18n="footer.copyright">© 2026 Made by One Studio</span></div>
+      <div class="footer-links">
           <a href="#" onclick="switchPageByKey('about'); return false;" data-i18n="footer.about">About</a>
           <a href="https://github.com/Made-by-One" target="_blank" rel="noopener" data-i18n="footer.github">GitHub ↗</a>
           <a href="https://madebyone.itch.io/" target="_blank" rel="noopener">itch.io ↗</a>
         </div>
-      </div>
-      <div class="footer-bottom">
-        <span data-i18n="footer.copyright">© 2026 Made by One Studio</span>
-        
-      </div>
     </footer>
   </main>
 
