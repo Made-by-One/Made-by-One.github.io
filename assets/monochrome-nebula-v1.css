@@ -25,6 +25,29 @@
   --r-md: 0px;
   --r-lg: 0px;
 }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #050505;
+  --surface: #0b0b0b;
+  --surface-2: #111111;
+  --surface-3: #181818;
+  --fg: #f5f5f5;
+  --fg-dim: #cccccc;
+  --muted: #929292;
+  --muted-2: #686868;
+  --line: rgba(255,255,255,.14);
+  --line-soft: rgba(255,255,255,.08);
+  --line-strong: rgba(255,255,255,.28);
+  --accent: #f5f5f5;
+  --accent-2: #ffffff;
+  --accent-line: rgba(255,255,255,.36);
+  --accent-soft: rgba(255,255,255,.08);
+  --accent-glow: transparent;
+  --ink: #050505;
+  --surface-sheen: none;
+  --shadow-card: none;
+  --shadow-pop: none;
+}
 :root[data-theme="light"] {
   color-scheme: light;
   --bg: #ffffff;
@@ -179,6 +202,7 @@ a:hover { color: var(--fg); }
 }
 #page-home .hero .hero-copy { position: relative; z-index: 2; }
 #page-home .hero .hero-visual { display: none !important; }
+#homeGameFeature .home-game-card { background-image: none !important; }
 #page-home .hero::before, #page-home .hero::after { display: none !important; }
 #page-home .home-feature-grid, #page-home .home-news { position: relative; z-index: 2; }
 #homeTools .home-project-card::before,
