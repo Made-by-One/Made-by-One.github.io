@@ -93,6 +93,8 @@
       let lastFrame = 0;
       let lastPaint = 0;
       let lastInput = -Infinity;
+      let scrollUntil=0, timer=0;
+      const touchDevice=matchMedia('(pointer: coarse)');
       let raf = 0;
       let lightTheme = document.documentElement.dataset.theme === "light" ? 1 : 0;
 
@@ -174,9 +176,12 @@
         let remaining=dt;
         while(remaining>0){const step=Math.min(remaining,1/60);updateFluid(step);remaining-=step;}
         const active=now-lastInput<1600||wakeStrength>.025;
-        const interval=active?1000/30:1000/24;
-        if(now-lastPaint>=interval-2){render();lastPaint=now;}
-        raf = requestAnimationFrame(frame);
+        const mobile=touchDevice.matches;
+        const scrolling=mobile&&now<scrollUntil;
+        const interval=1000/(mobile?(active?24:15):(active?30:24));
+        if(!scrolling&&now-lastPaint>=interval-2){render();lastPaint=now;}
+        if(mobile){timer=setTimeout(()=>{timer=0;raf=requestAnimationFrame(frame)},scrolling?90:Math.max(0,interval-18));}
+        else raf=requestAnimationFrame(frame);
       }
 
       function start() {
@@ -184,7 +189,7 @@
           render();
           return;
         }
-        if (!raf && !document.hidden) {
+        if (!raf && !timer && !document.hidden) {
           lastFrame = 0;
           raf = requestAnimationFrame(frame);
         }
@@ -192,7 +197,8 @@
 
       function stop() {
         if (raf) cancelAnimationFrame(raf);
-        raf = 0;
+        if(timer)clearTimeout(timer);
+        timer=0;raf = 0;
         lastFrame = 0;
       }
 
@@ -206,13 +212,22 @@
       });
 
       window.addEventListener("resize", resize, { passive: true });
+      window.addEventListener("scroll",()=>{if(touchDevice.matches)scrollUntil=performance.now()+180;},{passive:true});
       window.addEventListener("pointermove", event => {
+        if(event.pointerType==="touch")return;
         lastInput=performance.now();
         target.x = event.clientX / Math.max(1, width);
         target.y = 1 - event.clientY / Math.max(1, height);
         pointerActive = 1;
       }, { passive: true });
 
+      window.addEventListener("pointerdown",event=>{
+        if(event.pointerType!=="touch")return;
+        lastInput=performance.now();
+        target.x=event.clientX/Math.max(1,width);
+        target.y=1-event.clientY/Math.max(1,height);
+        pointerActive=1;
+      },{passive:true});
       document.documentElement.addEventListener("pointerleave", () => {
         pointerActive = 0;
       });
