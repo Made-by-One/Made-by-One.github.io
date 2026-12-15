@@ -206,12 +206,13 @@ void main() {
         // Tiny depth parallax only; cursor velocity is not injected as a
         // frame-to-frame positional offset (that was causing the jelly wobble).
         sampleP += pointer * (0.015 * depth);
-        sampleP += uSceneOffset * mix(1.0, 0.28, z);
+        vec2 cameraShift = uSceneOffset * mix(1.0, 0.18, z);
+        sampleP += cameraShift;
 
         float bandHint = 0.0;
         float d = densityField(
-            sampleP, z, pointer, pointerVelocity,
-            wakePosition, uWakeStrength, bandHint
+            sampleP, z, pointer * mix(1.16, 0.72, z) + vec2(-0.08*z,0.03*z) + cameraShift + pointer*(0.015*depth), pointerVelocity,
+            wakePosition * mix(1.16, 0.72, z) + vec2(-0.08*z,0.03*z) + cameraShift + pointer*(0.015*depth), uWakeStrength, bandHint
         );
 
         float weight = mix(0.15, 0.045, z);
