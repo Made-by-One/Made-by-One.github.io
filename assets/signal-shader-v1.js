@@ -1,10 +1,14 @@
 (() => {
-  if (document.querySelector(".mbo-signal-canvas")) return;
+  const hero = document.querySelector("#page-home .hero");
+  if (!hero) return;
+
+  document.querySelectorAll(".mbo-signal-canvas").forEach(node => node.remove());
+  document.body.classList.remove("mbo-signal-ready", "mbo-signal-fallback");
 
   const canvas = document.createElement("canvas");
   canvas.className = "mbo-signal-canvas";
   canvas.setAttribute("aria-hidden", "true");
-  document.body.prepend(canvas);
+  hero.prepend(canvas);
 
   const gl = canvas.getContext("webgl", {
     alpha: true,
@@ -17,8 +21,8 @@
   });
 
   if (!gl) {
-    document.body.classList.add("mbo-signal-fallback");
     canvas.remove();
+    document.body.classList.add("mbo-signal-fallback");
     return;
   }
 
@@ -32,12 +36,7 @@
   `;
 
   const fragmentSource = `
-    #ifdef GL_FRAGMENT_PRECISION_HIGH
-    precision highp float;
-    #else
     precision mediump float;
-    #endif
-
     varying vec2 v_uv;
     uniform vec2 u_resolution;
     uniform float u_time;
@@ -63,105 +62,101 @@
     }
 
     float particle(vec2 uv, float radius) {
-      vec2 cell = uv * u_resolution / 7.4;
+      vec2 cell = uv * u_resolution / 7.2;
       vec2 local = fract(cell) - 0.5;
       return 1.0 - smoothstep(radius, radius + 0.075, length(local));
     }
 
     void main() {
       vec2 uv = v_uv;
-      uv += u_mouse * 0.0015;
       float x = uv.x;
       float y = 1.0 - uv.y;
-      float t = u_time * 0.055;
+      float t = u_time * 0.42;
 
-      float warp = noise2(uv * vec2(8.0, 6.0) + vec2(t, -t * 0.42));
-      float fineWarp = noise2(uv * vec2(19.0, 13.0) + vec2(-t * 0.65, t * 0.32));
-      float curve = 0.555 - 0.285 * smoothstep(0.53, 0.99, x)
-                  + 0.018 * sin(x * 12.0 - t * 1.5)
-                  + (warp - 0.5) * 0.035;
+      float warp = noise2(uv * vec2(8.0, 6.0) + vec2(t * 0.32, -t * 0.24));
+      float detail = noise2(uv * vec2(19.0, 13.0) + vec2(-t * 0.48, t * 0.34));
+      float mouseField = exp(-pow(length((uv - u_mouse) * vec2(1.0, 0.82)) / 0.22, 2.0));
+
+      float curve = 0.585
+                  - 0.285 * smoothstep(0.48, 0.99, x)
+                  + 0.022 * sin(x * 13.0 - t * 1.7)
+                  + 0.012 * sin(x * 25.0 + t * 0.9)
+                  + (warp - 0.5) * 0.045
+                  + (u_mouse.y - 0.5) * mouseField * 0.035;
+
+      float envelope = smoothstep(0.16, 0.34, x) * (1.0 - smoothstep(0.95, 1.015, x));
+      float width = 0.135 + warp * 0.035;
       float distanceToFlow = abs(y - curve);
-      float envelope = smoothstep(0.34, 0.48, x) * (1.0 - smoothstep(0.955, 1.02, x));
-      float width = 0.125 + warp * 0.035;
       float cloud = exp(-pow(distanceToFlow / width, 2.0)) * envelope;
-      float core = exp(-pow(distanceToFlow / 0.042, 2.0)) * envelope;
+      float core = exp(-pow(distanceToFlow / 0.039, 2.0)) * envelope;
       float haze = exp(-pow(distanceToFlow / 0.205, 2.0)) * envelope;
-      float broken = 0.28 + 0.72 * smoothstep(0.16, 0.78, fineWarp);
 
-      float dotRadius = mix(0.13, 0.36, smoothstep(0.10, 0.92, cloud * (0.52 + fineWarp)));
-      float dots = particle(uv, dotRadius);
-      float dotEnergy = dots * cloud * broken;
+      float flowPulse = 0.66 + 0.34 * sin(x * 14.0 - u_time * 1.25 + warp * 3.2);
+      vec2 flowUV = uv + vec2(t * 0.026, sin(u_time * 0.32) * 0.003);
+      float dotRadius = mix(0.16, 0.34, smoothstep(0.08, 0.88, cloud * (0.52 + detail)));
+      float dots = particle(flowUV, dotRadius);
+      float broken = 0.22 + 0.78 * smoothstep(0.12, 0.84, detail);
+      float dotEnergy = dots * cloud * broken * flowPulse;
 
-      float upperCloud = exp(-pow((y - (0.295 - 0.06 * smoothstep(0.76, 1.0, x))) / 0.075, 2.0))
-                       * smoothstep(0.80, 0.91, x);
-      float upperDots = particle(uv + vec2(0.001, 0.0), 0.24) * upperCloud * (0.3 + fineWarp * 0.7);
+      float upperCloud = exp(-pow((y - (0.285 - 0.055 * smoothstep(0.76, 1.0, x))) / 0.075, 2.0))
+                       * smoothstep(0.79, 0.91, x);
+      float upperDots = particle(flowUV + vec2(0.002, 0.0), 0.25)
+                      * upperCloud * (0.28 + detail * 0.72);
 
-      float leftEdge = (1.0 - smoothstep(0.055, 0.16, x)) * (1.0 - smoothstep(0.22, 0.47, y));
-      float rightEdge = smoothstep(0.88, 0.99, x) * smoothstep(0.70, 0.93, y);
-      float edgeDots = particle(uv, 0.19) * (leftEdge + rightEdge)
-                     * (0.24 + 0.46 * noise2(uv * vec2(14.0, 10.0)));
-
-      float columnId = floor(x * 190.0);
+      float columnId = floor(x * 188.0);
       float columnSeed = hash21(vec2(columnId, 4.2));
-      float columnX = (columnId + 0.5 + (columnSeed - 0.5) * 0.35) / 190.0;
-      float columnWidth = 0.0009 + columnSeed * 0.0011;
+      float columnX = (columnId + 0.5 + (columnSeed - 0.5) * 0.28) / 188.0;
+      float columnWidth = 0.0008 + columnSeed * 0.00115;
       float columnLine = exp(-pow((x - columnX) / columnWidth, 2.0));
-      float columnStart = 0.15 + hash21(vec2(columnId, 8.7)) * 0.16;
-      float columnEnd = 0.47 + hash21(vec2(columnId, 12.1)) * 0.20;
-      float columnY = smoothstep(columnStart, columnStart + 0.035, y)
-                    * (1.0 - smoothstep(columnEnd - 0.045, columnEnd, y));
-      float columnZone = smoothstep(0.43, 0.53, x) * (1.0 - smoothstep(0.73, 0.81, x));
-      float streaks = columnLine * columnY * columnZone * step(0.56, columnSeed);
-      float streakPulse = 0.58 + 0.42 * sin(u_time * 0.72 + columnId * 0.18);
-      streaks *= streakPulse;
+      float streakPhase = fract(columnSeed + u_time * 0.105);
+      float streakTrail = smoothstep(streakPhase - 0.19, streakPhase - 0.12, y)
+                        * (1.0 - smoothstep(streakPhase - 0.018, streakPhase + 0.028, y));
+      float columnZone = smoothstep(0.40, 0.51, x) * (1.0 - smoothstep(0.77, 0.86, x));
+      float streaks = columnLine * streakTrail * columnZone * step(0.48, columnSeed);
+      streaks *= 0.55 + 0.45 * sin(u_time * 1.7 + columnId * 0.16);
 
       float rowId = floor(y * 245.0);
       float rowSeed = hash21(vec2(rowId, 21.4));
-      float rowY = (rowId + 0.5) / 245.0;
-      float glitchLine = 1.0 - smoothstep(0.0007, 0.0018, abs(y - rowY));
-      float glitchStart = 0.36 + rowSeed * 0.22;
-      float glitchEnd = glitchStart + 0.035 + hash21(vec2(rowId, 7.1)) * 0.09;
+      float rowLine = 1.0 - smoothstep(0.0007, 0.0019, abs(y - (rowId + 0.5) / 245.0));
+      float glitchStart = fract(rowSeed + u_time * 0.035) * 0.84;
+      float glitchEnd = glitchStart + 0.025 + hash21(vec2(rowId, 7.1)) * 0.075;
       float glitchSegment = smoothstep(glitchStart, glitchStart + 0.008, x)
                           * (1.0 - smoothstep(glitchEnd - 0.008, glitchEnd, x));
-      float glitch = glitchLine * glitchSegment * step(0.984, rowSeed);
+      float glitch = rowLine * glitchSegment * step(0.984, rowSeed);
 
-      vec3 violet = mix(u_accent, vec3(0.88, 0.48, 1.0), 0.30);
-      vec3 blue = vec3(0.24, 0.62, 1.0);
-      vec3 signalColor = mix(violet, blue, smoothstep(0.64, 0.99, x));
-      signalColor = mix(signalColor, vec3(0.96, 0.79, 1.0), core * 0.76);
+      vec3 violet = mix(u_accent, vec3(0.90, 0.48, 1.0), 0.34);
+      vec3 blue = vec3(0.26, 0.64, 1.0);
+      vec3 signalColor = mix(violet, blue, smoothstep(0.63, 0.99, x));
+      signalColor = mix(signalColor, vec3(0.98, 0.82, 1.0), core * 0.78);
 
-      vec3 color = signalColor * dotEnergy * 1.45;
-      color += signalColor * upperDots * 0.82;
-      color += violet * haze * 0.13;
-      color += vec3(0.88, 0.60, 1.0) * core * 0.22;
-      color += vec3(0.55, 0.40, 1.0) * streaks * 0.58;
-      color += vec3(0.35, 0.62, 1.0) * streaks * 0.16;
-      color += mix(violet, blue, x) * edgeDots * 0.72;
-      color += vec3(0.94, 0.57, 1.0) * glitch * 0.62;
+      float mouseGlow = mouseField * cloud;
+      vec3 color = signalColor * dotEnergy * 1.62;
+      color += signalColor * upperDots * 0.92;
+      color += violet * haze * 0.12;
+      color += vec3(0.96, 0.70, 1.0) * core * 0.25;
+      color += vec3(0.62, 0.45, 1.0) * streaks * 0.74;
+      color += vec3(0.35, 0.66, 1.0) * streaks * 0.20;
+      color += signalColor * mouseGlow * 0.22;
+      color += vec3(0.94, 0.59, 1.0) * glitch * 0.70;
 
-      float redFringe = exp(-pow((y - curve + 0.009) / 0.012, 2.0)) * envelope;
-      float blueFringe = exp(-pow((y - curve - 0.009) / 0.012, 2.0)) * envelope;
-      color.r += redFringe * 0.075;
-      color.b += blueFringe * 0.10;
-
-      float scanline = 0.965 + 0.035 * sin(gl_FragCoord.y * 1.35);
-      float grain = hash21(gl_FragCoord.xy + vec2(floor(u_time * 5.0))) - 0.5;
-      float vignette = 1.0 - 0.20 * smoothstep(0.55, 1.45, length((uv - 0.5) * vec2(1.0, 0.85)));
+      float scanline = 0.96 + 0.04 * sin(gl_FragCoord.y * 1.25);
+      float grain = hash21(gl_FragCoord.xy + vec2(floor(u_time * 8.0))) - 0.5;
+      float vignette = 1.0 - 0.17 * smoothstep(0.55, 1.42, length((uv - 0.5) * vec2(1.0, 0.85)));
       color *= scanline * vignette;
-      color += u_fg * grain * 0.006;
+      color += u_fg * grain * 0.005;
 
-      float alpha = dotEnergy * 0.86
-                  + upperDots * 0.52
-                  + haze * 0.16
-                  + core * 0.12
-                  + streaks * 0.34
-                  + edgeDots * 0.48
-                  + glitch * 0.30;
-      float lightFactor = mix(1.0, 0.25, u_light);
+      float alpha = dotEnergy * 0.90
+                  + upperDots * 0.58
+                  + haze * 0.14
+                  + core * 0.14
+                  + streaks * 0.40
+                  + glitch * 0.34
+                  + mouseGlow * 0.08;
+
+      float lightFactor = mix(1.0, 0.24, u_light);
       color *= lightFactor;
       alpha *= lightFactor;
-
-      gl_FragColor = vec4(max(color, vec3(0.0)), clamp(alpha, 0.0, 0.88));
+      gl_FragColor = vec4(max(color, vec3(0.0)), clamp(alpha, 0.0, 0.9));
     }
   `;
 
@@ -200,7 +195,7 @@
   } catch (error) {
     canvas.remove();
     document.body.classList.add("mbo-signal-fallback");
-    console.warn("MADE BY ONE shader:", error);
+    console.warn("MADE BY ONE signal shader:", error);
     return;
   }
 
@@ -238,8 +233,8 @@
       const number = parseInt(hex, 16);
       channels = [(number >> 16) & 255, (number >> 8) & 255, number & 255];
     } else {
-      const match = normalized.match(/rgba?\\(([^)]+)\\)/);
-      channels = match ? match[1].split(",").slice(0, 3).map(Number) : [167, 139, 250];
+      const match = normalized.match(/rgba?\(([^)]+)\)/);
+      channels = match ? match[1].split(",").slice(0, 3).map(Number) : [155, 120, 255];
     }
     return channels.map(channel => Math.max(0, Math.min(1, channel / 255)));
   }
@@ -252,8 +247,8 @@
   let elapsed = 0;
   let previousFrame = 0;
   let raf = 0;
-  let pointerX = 0;
-  let pointerY = 0;
+  let pointerX = 0.5;
+  let pointerY = 0.5;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function draw() {
@@ -281,13 +276,12 @@
   }
 
   function resize() {
-    const width = Math.max(1, window.innerWidth);
-    const height = Math.max(1, window.innerHeight);
-    const dpr = Math.min(window.devicePixelRatio || 1, width < 700 ? 0.78 : 0.92);
+    const rect = canvas.getBoundingClientRect();
+    const width = Math.max(1, rect.width);
+    const height = Math.max(1, rect.height);
+    const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 0.78 : 0.92);
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
-    canvas.style.width = width + "px";
-    canvas.style.height = height + "px";
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform2f(uniforms.resolution, canvas.width, canvas.height);
     draw();
@@ -296,11 +290,11 @@
   function frame(now) {
     raf = 0;
     if (document.hidden) return;
-    if (previousFrame && now - previousFrame < 32) {
+    if (previousFrame && now - previousFrame < 22) {
       raf = requestAnimationFrame(frame);
       return;
     }
-    if (previousFrame) elapsed += Math.min(0.06, (now - previousFrame) / 1000);
+    if (previousFrame) elapsed += Math.min(0.08, (now - previousFrame) / 1000);
     previousFrame = now;
     draw();
     raf = requestAnimationFrame(frame);
@@ -320,12 +314,24 @@
     previousFrame = 0;
   }
 
-  window.addEventListener("resize", resize, { passive: true });
-  window.addEventListener("pointermove", event => {
-    pointerX = Math.max(-1, Math.min(1, event.clientX / Math.max(1, window.innerWidth) * 2 - 1));
-    pointerY = Math.max(-1, Math.min(1, 1 - event.clientY / Math.max(1, window.innerHeight) * 2));
+  function updatePointer(event) {
+    const rect = canvas.getBoundingClientRect();
+    pointerX = Math.max(0, Math.min(1, (event.clientX - rect.left) / Math.max(1, rect.width)));
+    pointerY = Math.max(0, Math.min(1, 1 - (event.clientY - rect.top) / Math.max(1, rect.height)));
+    if (reducedMotion) draw();
+  }
+
+  hero.addEventListener("pointermove", updatePointer, { passive: true });
+  hero.addEventListener("pointerleave", () => {
+    pointerX = 0.5;
+    pointerY = 0.5;
     if (reducedMotion) draw();
   }, { passive: true });
+
+  window.addEventListener("resize", resize, { passive: true });
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(resize).observe(hero);
+  }
 
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) stop();
@@ -335,6 +341,7 @@
   canvas.addEventListener("webglcontextlost", event => {
     event.preventDefault();
     stop();
+    canvas.remove();
     document.body.classList.remove("mbo-signal-ready");
     document.body.classList.add("mbo-signal-fallback");
   });
