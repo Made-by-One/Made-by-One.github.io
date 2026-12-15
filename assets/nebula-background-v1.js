@@ -52,7 +52,7 @@
 
   async function boot() {
     try {
-      const response = await fetch("./assets/nebula-background-v1.glsl?v=1.0.6", {
+      const response = await fetch("./assets/nebula-background-v1.glsl?v=1.0.7", {
         cache: "force-cache"
       });
       if (!response.ok) throw new Error("Nebula shader could not be loaded.");
@@ -76,6 +76,22 @@
       gl.enableVertexAttribArray(position);
       gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
 
+      // One-time gradient bake; nearest lookup preserves the lattice interpolation.
+      const lut = new Uint8Array(256*256*4);
+      const fract=x=>x-Math.floor(x);
+      for(let y=0;y<256;y++)for(let x=0;x<256;x++){
+        let a=fract(x*.1031),b=fract(y*.1031),c=a;
+        const d=a*(b+33.33)+b*(c+33.33)+c*(a+33.33);
+        a+=d;b+=d;c+=d;
+        const angle=fract((a+b)*c)*Math.PI*2;
+        const vx=Math.round((Math.cos(angle)*.5+.5)*65535),vy=Math.round((Math.sin(angle)*.5+.5)*65535),i=(y*256+x)*4;
+        lut[i]=vx>>8;lut[i+1]=vx&255;lut[i+2]=vy>>8;lut[i+3]=vy&255;
+      }
+      const gradient=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,gradient);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,256,0,gl.RGBA,gl.UNSIGNED_BYTE,lut);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);
+      gl.uniform1i(gl.getUniformLocation(program,"uGradientLUT"),0);
       const uniforms = {
         resolution: gl.getUniformLocation(program, "uResolution"),
         time: gl.getUniformLocation(program, "uTime"),
@@ -96,10 +112,17 @@
       let sceneX=0,sceneY=0,routeX=0,routeTarget=0;
       let cameraX=0,cameraY=0,aimX=0,aimY=0;
       let activePage=document.querySelector('.page:not(.hidden)');
+      const routeOrder=['page-home','page-projects','page-games','page-docs','page-doc','page-about','page-game-detail'];
+      const routeObserver=new MutationObserver(()=>{
+        const page=document.querySelector('.page:not(.hidden)');
+        if(page&&page!==activePage){routeTarget=(Math.max(0,routeOrder.indexOf(page.id))%4-1.5)*.075;activePage=page;}
+      });
+      document.querySelectorAll('.page').forEach(p=>routeObserver.observe(p,{attributes:true,attributeFilter:['class']}));
       let lastInput = -Infinity;
       let scrollUntil=0, timer=0;
       const touchDevice=matchMedia('(pointer: coarse)');
-      const mobileBackground=()=>touchDevice.matches||matchMedia('(any-pointer: coarse) and (hover: none)').matches;
+      const touchOnly=matchMedia('(any-pointer: coarse) and (hover: none)');
+      const mobileBackground=()=>touchDevice.matches||touchOnly.matches;
       let raf = 0;
       let lightTheme = document.documentElement.dataset.theme === "light" ? 1 : 0;
 
@@ -178,8 +201,7 @@
         lastFrame = now;
         elapsed += dt;
         const ease=1-Math.exp(-dt*3.2);
-        const page=document.querySelector('.page:not(.hidden)');
-        if(page&&page!==activePage){const order=['page-home','page-projects','page-games','page-docs','page-doc','page-about','page-game-detail'];routeTarget=(Math.max(0,order.indexOf(page.id))%4-1.5)*.075;activePage=page;}
+
         routeX+=(routeTarget-routeX)*ease;
         const scroll=window.scrollY/Math.max(1,height);
         const mobileCamera=mobileBackground();
