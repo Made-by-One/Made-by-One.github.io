@@ -38,6 +38,7 @@ let maskState='',gazeX=0,gazeY=0,lookX=0,lookY=0,secondBlink=-99;
 let routeAt=-99, lastPage=null, pointerPresent=false, inView=true, lastHello=-99;
 // Contextual expressions use the original eye contours and bounded head angles.
 let emotion={kind:'neutral',at:-99,duration:1,priority:0}, sleepy=0, activity=performance.now(), attention=null;
+let playfulAt=-99,playfulSide=1,lastPlay=-99,tapCount=0,nextIdlePlay=9;
 let roll=0,adaptAt=-99,routeGestureAt=-99,routeSide=1;
 let lastAction=-99,lastScroll=-99,previousScroll=window.scrollY,scrollDirection=1,reactionPitch=0,reactionYaw=0,reactionBob=0;
 function react(kind,duration=1,priority=1){
@@ -63,7 +64,8 @@ function eyePose(){
  if(b>=0&&b<.31){if(b<.09)blink=smooth(b/.09);else if(b<.125)blink=1;else blink=1-smooth((b-.125)/.185);}
  const {e,kind}=expression();
  const delight=kind==='delight'||kind==='greet'?e*.68:0;
- const curious=kind==='curious'||kind==='wake'?e:0;
+ const curious=kind==='curious'||kind==='wake'||kind==='peek'?e:0;
+ const playAge=time-playfulAt; if(playAge>=0&&playAge<1.6)happy=Math.max(happy,.72*Math.sin(Math.PI*playAge/1.6)**2);
  happy=Math.max(happy,delight);
  const age=time-adaptAt;
  let adaptation=0;
@@ -166,6 +168,9 @@ function frame(now){
   // Exponential interpolation is monotonic, with no spring overshoot.
   const f=1-Math.exp(-dt*5.8),g=1-Math.exp(-dt*13);
   const inactive=(performance.now()-activity)/1000;
+  if(inactive>5&&inactive<20&&time>nextIdlePlay&&time-adaptAt>2&&time-emotion.at>emotion.duration){
+    react('peek',1.8,1);nextIdlePlay=time+10+Math.random()*5;
+  }
   sleepy+=((inactive>25?1:0)-sleepy)*(1-Math.exp(-dt*1.8));
   if(attention&&time>attention.until)attention=null;
   const {kind,e,phase}=expression();
@@ -176,6 +181,11 @@ function frame(now){
   if(kind==='theme'){nodTarget=-.035*wave;bobTarget=-.016*wave;}
   if(kind==='scroll'){nodTarget=.055*e*scrollDirection;}
   if(kind==='wake'){nodTarget=.090*wave;bobTarget=-.045*wave;}
+  if(kind==='peek'){yawTarget=.085*Math.sin(phase*Math.PI*2)*e;nodTarget=.045*wave;}
+  const playAge=time-playfulAt;
+  const play=playAge>=0&&playAge<1.6?Math.sin(Math.PI*playAge/1.6)**2:0;
+  bobTarget-=.042*play*(.65+.35*Math.cos(playAge*12));
+  nodTarget-=.085*play;
   reactionPitch+=(nodTarget-reactionPitch)*f;
   reactionYaw+=(yawTarget-reactionYaw)*f;
   reactionBob+=(bobTarget-reactionBob)*f;
@@ -184,7 +194,7 @@ function frame(now){
   const adjust=age>=0&&age<1.55?smooth(age/.15)*(1-smooth((age-.85)/.70)):0;
   const rg=time-routeGestureAt;
   const greeting=rg>=0&&rg<1.15?Math.sin(Math.PI*rg/1.15)**2:0;
-  const side=(kind==='curious'? .10*e*(lookX<0?-1:1):0)+.10*greeting*routeSide+.065*adjust;
+  const side=.13*play*Math.sin(playAge*7)*playfulSide+(kind==='peek'?.08*wave:0)+(kind==='curious'? .10*e*(lookX<0?-1:1):0)+.10*greeting*routeSide+.065*adjust;
   roll+=(clamp(side,-.15,.15)-roll)*f;
   const a=time-routeAt;
   const nod=a>=0&&a<.84 ? Math.sin(Math.PI*a/.84)*Math.sin(Math.PI*a/.84)*.045 : 0;
@@ -207,7 +217,7 @@ function frame(now){
 }
 function start(){if(!raf&&!document.hidden&&inView){last=0;raf=requestAnimationFrame(frame)}}
 function stop(){if(raf)cancelAnimationFrame(raf);raf=0;last=0}
-function squint(){wake();react('delight',1.12,5);squintAt=time;blinkAt=secondBlink=-99;nextBlink=time+3.4;start()}
+function squint(){if(time-lastPlay<1.5)tapCount++;else tapCount=1;lastPlay=time;if(!motion.matches&&tapCount>=2){playfulAt=time;playfulSide=-playfulSide;tapCount=0;}wake();react('delight',1.12,5);squintAt=time;blinkAt=secondBlink=-99;nextBlink=time+3.4;start()}
 canvas.addEventListener('click',squint);
 canvas.addEventListener('pointerenter',e=>{
  if(e.pointerType==='touch'||motion.matches||time-lastHello<3||time-squintAt<1.12||time-blinkAt<.4)return;
@@ -227,7 +237,7 @@ window.addEventListener('pointermove',e=>{
 },{passive:true});
 function resetLook(){pointerPresent=false;ty=tp=lookX=lookY=0;}
 document.documentElement.addEventListener('pointerleave',resetLook);window.addEventListener('blur',resetLook);
-const syncTheme=()=>{const next=isDark();if(next!==dark){dark=next;wake();if(!motion.matches){adaptAt=time;blinkAt=secondBlink=-99;nextBlink=Math.max(nextBlink,time+2);start();}}draw()};theme.addEventListener('change',syncTheme);new MutationObserver(syncTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});motion.addEventListener('change',()=>{if(motion.matches){resetLook();yaw=pitch=roll=gazeX=gazeY=0;adaptAt=routeGestureAt=-99;sleepy=reactionPitch=reactionYaw=reactionBob=0;emotion.at=-99;attention=null;blinkAt=secondBlink=squintAt=-99;stop();draw()}else start()});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else if(!motion.matches||time-squintAt<1.15)start()});
+const syncTheme=()=>{const next=isDark();if(next!==dark){dark=next;wake();if(!motion.matches){adaptAt=time;blinkAt=secondBlink=-99;nextBlink=Math.max(nextBlink,time+2);start();}}draw()};theme.addEventListener('change',syncTheme);new MutationObserver(syncTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});motion.addEventListener('change',()=>{if(motion.matches){resetLook();yaw=pitch=roll=gazeX=gazeY=0;adaptAt=routeGestureAt=playfulAt=-99;sleepy=reactionPitch=reactionYaw=reactionBob=0;emotion.at=-99;attention=null;blinkAt=secondBlink=squintAt=-99;stop();draw()}else start()});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else if(!motion.matches||time-squintAt<1.15)start()});
 // Move the one existing canvas, never create a second renderer.
 // Every section reserves its own space so the companion cannot cover links or cards.
 const pages=[...document.querySelectorAll('main .page')];
