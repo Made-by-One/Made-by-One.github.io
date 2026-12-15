@@ -77,3 +77,23 @@ body:has(#lightbox:not(.hidden)) #mbo-companion {visibility:hidden;}
   .mbo-companion-page-head {column-gap:8px;}
   .mbo-companion-detail-slot > #mbo-companion {width:68px;}
 }
+
+/* Compact touch layout; preserve an in-flow companion and avoid horizontal overflow. */
+@media(max-width:600px){
+ #page-home .hero {padding:24px 8px 18px!important;min-height:0!important;}
+ #page-home .hero .hero-title {font-size:clamp(24px,8.2vw,45px)!important;letter-spacing:-.02em!important;}
+ #page-home .hero .hero-copy {width:100%;min-width:0;}
+ .mbo-companion-home-slot {width:clamp(132px,38vw,180px);margin:0 auto;}
+ .mbo-companion-page-slot {width:clamp(64px,20vw,92px);}
+ #page-home .home-feature-grid {min-width:0;gap:18px!important;}
+ #page-home #homeTools,#page-home #homeGameFeature {grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+ .site-header .header-inner {min-width:0;gap:6px!important;}
+ .site-header .brand {min-width:0;margin-right:auto!important;}
+ .site-header .header-tools {gap:4px!important;flex-shrink:0;}
+ #mobileNavSlot #menuList .nav-item {min-height:44px!important;}
+ #projectsList .card-actions,.game-card .card-actions {flex-wrap:wrap;}
+}
+@media(max-width:340px){
+ #page-home .hero .hero-title {font-size:25px!important;}
+ #page-home #homeTools,#page-home #homeGameFeature {grid-template-columns:minmax(0,1fr)!important;}
+}
