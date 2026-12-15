@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+<title id="title">Devers Workmods interface preview</title>
+<desc id="desc">A crisp monochrome interface showing the mod browser, per-game profiles and Unity SDK.</desc>
+<rect width="640" height="360" fill="#080808"/>
+<rect x="14" y="14" width="612" height="332" fill="#101010" stroke="#424242"/>
+<rect x="14" y="14" width="612" height="42" fill="#171717"/>
+<circle cx="32" cy="35" r="4" fill="#f2f2f2"/>
+<circle cx="46" cy="35" r="4" fill="#777"/>
+<circle cx="60" cy="35" r="4" fill="#777"/>
+<text x="82" y="40" fill="#f4f4f4" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="1.1">DEVERS / WORKMODS</text>
+<text x="590" y="39" text-anchor="end" fill="#929292" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.5">BETA</text>
+<rect x="14" y="56" width="148" height="290" fill="#0b0b0b"/>
+<path d="M162 56V346" stroke="#303030"/>
+<text x="32" y="88" fill="#777" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.5">WORKSPACE</text>
+<rect x="25" y="101" width="126" height="32" fill="#252525"/>
+<rect x="37" y="112" width="10" height="10" fill="#f4f4f4"/>
+<text x="57" y="123" fill="#f4f4f4" font-family="Arial,sans-serif" font-size="12">Mod library</text>
+<rect x="37" y="151" width="10" height="10" fill="none" stroke="#777"/>
+<text x="57" y="161" fill="#a5a5a5" font-family="Arial,sans-serif" font-size="12">Profiles</text>
+<rect x="37" y="188" width="10" height="10" fill="none" stroke="#777"/>
+<text x="57" y="198" fill="#a5a5a5" font-family="Arial,sans-serif" font-size="12">Registry</text>
+<rect x="37" y="225" width="10" height="10" fill="none" stroke="#777"/>
+<text x="57" y="235" fill="#a5a5a5" font-family="Arial,sans-serif" font-size="12">Settings</text>
+<text x="186" y="91" fill="#f3f3f3" font-family="Inter,Arial,sans-serif" font-size="22" font-weight="700">Mod library</text>
+<text x="186" y="111" fill="#8f8f8f" font-family="Arial,sans-serif" font-size="11">Browse, install and manage mods per game</text>
+<rect x="186" y="126" width="418" height="31" fill="#151515" stroke="#343434"/>
+<circle cx="202" cy="141" r="5" fill="none" stroke="#8b8b8b" stroke-width="1.4"/>
+<path d="M206 145l4 4" stroke="#8b8b8b" stroke-width="1.4"/>
+<text x="219" y="145" fill="#777" font-family="Arial,sans-serif" font-size="11">Search mods or registry</text>
+<g font-family="Arial,sans-serif">
+  <rect x="186" y="170" width="418" height="48" fill="#181818" stroke="#343434"/>
+  <rect x="198" y="181" width="26" height="26" fill="#303030"/>
+  <path d="M205 194h12M211 188v12" stroke="#eee" stroke-width="1.5"/>
+  <text x="238" y="190" fill="#ededed" font-size="12" font-weight="700">Mod browser &amp; install</text>
+  <text x="238" y="204" fill="#858585" font-size="10">Discover and add community mods</text>
+  <rect x="532" y="184" width="58" height="19" fill="#252525" stroke="#595959"/>
+  <text x="561" y="197" fill="#d8d8d8" font-size="9" text-anchor="middle" letter-spacing=".7">BROWSE</text>
+  <rect x="186" y="228" width="418" height="48" fill="#181818" stroke="#343434"/>
+  <rect x="198" y="239" width="26" height="26" fill="#303030"/>
+  <rect x="204" y="245" width="6" height="6" fill="#eee"/>
+  <rect x="213" y="245" width="6" height="6" fill="#888"/>
+  <rect x="204" y="254" width="6" height="6" fill="#888"/>
+  <rect x="213" y="254" width="6" height="6" fill="#eee"/>
+  <text x="238" y="248" fill="#ededed" font-size="12" font-weight="700">Per-game profiles</text>
+  <text x="238" y="262" fill="#858585" font-size="10">Keep each game's setup separate</text>
+  <rect x="532" y="242" width="58" height="19" fill="#252525" stroke="#595959"/>
+  <text x="561" y="255" fill="#d8d8d8" font-size="9" text-anchor="middle" letter-spacing=".7">PROFILES</text>
+  <rect x="186" y="286" width="418" height="48" fill="#181818" stroke="#343434"/>
+  <rect x="198" y="297" width="26" height="26" fill="#303030"/>
+  <path d="M204 310l6-6 7 6-7 6z" fill="none" stroke="#eee" stroke-width="1.2"/>
+  <text x="238" y="306" fill="#ededed" font-size="12" font-weight="700">Unity SDK</text>
+  <text x="238" y="320" fill="#858585" font-size="10">Integration for game developers</text>
+  <rect x="532" y="300" width="58" height="19" fill="#252525" stroke="#595959"/>
+  <text x="561" y="313" fill="#d8d8d8" font-size="9" text-anchor="middle" letter-spacing=".7">SDK</text>
+</g>
+</svg>
