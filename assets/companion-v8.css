@@ -97,3 +97,36 @@ body:has(#lightbox:not(.hidden)) #mbo-companion {visibility:hidden;}
  #page-home .hero .hero-title {font-size:25px!important;}
  #page-home #homeTools,#page-home #homeGameFeature {grid-template-columns:minmax(0,1fr)!important;}
 }
+
+/* Accessible monochrome settings, independent of legacy accent colors. */
+.site-header .header-tools #themeBtn,
+.site-header .header-tools #langBtn {
+ color:var(--fg)!important;background:var(--surface)!important;
+ border:1px solid var(--line-strong)!important;gap:7px;
+}
+#themeBtn #themeIcon,#langBtn #langFlag,
+#themeBtn .lang-chevron,#langBtn .lang-chevron,
+#themeBtn #themeLabel,#langBtn #langLabel {color:inherit!important;opacity:1!important;}
+.site-header .header-tools #themeLabel,.site-header .header-tools #langLabel {display:inline!important;}
+.site-header .header-tools #themeMenu,.site-header .header-tools #langMenu {
+ background:var(--surface)!important;color:var(--fg)!important;
+ border:1px solid var(--line-strong)!important;padding:4px;
+ min-width:190px;max-width:calc(100vw - 24px);max-height:min(65vh,420px);
+ overflow:auto;overscroll-behavior:contain;
+}
+#themeMenu .lang-item,#langMenu .lang-item {
+ display:grid!important;grid-template-columns:30px minmax(0,1fr) 16px;
+ align-items:center;gap:8px;min-height:40px;padding:8px 10px;
+ color:var(--fg)!important;background:var(--surface)!important;
+ border:0!important;text-align:left;
+}
+#themeMenu .lang-item .flag,#langMenu .lang-item .flag {color:inherit!important;opacity:1!important;}
+#themeMenu .lang-item.active,#langMenu .lang-item.active {color:var(--bg)!important;background:var(--fg)!important;}
+#themeMenu .lang-item.active::after,#langMenu .lang-item.active::after {content:"✓";color:inherit;justify-self:end;}
+#themeMenu .lang-item:not(.active):hover,#langMenu .lang-item:not(.active):hover {background:var(--surface-2)!important;color:var(--fg)!important;}
+@media(max-width:760px){
+ .site-header .header-tools #themeBtn,.site-header .header-tools #langBtn {min-width:44px!important;min-height:44px!important;width:auto!important;padding-inline:9px!important;}
+ .site-header .header-tools #themeLabel,.site-header .header-tools #langLabel {display:none!important;}
+ #themeMenu .lang-item,#langMenu .lang-item {min-height:44px;}
+ .site-header .header-tools #themeMenu,.site-header .header-tools #langMenu {position:fixed;top:var(--settings-top,64px);right:max(12px,env(safe-area-inset-right));left:auto;min-width:200px;max-height:calc(100dvh - var(--settings-top,64px) - 85px);}
+}
