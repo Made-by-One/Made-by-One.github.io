@@ -12,6 +12,7 @@ uniform float uPointerActive;
 uniform vec2 uWakePosition;
 uniform float uWakeStrength;
 uniform float uLightTheme;
+uniform vec2 uSceneOffset;
 
 const int VOLUME_STEPS = 12;
 
@@ -205,6 +206,7 @@ void main() {
         // Tiny depth parallax only; cursor velocity is not injected as a
         // frame-to-frame positional offset (that was causing the jelly wobble).
         sampleP += pointer * (0.015 * depth);
+        sampleP += uSceneOffset * mix(1.0, 0.28, z);
 
         float bandHint = 0.0;
         float d = densityField(
