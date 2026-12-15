@@ -42,22 +42,17 @@ async function fetchLocale(lang) {
   return await response.json();
 }
 
-async function loadAllTranslations() {
-  const results = await Promise.allSettled(
-    LANG_FILES.map(async (lang) => {
-      const data = await fetchLocale(lang);
-      return { lang, data };
-    })
-  );
-
-  TRANSLATIONS = {};
-  results.forEach((result) => {
-    if (result.status === "fulfilled") {
-      TRANSLATIONS[result.value.lang] = result.value.data;
-    } else {
-      console.error("Failed to load locale:", result.reason);
-    }
-  });
+const LANG_NAMES={en:"English",ru:"Русский",uk:"Українська",es:"Español",de:"Deutsch",fr:"Français",pt:"Português",zh:"简体中文"};
+const localePending=new Map();
+async function ensureLocale(code){
+ if(TRANSLATIONS[code])return;
+ if(!localePending.has(code))localePending.set(code,fetchLocale(code).then(data=>{TRANSLATIONS[code]=data;}).finally(()=>localePending.delete(code)));
+ return localePending.get(code);
+}
+async function loadAllTranslations(){
+ const saved=localStorage.getItem(STORAGE_KEY);
+ const selected=localStorage.getItem(MANUAL_KEY)&&LANG_FILES.includes(saved)?saved:detectBrowserLang()||DEFAULT_LANG;
+ await Promise.allSettled([...new Set([DEFAULT_LANG,selected])].map(ensureLocale));
 }
 
 function detectBrowserLang() {
@@ -145,19 +140,22 @@ function applyTranslations() {
   if (lightboxArt.length) renderLightbox(lightboxIndex);
 }
 
+let localeRequest=0;
 function renderLangMenu() {
   const menu = document.getElementById('langMenu');
   menu.innerHTML = '';
-  Object.entries(TRANSLATIONS).forEach(([code, dict]) => {
+  LANG_FILES.forEach(code => {
+    const dict=TRANSLATIONS[code]||{_name:LANG_NAMES[code]};
     const btn = document.createElement('button');
     btn.className = 'lang-item' + (code === currentLang ? ' active' : '');
     btn.setAttribute('role', 'menuitemradio');
     btn.setAttribute('aria-checked', String(code === currentLang));
     btn.innerHTML = `<span class="flag">[${escapeHtml(code)}]</span><span>${escapeHtml(dict._name || code)}</span>`;
-    btn.onclick = () => {
-      setLang(code);
-      localStorage.setItem(MANUAL_KEY, "1");
+    btn.onclick = async () => {
+      const request=++localeRequest;
       closeLangMenu();
+      try{await ensureLocale(code);if(request!==localeRequest)return;setLang(code);localStorage.setItem(MANUAL_KEY,"1");}
+      catch(e){console.warn("Locale unavailable",e);}
     };
     menu.appendChild(btn);
   });
@@ -374,7 +372,7 @@ function commitPage(key, el) {
 
   setupReveal(page);
   // Keep the existing meter state; do not replay on navigation.
-  if (key === "about" && typeof STATS !== "undefined" && STATS) {renderGrowthFacts();renderGrowth();}
+  if (key === "about") {if(STATS){renderGrowthFacts();renderGrowth();}else if(!statsPending){statsPending=loadStats().finally(()=>{statsPending=null;});}}
 
   if (key === 'docs') renderDocsArchive();
 }
@@ -818,6 +816,7 @@ function pickLocalized(value) {
 /* ============ ГРАФИК РОСТА (data/stats.json) ============ */
 
 let STATS = null;
+let statsPending=null;
 let growthSeries = "commits";
 let growthTotalShown = 0;
 let growthTotalSeries = null;
@@ -1351,8 +1350,7 @@ window.addEventListener("hashchange", () => { restoreDocRoute(); });
 async function init() {
   await Promise.all([
     loadAllTranslations(),
-    loadSiteConfig().then(loadReleases),
-    loadStats()
+    loadSiteConfig()
   ]);
 
   const saved = localStorage.getItem(STORAGE_KEY);
@@ -1369,6 +1367,7 @@ async function init() {
   setLang(langToUse);
   applyProductMeta();
   restoreDocRoute();
+  loadReleases().then(()=>{renderProducts();applyProductMeta();}).catch(console.warn);
 }
 
 window.addEventListener('load',()=>{init().finally(()=>{window.__mboContentReady=true;window.dispatchEvent(new Event('mbo-content-ready'));});});
