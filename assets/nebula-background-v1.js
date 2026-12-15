@@ -91,6 +91,8 @@
       let height = 1;
       let elapsed = 0;
       let lastFrame = 0;
+      let lastPaint = 0;
+      let lastInput = -Infinity;
       let raf = 0;
       let lightTheme = document.documentElement.dataset.theme === "light" ? 1 : 0;
 
@@ -101,7 +103,7 @@
       let wakeStrength = 0;
       let pointerActive = 0;
 
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
       function resize() {
         width = Math.max(1, window.innerWidth);
@@ -164,16 +166,21 @@
         if (document.hidden) return;
         if (!lastFrame) lastFrame = now;
 
-        const dt = Math.min((now - lastFrame) / 1000, 0.033);
+        const dt = Math.min((now - lastFrame) / 1000, 0.10);
         lastFrame = now;
         elapsed += dt;
-        updateFluid(dt);
-        render();
+        // Preserve the original render resolution, all 12 layers and all 5 noise octaves.
+        // Integrate in stable substeps, but do not submit redundant expensive GPU frames.
+        let remaining=dt;
+        while(remaining>0){const step=Math.min(remaining,1/60);updateFluid(step);remaining-=step;}
+        const active=now-lastInput<1600||wakeStrength>.025;
+        const interval=active?1000/30:1000/24;
+        if(now-lastPaint>=interval-2){render();lastPaint=now;}
         raf = requestAnimationFrame(frame);
       }
 
       function start() {
-        if (reducedMotion) {
+        if (motion.matches) {
           render();
           return;
         }
@@ -200,12 +207,13 @@
 
       window.addEventListener("resize", resize, { passive: true });
       window.addEventListener("pointermove", event => {
+        lastInput=performance.now();
         target.x = event.clientX / Math.max(1, width);
         target.y = 1 - event.clientY / Math.max(1, height);
         pointerActive = 1;
       }, { passive: true });
 
-      window.addEventListener("pointerleave", () => {
+      document.documentElement.addEventListener("pointerleave", () => {
         pointerActive = 0;
       });
 
@@ -214,6 +222,7 @@
         else start();
       });
 
+      motion.addEventListener('change',()=>{stop();start();});
       canvas.addEventListener("webglcontextlost", event => {
         event.preventDefault();
         stop();
