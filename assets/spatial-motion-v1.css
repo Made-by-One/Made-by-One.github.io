@@ -23,3 +23,9 @@
 .mbo-boot-label {animation:mbo-label 1.4s ease-in-out infinite alternate;}
 @keyframes mbo-label {from{opacity:.5}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.page.mbo-enter,.page.mbo-leave,.mbo-boot-label{animation:none!important;}#mbo-boot{transition:none;} }
+
+/* No double entrance animation: all content is ready before the page transition. */
+html.js-reveal .page [data-reveal] {opacity:1!important;transform:none!important;transition:none!important;animation:none!important;}
+#mbo-boot {transition:opacity .55s cubic-bezier(.25,.65,.25,1);pointer-events:auto;}
+#mbo-boot.done {pointer-events:none;}
+@media(prefers-reduced-motion:reduce){#mbo-boot{transition:none!important;}}
