@@ -28,16 +28,16 @@
     return;
   }
 
-  const vertexSource = \`
+  const vertexSource = `
     attribute vec2 a_position;
     varying vec2 v_uv;
     void main() {
       v_uv = a_position * 0.5 + 0.5;
       gl_Position = vec4(a_position, 0.0, 1.0);
     }
-  \`;
+  `;
 
-  const fragmentSource = \`
+  const fragmentSource = `
     precision highp float;
     varying vec2 v_uv;
     uniform vec2 u_resolution;
@@ -240,7 +240,7 @@
       // Keep the stage transparent: the page's original theme remains the true background.
       gl_FragColor = vec4(max(color, vec3(0.0)), alpha);
     }
-  \`;
+  `;
 
   function compile(type, source) {
     const item = gl.createShader(type);
