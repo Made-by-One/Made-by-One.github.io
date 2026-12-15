@@ -1498,19 +1498,47 @@ function renderHomeOverview(){
  const gameFeature=document.getElementById("homeGameFeature");
  const news=document.getElementById("homeNews");
  if(tools){
-  tools.innerHTML=((SITE_CONFIG&&SITE_CONFIG.products)||[]).slice(0,3).map((p,i)=>
-   '<a class="home-project-card" data-project-index="'+i+'" href="#projects" onclick="switchPageByKey(&quot;projects&quot;);return false" aria-label="'+escapeHtml(p.name)+'"><span class="home-project-surface" aria-hidden="true"></span></a>'
-  ).join("");
+  const previews={
+   workmods:{
+    src:"./assets/project-workmods-preview.svg",
+    alt:"Devers Workmods mod library preview",
+    kind:{en:"MOD MANAGER",ru:"МЕНЕДЖЕР МОДОВ",uk:"МЕНЕДЖЕР МОДІВ",es:"GESTOR DE MODS",de:"MOD-MANAGER",fr:"GESTION DES MODS",pt:"GESTOR DE MODS",zh:"模组管理器"}
+   },
+   launcher:{
+    src:"https://raw.githubusercontent.com/Made-by-One/Devers-Launcher/main/docs/screenshots/home.png",
+    alt:"Devers Launcher home screen",
+    kind:{en:"GAME LIBRARY",ru:"БИБЛИОТЕКА ИГР",uk:"БІБЛІОТЕКА ІГОР",es:"BIBLIOTECA DE JUEGOS",de:"SPIELEBIBLIOTHEK",fr:"BIBLIOTHÈQUE DE JEUX",pt:"BIBLIOTECA DE JOGOS",zh:"游戏库"}
+   },
+   connect:{
+    src:"https://raw.githubusercontent.com/Made-by-One/Devers-Launcher/main/docs/screenshots/connect-compact.png",
+    alt:"Devers Connect pairing interface",
+    kind:{en:"PHONE ↔ PC",ru:"ТЕЛЕФОН ↔ ПК",uk:"ТЕЛЕФОН ↔ ПК",es:"MÓVIL ↔ PC",de:"HANDY ↔ PC",fr:"TÉLÉPHONE ↔ PC",pt:"TELEMÓVEL ↔ PC",zh:"手机 ↔ 电脑"}
+   }
+  };
+  tools.innerHTML=((SITE_CONFIG&&SITE_CONFIG.products)||[]).slice(0,3).map((p,i)=>{
+   const preview=previews[p.id]||{src:"./data/Devers.png",alt:"Made by One project preview",kind:{}};
+   const kind=preview.kind[currentLang]||preview.kind.en||"PROJECT";
+   return '<a class="home-project-card" data-project-index="'+i+'" data-project-id="'+escapeHtml(p.id)+'" href="#projects" onclick="switchPageByKey(&quot;projects&quot;);return false" aria-label="'+escapeHtml(p.name)+'">'+
+    '<span class="home-project-art"><img src="'+escapeHtml(preview.src)+'" alt="" loading="lazy" decoding="async"></span>'+
+    '<span class="home-project-meta"><span class="home-project-kind">'+escapeHtml(kind)+'</span><strong>'+escapeHtml(p.name)+'</strong><span class="home-project-arrow" aria-hidden="true">↗</span></span>'+
+   '</a>';
+  }).join("");
  }
  if(gameFeature){
   const game=((SITE_CONFIG&&SITE_CONFIG.games)||[])[0];
+  const statusLabels={
+   dev:{en:"IN DEVELOPMENT",ru:"В РАЗРАБОТКЕ",uk:"У РОЗРОБЦІ",es:"EN DESARROLLO",de:"IN ENTWICKLUNG",fr:"EN DÉVELOPPEMENT",pt:"EM DESENVOLVIMENTO",zh:"开发中"}
+  };
+  const status=(game&&statusLabels[game.status])?(statusLabels[game.status][currentLang]||statusLabels[game.status].en):"";
+  const tagline=game?pickLocalized(game.details&&game.details.tagline)||pickLocalized(game.desc):"";
+  const genre=game?pickLocalized(game.genre):"";
+  const platform=game?pickLocalized(game.platform):"";
+  const meta=game?[genre,platform,game.release].filter(Boolean).join(" · "):"";
   gameFeature.innerHTML=game?
    '<a class="home-game-card" href="#games" onclick="switchPageByKey(&quot;games&quot;);return false" aria-label="'+escapeHtml(game.name)+'">'+
-    '<span class="home-game-art" aria-hidden="true"></span>'+
-    '<span class="home-game-info" aria-hidden="true"><span class="home-game-line home-game-line-primary"></span><span class="home-game-line"></span><span class="home-game-line home-game-line-short"></span><span class="home-game-arrow">→</span></span>'+
-    '<span class="home-game-sr">'+escapeHtml(game.name)+'</span>'+
+    '<span class="home-game-art-wrap"><img class="home-game-art" src="'+escapeHtml(game.cover||"./data/Devers.png")+'" alt="" loading="lazy" decoding="async"></span>'+
+    '<span class="home-game-info"><span class="home-game-kicker">'+escapeHtml(status)+'</span><strong class="home-game-title">'+escapeHtml(game.name)+'</strong><span class="home-game-tagline">'+escapeHtml(tagline)+'</span><span class="home-game-meta">'+escapeHtml(meta)+'</span><span class="home-game-arrow" aria-hidden="true">→</span></span>'+
    '</a>':"";
-  gameFeature.querySelectorAll(".studio-return-cover").forEach(function(image){image.remove();});
  }
  if(news){
   const item=[...(NEWS_CACHE||[])].sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")))[0];
