@@ -33,3 +33,17 @@ CI pins the tested commits. Update the pins after a compatibility review.
 Android has separate decoder tests. The demo uses inert bytes and an in-memory API.
 Verify a real Unity project, a real Android device, desktop packaging and author login
 before publishing. Ship readers before writers. Keep previous installers available.
+
+## Interface and localization
+
+Keep all four app checkouts beside the site. Run `python scripts/palette.py`
+to generate the Python, Compose and CSS modules from palette.json. Commit the
+generated modules in each app. Their builds stay offline and independent of
+the website. Run `python scripts/palette.py --check` and `python spec/locales.py`
+to catch color drift and missing keys in the eight shared languages.
+
+Launcher can request an existing named profile from the game page. The
+Workmods executable handles --apply-profile GAME NAME. Only the matching
+profile name and active count reach Android. The full list remains local.
+Run `python spec/desktop_test.py` with the Workmods dependencies installed to
+exercise both profile transitions through the actual desktop entry point.
