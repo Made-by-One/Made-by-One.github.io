@@ -1,0 +1,19 @@
+/* Generated from Made-by-One.github.io/spec/palette.json */
+html[data-theme=dark] {
+  --devers-background: #09090B;
+  --devers-surface: #101012;
+  --devers-raised: #141416;
+  --devers-line: #252529;
+  --devers-text: #F4F4F4;
+  --devers-muted: #A1A1AA;
+  --devers-accent: #8B5CF6;
+}
+html[data-theme=light] {
+  --devers-background: #F5F5F7;
+  --devers-surface: #FFFFFF;
+  --devers-raised: #E9E9ED;
+  --devers-line: #DCDCE2;
+  --devers-text: #202024;
+  --devers-muted: #555560;
+  --devers-accent: #6036C6;
+}

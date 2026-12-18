@@ -8,8 +8,7 @@
  * Что делает:
  *   1. Читает продукты из data/site.json
  *   2. Запрашивает последний релиз, включая беты для продуктов с includePrereleases
- *   3. Для бета-релизов с несколькими сборками сохраняет ссылку на страницу релиза.
- *      Для остальных продуктов выбирает ZIP, TAR.GZ или APK по assetPattern.
+ *   3. Сохраняет сборки по ОС и архитектуре для сайта и Launcher.
  *   4. Записывает data/releases.json
  *
  * Если GitHub API недоступен для какого-то продукта — сохраняется
@@ -38,13 +37,9 @@ const headers = {
   ...(token ? { Authorization: `Bearer ${token}` } : {})
 };
 
-function pickAsset(assets = [], pattern = 'Windows') {
-  const downloads = assets.filter((a) => /\.(?:zip|apk|tar\.gz)$/i.test(a.name || ''));
-  const hit = downloads.find((a) => (a.name || '').toLowerCase().includes(pattern.toLowerCase()));
-  return hit || downloads[0] || null;
-}
+import {releaseRecord,previewFor} from './catalog.mjs';
 
-const out = { generatedAt: new Date().toISOString(), products: {} };
+const out = { schema_version: 1, generatedAt: new Date().toISOString(), products: {} };
 let failures = 0;
 
 for (const product of site.products || []) {
@@ -58,23 +53,24 @@ for (const product of site.products || []) {
       ? response.find((item) => !item.draft && item.published_at)
       : response;
     if (!release) throw new Error('Нет опубликованных релизов');
-    const asset = product.includePrereleases ? null : pickAsset(release.assets, product.assetPattern || 'Windows');
-
-    out.products[product.id] = {
-      repo: product.repo,
-      version: release.tag_name,
-      name: release.name || release.tag_name,
-      publishedAt: release.published_at,
-      htmlUrl: release.html_url,
-      downloadUrl: asset ? asset.browser_download_url : release.html_url,
-      assetName: asset ? asset.name : null
-    };
-    console.log(`✔ ${product.repo} → ${release.tag_name}${asset ? ` (${asset.name})` : ' (артефакт не найден)'}`);
+    out.products[product.id] = releaseRecord(product, release);
+    if (product.showPreview && !product.includePrereleases) {
+      try {
+        const response = await fetch(`https://api.github.com/repos/${product.repo}/releases?per_page=20`, {headers});
+        if (!response.ok) throw new Error("Missing release list");
+        const record = out.products[product.id];
+        const candidate = previewFor(product, record, await response.json());
+        if (candidate) record.preview = candidate;
+      } catch (error) {
+        console.warn(product.repo, "Preview unavailable", error.message);
+      }
+    }
+    console.log(product.repo, release.tag_name);
   } catch (err) {
     failures++;
     const prev = previous.products?.[product.id];
     if (prev) {
-      out.products[product.id] = prev;
+      out.products[product.id] = {...prev, stale: true};
       console.warn(`⚠ ${product.repo}: ${err.message} — оставляем прежнее значение ${prev.version}`);
     } else {
       console.warn(`⚠ ${product.repo}: ${err.message} — пропускаем (без прежнего значения)`);
@@ -82,6 +78,9 @@ for (const product of site.products || []) {
   }
 }
 
+if (Object.keys(out.products).length !== site.products.length) {
+  throw new Error("Incomplete catalog. Keeping previous snapshot.");
+}
 writeFileSync(releasesPath, JSON.stringify(out, null, 2) + '\n', 'utf8');
 console.log(`\nЗаписано ${Object.keys(out.products).length} продуктов → data/releases.json`);
 
