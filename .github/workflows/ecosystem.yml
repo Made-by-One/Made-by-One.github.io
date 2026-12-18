@@ -15,25 +15,25 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Made-by-One/Devers-Packer
-          ref: 60730353ed9d8e2e9e299f082cd6a0469a5e8257
+          ref: c448bb2d853b9c43cde3685dc4bd2926bf074e8f
           path: Devers-Packer
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: Made-by-One/Devers-Launcher
-          ref: 89a4cdfa70fc7bf6017aaea3fb42f0c82c67795f
+          ref: 0663ded316b290e35d90661d2ea4f7b7493d88f8
           path: Devers-Launcher
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: Made-by-One/Devers-Workmods
-          ref: dfca4700979fe825827628aabc40ad0df7bd1d60
+          ref: c698053b010cc33a3b3cf3e4299f1805b182c315
           path: Devers-Workmods
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: Made-by-One/Devers-Connect
-          ref: f46c21bb5f17c37022551a174f3653153a735f47
+          ref: 9b0921db93cfc76f485e2c3adbd026ed40176f14
           path: Devers-Connect
           persist-credentials: false
       - uses: actions/setup-python@v5
