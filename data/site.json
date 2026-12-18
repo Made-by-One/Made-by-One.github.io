@@ -7,9 +7,9 @@
   "products": [
     {
       "id": "workmods",
-      "name": "Devers-Workmods",
+      "name": "Devers Workmods",
       "repo": "Made-by-One/Devers-Workmods",
-      "status": "dev",
+      "status": "beta",
       "license": "MIT",
       "desc": {
         "en": "Mod manager with a GitHub catalog and Unity SDK.",
@@ -88,7 +88,7 @@
     },
     {
       "id": "launcher",
-      "name": "Devers-Launcher",
+      "name": "Devers Launcher",
       "repo": "Made-by-One/Devers-Launcher",
       "platform": "Windows / Linux* / macOS*",
       "license": "MIT",
@@ -164,7 +164,6 @@
         "pt": "Versões GitHub",
         "zh": "GitHub 发行版"
       },
-      "projectVersion": "v1.9",
       "assetPattern": "Windows"
     },
     {
@@ -176,7 +175,6 @@
       "assetPattern": "APK",
       "fallbackVersion": "v1.0.1",
       "fallbackDownload": "https://github.com/Made-by-One/Devers-Connect/releases/download/v1.0.1/Devers-Connect-1.0.1.apk",
-      "projectVersion": "v1.0.1",
       "desc": {
         "en": "Control your Devers Launcher library from Android over your local network.",
         "ru": "Управление библиотекой Devers Launcher с Android по локальной сети.",
@@ -250,7 +248,7 @@
     },
     {
       "id": "packer",
-      "name": "Devers-Packer",
+      "name": "Devers Packer",
       "repo": "Made-by-One/Devers-Packer",
       "platform": "Windows",
       "license": "MIT",

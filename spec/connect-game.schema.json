@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Connect API v1 optional ecosystem fields",
+  "type": "object",
+  "required": ["id", "title"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-zA-Z0-9_-]{1,128}$"},
+    "title": {"type": "string"},
+    "catalog_game_id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 64},
+    "game_version": {"type": "string", "maxLength": 64},
+    "mods": {
+      "type": "object", "additionalProperties": false,
+      "required": ["enabled_count", "profile"],
+      "properties": {
+        "enabled_count": {"type": "integer", "minimum": 0, "maximum": 1000000},
+        "profile": {"type": "string", "maxLength": 80}
+      }
+    }
+  }
+}

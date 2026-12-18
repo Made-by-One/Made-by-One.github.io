@@ -1,41 +1,162 @@
 {
-  "generatedAt": "2026-12-17T11:01:26.384Z",
+  "schema_version": 1,
+  "generatedAt": "2026-12-18T09:49:00.293Z",
   "products": {
     "workmods": {
       "repo": "Made-by-One/Devers-Workmods",
+      "displayName": "Devers Workmods",
+      "summary": {
+        "en": "Mod manager with a GitHub catalog and Unity SDK.",
+        "ru": "Менеджер модов с каталогом GitHub и Unity SDK.",
+        "uk": "Менеджер модів із каталогом GitHub та Unity SDK.",
+        "es": "Gestor de mods con catálogo GitHub y SDK de Unity.",
+        "de": "Mod-Manager mit GitHub-Katalog und Unity SDK.",
+        "fr": "Gestionnaire de mods avec catalogue GitHub et SDK Unity.",
+        "pt": "Gerenciador de mods com catálogo GitHub e SDK Unity.",
+        "zh": "支持 GitHub 模组目录和 Unity SDK 的模组管理器。"
+      },
       "version": "v1.4b",
+      "channel": "beta",
       "name": "Workmods 1.4b — public beta",
       "publishedAt": "2026-12-01T15:15:09Z",
       "htmlUrl": "https://github.com/Made-by-One/Devers-Workmods/releases/tag/v1.4b",
       "downloadUrl": "https://github.com/Made-by-One/Devers-Workmods/releases/tag/v1.4b",
-      "assetName": null
+      "assetName": null,
+      "builds": [
+        {
+          "os": "linux",
+          "arch": "x86_64",
+          "name": "Workmods-linux-x86_64.tar.gz",
+          "url": "https://github.com/Made-by-One/Devers-Workmods/releases/download/v1.4b/Workmods-linux-x86_64.tar.gz",
+          "size": 79483759,
+          "sha256": "f1ef1877b4c53121be910fcf8d1f674c7fc524138a0688ddc21a1f9cb9a2fb99"
+        },
+        {
+          "os": "macos",
+          "arch": null,
+          "name": "Workmods-macos.zip",
+          "url": "https://github.com/Made-by-One/Devers-Workmods/releases/download/v1.4b/Workmods-macos.zip",
+          "size": 31531970,
+          "sha256": "155fed91c571d470373ae823995ee1afc06a55429843af07e60efe8f618227a2"
+        },
+        {
+          "os": "windows",
+          "arch": "x86_64",
+          "name": "Workmods-windows-x86_64.zip",
+          "url": "https://github.com/Made-by-One/Devers-Workmods/releases/download/v1.4b/Workmods-windows-x86_64.zip",
+          "size": 45328753,
+          "sha256": "dfee0f319e9c6df2050e683d0031ab9051c01e5719d1c8205b1ac286a5119aae"
+        }
+      ]
     },
     "launcher": {
       "repo": "Made-by-One/Devers-Launcher",
+      "displayName": "Devers Launcher",
+      "summary": {
+        "en": "One library for local games, Steam and DVP/ZIP packages.",
+        "ru": "Единая библиотека локальных игр, Steam и архивов DVP/ZIP.",
+        "uk": "Єдина бібліотека локальних ігор, Steam та архівів DVP/ZIP.",
+        "es": "Una biblioteca para juegos locales, Steam y archivos DVP/ZIP.",
+        "de": "Eine Bibliothek für lokale Spiele, Steam und DVP/ZIP-Archive.",
+        "fr": "Une bibliothèque pour les jeux locaux, Steam et les archives DVP/ZIP.",
+        "pt": "Uma biblioteca para jogos locais, Steam e arquivos DVP/ZIP.",
+        "zh": "统一管理本地游戏、Steam 和 DVP/ZIP 游戏包。"
+      },
       "version": "v1.9",
+      "channel": "stable",
       "name": "Devers Launcher 1.9",
       "publishedAt": "2026-12-09T11:54:25Z",
       "htmlUrl": "https://github.com/Made-by-One/Devers-Launcher/releases/tag/v1.9",
-      "downloadUrl": "https://github.com/Made-by-One/Devers-Launcher/releases/download/v1.9/Devers-Launcher-1.9-windows.zip",
-      "assetName": "Devers-Launcher-1.9-windows.zip"
+      "downloadUrl": "https://github.com/Made-by-One/Devers-Launcher/releases/tag/v1.9",
+      "assetName": null,
+      "builds": [
+        {
+          "os": "linux",
+          "arch": null,
+          "name": "Devers-Launcher-1.9-linux.tar.gz",
+          "url": "https://github.com/Made-by-One/Devers-Launcher/releases/download/v1.9/Devers-Launcher-1.9-linux.tar.gz",
+          "size": 262667718,
+          "sha256": "e5724b2fc409f29b0906a73378f361641064589d782f885459cbe6c83583a714"
+        },
+        {
+          "os": "macos",
+          "arch": null,
+          "name": "Devers-Launcher-1.9-macos.zip",
+          "url": "https://github.com/Made-by-One/Devers-Launcher/releases/download/v1.9/Devers-Launcher-1.9-macos.zip",
+          "size": 196563462,
+          "sha256": "3cef4f923f1897bc4784dbd6848a9595bf7fbd47bad6fd32c3c42835cf386cca"
+        },
+        {
+          "os": "windows",
+          "arch": null,
+          "name": "Devers-Launcher-1.9-windows.zip",
+          "url": "https://github.com/Made-by-One/Devers-Launcher/releases/download/v1.9/Devers-Launcher-1.9-windows.zip",
+          "size": 241296177,
+          "sha256": "78fc1b897e384d32bce5199c42307940b9b4100fe7d91dea9995d15d99436ea2"
+        }
+      ]
     },
     "connect": {
       "repo": "Made-by-One/Devers-Connect",
+      "displayName": "Devers Connect",
+      "summary": {
+        "en": "Control your Devers Launcher library from Android over your local network.",
+        "ru": "Управление библиотекой Devers Launcher с Android по локальной сети.",
+        "uk": "Керування бібліотекою Devers Launcher з Android через локальну мережу.",
+        "es": "Controla la biblioteca de Devers Launcher desde Android por red local.",
+        "de": "Devers-Launcher-Bibliothek per Android im lokalen Netzwerk steuern.",
+        "fr": "Contrôlez la bibliothèque Devers Launcher depuis Android sur le réseau local.",
+        "pt": "Controle a biblioteca do Devers Launcher pelo Android na rede local.",
+        "zh": "通过局域网在 Android 上控制 Devers Launcher 游戏库。"
+      },
       "version": "v1.0.1",
+      "channel": "stable",
       "name": "Devers Connect 1.0.1",
       "publishedAt": "2026-12-09T12:56:17Z",
       "htmlUrl": "https://github.com/Made-by-One/Devers-Connect/releases/tag/v1.0.1",
       "downloadUrl": "https://github.com/Made-by-One/Devers-Connect/releases/download/v1.0.1/Devers-Connect-1.0.1.apk",
-      "assetName": "Devers-Connect-1.0.1.apk"
+      "assetName": "Devers-Connect-1.0.1.apk",
+      "builds": [
+        {
+          "os": "android",
+          "arch": null,
+          "name": "Devers-Connect-1.0.1.apk",
+          "url": "https://github.com/Made-by-One/Devers-Connect/releases/download/v1.0.1/Devers-Connect-1.0.1.apk",
+          "size": 6894802,
+          "sha256": "4b439a8fbe3fb73a83dd0c3cf6eb9b03273d58e09f2dfdbddc85735decc0c4ae"
+        }
+      ]
     },
     "packer": {
       "repo": "Made-by-One/Devers-Packer",
+      "displayName": "Devers Packer",
+      "summary": {
+        "en": "Package game folders into DVP archives with a manifest and cover.",
+        "ru": "Упаковка игр в DVP-архивы с манифестом и обложкой.",
+        "uk": "Пакування ігор у DVP-архіви з маніфестом та обкладинкою.",
+        "es": "Empaqueta juegos en archivos DVP con manifiesto y portada.",
+        "de": "Spieleordner als DVP-Archive mit Manifest und Cover verpacken.",
+        "fr": "Créez des archives DVP avec manifeste et couverture.",
+        "pt": "Empacote jogos em arquivos DVP com manifesto e capa.",
+        "zh": "将游戏文件夹打包为带清单和封面的 DVP 归档。"
+      },
       "version": "v1.1",
+      "channel": "stable",
       "name": "Devers Packer v1.1",
       "publishedAt": "2026-09-20T09:04:27Z",
       "htmlUrl": "https://github.com/Made-by-One/Devers-Packer/releases/tag/v1.1",
       "downloadUrl": "https://github.com/Made-by-One/Devers-Packer/releases/download/v1.1/Devers-Packer-Windows-v1.1.zip",
-      "assetName": "Devers-Packer-Windows-v1.1.zip"
+      "assetName": "Devers-Packer-Windows-v1.1.zip",
+      "builds": [
+        {
+          "os": "windows",
+          "arch": null,
+          "name": "Devers-Packer-Windows-v1.1.zip",
+          "url": "https://github.com/Made-by-One/Devers-Packer/releases/download/v1.1/Devers-Packer-Windows-v1.1.zip",
+          "size": 34804856,
+          "sha256": "f1f6160ecbee93044fc38cbd1b934763bb7350699bb691ff42d85d545acc6cb4"
+        }
+      ]
     }
   }
 }

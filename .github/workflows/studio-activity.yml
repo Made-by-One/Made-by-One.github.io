@@ -6,6 +6,7 @@ on:
       - data/site.json
       - scripts/build-stats.mjs
       - scripts/sync-releases.mjs
+      - scripts/catalog.mjs
       - scripts/update_activity.py
       - .github/workflows/studio-activity.yml
   schedule:
@@ -35,6 +36,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           node scripts/sync-releases.mjs
+          node --test scripts/catalog.test.mjs
           node scripts/build-stats.mjs
       - name: Publish data
         run: |

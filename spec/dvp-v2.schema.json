@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Devers game package v2",
+  "type": "object",
+  "required": ["schema_version", "name", "exe", "version"],
+  "properties": {
+    "schema_version": {"const": 2},
+    "name": {"type": "string", "minLength": 1},
+    "exe": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$))[^:\\\\]+[.][eE][xX][eE]$"},
+    "version": {"const": "1.0", "description": "Legacy field, never the game version."},
+    "game_id": {
+      "type": "string", "maxLength": 64,
+      "pattern": "^(?!(?:default|con|aux|nul|prn|com[1-9]|lpt[1-9])$)[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "game_version": {"type": "string", "pattern": "^[0-9A-Za-z][0-9A-Za-z.+_-]{0,63}$"},
+    "integrations": {
+      "type": "object",
+      "properties": {"workmods": {"type": "boolean"}}
+    }
+  },
+  "if": {
+    "required": ["integrations"],
+    "properties": {"integrations": {"required": ["workmods"], "properties": {"workmods": {"const": true}}}}
+  },
+  "then": {"required": ["game_id"]}
+}

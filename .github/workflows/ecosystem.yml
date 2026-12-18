@@ -1,0 +1,41 @@
+name: Devers compatibility
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: site
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Made-by-One/Devers-Packer
+          ref: 125f0b5e60f4f8a066a6ed1df2c8ab11546e05a7
+          path: Devers-Packer
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Made-by-One/Devers-Launcher
+          ref: c44210f57b9cf61ecee5c420fd10fd9f29d6d5a7
+          path: Devers-Launcher
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Made-by-One/Devers-Workmods
+          ref: d405f4c6102ec2201c372586cc931d3f1347afb6
+          path: Devers-Workmods
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install 'jsonschema>=4.21,<5'
+      - run: node --check site/assets/studio-v48.js && node --test site/scripts/catalog.test.mjs
+      - run: python site/spec/ecosystem_test.py

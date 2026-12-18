@@ -392,16 +392,26 @@ async function fetchJson(url, timeout = 10000) {
   }
 }
 
-function pickAsset(assets, pattern) {
-  const zips = (assets || []).filter(a => /\.zip$/i.test(a.name || ""));
-  const hit = zips.find(a => (a.name || "").toLowerCase()
-    .includes(String(pattern || "windows").toLowerCase()));
-  return hit || zips[0] || null;
+function pickAsset(assets) {
+  const builds = (assets || []).filter(a => /\.(?:zip|apk|tar\.gz|exe|dmg|appimage)$/i.test(a.name || ""));
+  return builds.length === 1 ? builds[0] : null;
+}
+
+function buildLinks(product) {
+  const builds = RELEASES[product.id]?.builds;
+  if (!Array.isArray(builds) || builds.length < 2) return "";
+  return builds.filter(b => b.url?.startsWith("https://github.com/" + product.repo + "/releases/download/"))
+    .map(b => {
+      const label = ({windows:"Windows",linux:"Linux",macos:"macOS",android:"Android"})[b.os] || b.name;
+      const title = b.sha256 ? b.name + " · SHA-256 " + b.sha256 : b.name;
+      return `<a class="btn btn-quiet" href="${escapeHtml(b.url)}" title="${escapeHtml(title)}" rel="noopener" target="_blank">${escapeHtml(label + (b.arch ? " " + b.arch : ""))}</a>`;
+    }).join("");
 }
 
 async function loadSiteConfig() {
   try {
     SITE_CONFIG = await fetchJson(SITE_URL);
+    activityRepos.splice(1, activityRepos.length, ...SITE_CONFIG.products.map(p => [p.name, p.repo]));
   } catch (e) {
     console.error("Не удалось загрузить site.json:", e);
     SITE_CONFIG = { products: [], games: [] };
@@ -488,10 +498,8 @@ function renderProducts() {
   list.innerHTML = products.map((p, i) => {
     const r = productRelease(p);
     const hasDownload = Boolean((RELEASES[p.id] && RELEASES[p.id].downloadUrl) || p.fallbackDownload);
-    const projectVersion=p.projectVersion||r.version;
-    const olderBuild=p.projectVersion&&RELEASES[p.id]?.version&&RELEASES[p.id].version.replace(/^v/i,"")!==p.projectVersion.replace(/^v/i,"");
-    const buildLabel=({ru:"Сборка",uk:"Збірка",es:"Compilación",de:"Build",fr:"Build",pt:"Build",zh:"构建"}[currentLang]||"Build");
-    const downloadUrl=p.projectVersion?p.fallbackDownload:r.downloadUrl;
+    const projectVersion = r.version;
+    const downloadUrl = r.downloadUrl;
 
     const meta = [p.platform, p.license]
       .filter(Boolean)
@@ -507,7 +515,7 @@ function renderProducts() {
         <header class="card-head">
           <span class="product-icon" aria-hidden="true">${p.id==="launcher"?"◇":p.id==="packer"?"▣":p.id==="connect"?"▯":"▦"}</span>
           <h2 class="card-title">${escapeHtml(p.name)}</h2>
-          <span class="card-meta">${meta}</span>${projectVersion ? `<span class="product-version">${escapeHtml(projectVersion)}</span>` : ""}${olderBuild ? `<span class="card-meta">${escapeHtml(buildLabel+" "+RELEASES[p.id].version)}</span>` : ""}
+          <span class="card-meta">${meta}</span>${projectVersion ? `<span class="product-version">${escapeHtml(projectVersion)}</span>` : ""}
         </header>
 
         <p class="card-desc">${escapeHtml(pickLocalized(p.desc) || "")}</p>
@@ -515,12 +523,13 @@ function renderProducts() {
         <ul class="feature-list">${features}</ul>
 
         <div class="card-actions">
+          ${buildLinks(p)}
           ${hasDownload
-            ? `<a class="btn btn-primary" href="${downloadUrl}" target="_blank" rel="noopener">${escapeHtml(cleanLabel(pickLocalized(p.download) || "Download .zip"))}</a>`
+            ? `<a class="btn btn-primary" href="${escapeHtml(downloadUrl)}" target="_blank" rel="noopener">${escapeHtml(cleanLabel(pickLocalized(p.download) || "Download .zip"))}</a>`
             : `<span class="btn btn-disabled" aria-disabled="true">${escapeHtml(t("games.status.dev"))}</span>`}
           <a class="btn" href="https://github.com/${p.repo}" target="_blank" rel="noopener">${escapeHtml(t("common.github"))}</a>
           ${(!hasDownload || r.htmlUrl !== r.downloadUrl)
-            ? `<a class="btn btn-quiet" href="${r.htmlUrl}" target="_blank" rel="noopener">${escapeHtml(t("common.releases"))}</a>`
+            ? `<a class="btn btn-quiet" href="${escapeHtml(r.htmlUrl)}" target="_blank" rel="noopener">${escapeHtml(t("common.releases"))}</a>`
             : ""}
         </div>
       </article>`;
@@ -923,7 +932,7 @@ function setGrowthSeries(name) {
 /* Рисуем SVG вручную: сглаженная линия, заливка, сетка, ховер */
 const activitySnapshot={"2026-09-18":11,"2026-09-20":44,"2026-10-04":10,"2026-10-15":7,"2026-10-18":10,"2026-10-19":1,"2026-10-21":14,"2026-11-05":1,"2026-11-07":3,"2026-11-08":1,"2026-11-09":25,"2026-11-10":1,"2026-11-12":16,"2026-11-13":3,"2026-11-16":8,"2026-11-19":7,"2026-11-23":2,"2026-11-26":55,"2026-11-27":54,"2026-11-30":2,"2026-12-01":58,"2026-12-03":29,"2026-12-04":2,"2026-12-08":137,"2026-12-09":203};
 let activityData=activitySnapshot, activityFrom="2026-09-18",activityTo="2026-12-09",activityComplete=false,activityRequested=false;
-const activityRepos=[["Studio website","Made-by-One/Made-by-One.github.io"],["Devers-Workmods","Made-by-One/Devers-Workmods"],["Devers-Launcher","Made-by-One/Devers-Launcher"],["Devers-Packer","Made-by-One/Devers-Packer"],["Devers Connect","Made-by-One/Devers-Connect"]];
+const activityRepos=[["Studio website","Made-by-One/Made-by-One.github.io"]];
 let activityFilter="all",activityResults={};
 document.addEventListener("pointerdown",e=>{const picker=document.querySelector(".activity-picker[open]");if(picker&&!picker.contains(e.target))picker.open=false;});
 function selectActivity(){const keys=activityFilter==="all"?activityRepos.map(x=>x[1]):[activityFilter];const map={};let complete=true;for(const key of keys){const result=activityResults[key];if(!result){complete=false;continue}for(const [d,n] of Object.entries(result))map[d]=(map[d]||0)+n}activityData=map;activityComplete=complete;}
