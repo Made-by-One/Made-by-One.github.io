@@ -3,9 +3,9 @@
 The first compatible versions are [Launcher 2.0.0](https://github.com/Made-by-One/Devers-Launcher/releases/tag/v2.0.0),
 [Packer 2.0.0](https://github.com/Made-by-One/Devers-Packer/releases/tag/v2.0.0),
 [Workmods 2.0.0-beta.1](https://github.com/Made-by-One/Devers-Workmods/releases/tag/v2.0.0-beta.1)
-and [Connect 1.0.2-rc.1](https://github.com/Made-by-One/Devers-Connect/releases/tag/v1.0.2-rc.1).
-Connect 1.0.1 remains the default Android download. It supports the existing library and launch operations.
-Use the preview for game versions and active profile information. Back up your game library and Workmods configuration before upgrading.
+and [Connect 1.0.2](https://github.com/Made-by-One/Devers-Connect/releases/tag/v1.0.2).
+Connect 1.0.2 is the default Android download. It supports the existing library and launch operations.
+Pair with Launcher 2.0 for game versions and active profile information. Back up your game library and Workmods configuration before upgrading.
 
 | Owner | Contract |
 |---|---|

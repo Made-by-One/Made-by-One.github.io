@@ -33,7 +33,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Made-by-One/Devers-Connect
-          ref: 9b0921db93cfc76f485e2c3adbd026ed40176f14
+          ref: 1b7ce783c3992d704e18f90618b2a79a3a37f952
           path: Devers-Connect
           persist-credentials: false
       - uses: actions/setup-python@v5
