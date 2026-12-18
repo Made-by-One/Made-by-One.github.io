@@ -173,8 +173,8 @@
       "platform": "Android 8.0+",
       "license": "MIT",
       "assetPattern": "APK",
-      "fallbackVersion": "v1.0.1",
-      "fallbackDownload": "https://github.com/Made-by-One/Devers-Connect/releases/download/v1.0.1/Devers-Connect-1.0.1.apk",
+      "fallbackVersion": "v1.0.2",
+      "fallbackDownload": "https://github.com/Made-by-One/Devers-Connect/releases/download/v1.0.2/Devers-Connect-1.0.2.apk",
       "desc": {
         "en": "Control your Devers Launcher library from Android over your local network.",
         "ru": "Управление библиотекой Devers Launcher с Android по локальной сети.",

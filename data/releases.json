@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generatedAt": "2026-12-18T11:13:48.133Z",
+  "generatedAt": "2026-12-18T11:36:05.783Z",
   "products": {
     "workmods": {
       "repo": "Made-by-One/Devers-Workmods",
@@ -109,27 +109,23 @@
         "pt": "Controle a biblioteca do Devers Launcher pelo Android na rede local.",
         "zh": "通过局域网在 Android 上控制 Devers Launcher 游戏库。"
       },
-      "version": "v1.0.1",
+      "version": "v1.0.2",
       "channel": "stable",
-      "name": "Devers Connect 1.0.1",
-      "publishedAt": "2026-12-09T12:56:17Z",
-      "htmlUrl": "https://github.com/Made-by-One/Devers-Connect/releases/tag/v1.0.1",
-      "downloadUrl": "https://github.com/Made-by-One/Devers-Connect/releases/download/v1.0.1/Devers-Connect-1.0.1.apk",
-      "assetName": "Devers-Connect-1.0.1.apk",
+      "name": "Devers Connect 1.0.2",
+      "publishedAt": "2026-12-18T11:35:44Z",
+      "htmlUrl": "https://github.com/Made-by-One/Devers-Connect/releases/tag/v1.0.2",
+      "downloadUrl": "https://github.com/Made-by-One/Devers-Connect/releases/download/v1.0.2/Devers-Connect-1.0.2.apk",
+      "assetName": "Devers-Connect-1.0.2.apk",
       "builds": [
         {
           "os": "android",
           "arch": null,
-          "name": "Devers-Connect-1.0.1.apk",
-          "url": "https://github.com/Made-by-One/Devers-Connect/releases/download/v1.0.1/Devers-Connect-1.0.1.apk",
-          "size": 6894802,
-          "sha256": "4b439a8fbe3fb73a83dd0c3cf6eb9b03273d58e09f2dfdbddc85735decc0c4ae"
+          "name": "Devers-Connect-1.0.2.apk",
+          "url": "https://github.com/Made-by-One/Devers-Connect/releases/download/v1.0.2/Devers-Connect-1.0.2.apk",
+          "size": 6941166,
+          "sha256": "9f6ff7ff20bed7e09c9332f8bae70bbd54861789dd176e1fa490bae6bbcea3dc"
         }
-      ],
-      "preview": {
-        "version": "v1.0.2-rc.1",
-        "htmlUrl": "https://github.com/Made-by-One/Devers-Connect/releases/tag/v1.0.2-rc.1"
-      }
+      ]
     },
     "packer": {
       "repo": "Made-by-One/Devers-Packer",
