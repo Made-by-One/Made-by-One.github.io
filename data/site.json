@@ -25,49 +25,49 @@
         "en": [
           "Mod catalog",
           "Batch updates & rollback",
-          "Local ZIP import",
+          "Profiles in Launcher",
           "Unity SDK"
         ],
         "ru": [
           "Каталог модов",
           "Обновления и откат",
-          "Импорт ZIP",
+          "Профили в Launcher",
           "Unity SDK"
         ],
         "uk": [
           "Каталог модів",
           "Оновлення та відкат",
-          "Імпорт ZIP",
+          "Профілі в Launcher",
           "Unity SDK"
         ],
         "es": [
           "Catálogo de mods",
           "Actualizaciones y reversión",
-          "Importar ZIP",
+          "Perfiles en Launcher",
           "SDK Unity"
         ],
         "de": [
           "Mod-Katalog",
           "Updates & Rollback",
-          "ZIP-Import",
+          "Profile im Launcher",
           "Unity SDK"
         ],
         "fr": [
           "Catalogue de mods",
           "Mises à jour et restauration",
-          "Import ZIP",
+          "Profils dans Launcher",
           "SDK Unity"
         ],
         "pt": [
           "Catálogo de mods",
           "Atualizações e reversão",
-          "Importar ZIP",
+          "Perfis no Launcher",
           "SDK Unity"
         ],
         "zh": [
           "模组目录",
           "批量更新与回滚",
-          "本地 ZIP 导入",
+          "Launcher 内切换配置",
           "Unity SDK"
         ]
       },
@@ -82,8 +82,8 @@
         "zh": "按系统下载"
       },
       "platform": "Windows / Linux / macOS",
-      "fallbackVersion": "v1.4b",
-      "fallbackDownload": "https://github.com/Made-by-One/Devers-Workmods/releases/tag/v1.4b",
+      "fallbackVersion": "v2.0.0-beta.1",
+      "fallbackDownload": "https://github.com/Made-by-One/Devers-Workmods/releases/tag/v2.0.0-beta.1",
       "includePrereleases": true
     },
     {
@@ -92,8 +92,8 @@
       "repo": "Made-by-One/Devers-Launcher",
       "platform": "Windows / Linux* / macOS*",
       "license": "MIT",
-      "fallbackVersion": "v1.9",
-      "fallbackDownload": "https://github.com/Made-by-One/Devers-Launcher/releases/download/v1.9/Devers-Launcher-1.9-windows.zip",
+      "fallbackVersion": "v2.0.0",
+      "fallbackDownload": "https://github.com/Made-by-One/Devers-Launcher/releases/tag/v2.0.0",
       "desc": {
         "en": "One library for local games, Steam and DVP/ZIP packages.",
         "ru": "Единая библиотека локальных игр, Steam и архивов DVP/ZIP.",
@@ -108,49 +108,49 @@
         "en": [
           "Steam & local games",
           "DVP / ZIP",
-          "Favorites & playtime",
+          "Workmods profiles",
           "Android companion app"
         ],
         "ru": [
           "Steam и локальные игры",
           "DVP / ZIP",
-          "Избранное и время игры",
+          "Профили Workmods",
           "Управление с Android"
         ],
         "uk": [
           "Steam і локальні ігри",
           "DVP / ZIP",
-          "Обране й час гри",
+          "Профілі Workmods",
           "Керування з Android"
         ],
         "es": [
           "Steam y juegos locales",
           "DVP / ZIP",
-          "Favoritos y tiempo de juego",
+          "Perfiles de Workmods",
           "Control desde Android"
         ],
         "de": [
           "Steam & lokale Spiele",
           "DVP / ZIP",
-          "Favoriten & Spielzeit",
+          "Workmods-Profile",
           "Steuerung per Android"
         ],
         "fr": [
           "Steam et jeux locaux",
           "DVP / ZIP",
-          "Favoris et temps de jeu",
+          "Profils Workmods",
           "Contrôle depuis Android"
         ],
         "pt": [
           "Steam e jogos locais",
           "DVP / ZIP",
-          "Favoritos e tempo de jogo",
+          "Perfis do Workmods",
           "Controle pelo Android"
         ],
         "zh": [
           "Steam 与本地游戏",
           "DVP / ZIP",
-          "收藏与游玩时间",
+          "Workmods 配置",
           "Android 手机控制"
         ]
       },
@@ -244,7 +244,8 @@
         "fr": "⬇ Télécharger l’APK Android",
         "pt": "⬇ Baixar APK para Android",
         "zh": "⬇ 下载 Android APK"
-      }
+      },
+      "showPreview": true
     },
     {
       "id": "packer",
@@ -253,8 +254,8 @@
       "platform": "Windows",
       "license": "MIT",
       "assetPattern": "Windows",
-      "fallbackVersion": "v1.1",
-      "fallbackDownload": "https://github.com/Made-by-One/Devers-Packer/releases/download/v1.1/Devers-Packer-Windows-v1.1.zip",
+      "fallbackVersion": "v2.0.0",
+      "fallbackDownload": "https://github.com/Made-by-One/Devers-Packer/releases/download/v2.0.0/Devers-Packer-2.0.0-windows.zip",
       "desc": {
         "en": "Package game folders into DVP archives with a manifest and cover.",
         "ru": "Упаковка игр в DVP-архивы с манифестом и обложкой.",
@@ -270,49 +271,49 @@
           ".dvp format",
           "Cover editor",
           "Auto .exe detect",
-          "Manifest"
+          "Game ID, version and mods"
         ],
         "ru": [
           "Формат .dvp",
           "Редактор обложек",
           "Авто-поиск .exe",
-          "Манифест"
+          "ID игры, версия и моды"
         ],
         "uk": [
           "Формат .dvp",
           "Редактор обкладинок",
           "Авто-пошук .exe",
-          "Маніфест"
+          "ID гри, версія та моди"
         ],
         "es": [
           "Formato .dvp",
           "Editor de portadas",
           "Detección auto .exe",
-          "Manifiesto"
+          "ID, versión y mods"
         ],
         "de": [
           ".dvp-Format",
           "Cover-Editor",
           "Auto-.exe-Erkennung",
-          "Manifest"
+          "Spiel-ID, Version und Mods"
         ],
         "fr": [
           "Format .dvp",
           "Éditeur de couverture",
           "Détection auto .exe",
-          "Manifeste"
+          "ID du jeu, version et mods"
         ],
         "pt": [
           "Formato .dvp",
           "Editor de capas",
           "Detecção auto .exe",
-          "Manifesto"
+          "ID do jogo, versão e mods"
         ],
         "zh": [
           ".dvp 格式",
           "封面编辑器",
           "自动检测 .exe",
-          "清单"
+          "游戏 ID、版本和模组"
         ]
       },
       "download": {

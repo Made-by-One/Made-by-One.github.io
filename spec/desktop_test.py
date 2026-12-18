@@ -17,6 +17,7 @@ def run(root):
     from devers.ecosystem import assign_installations
     from devers.connect_qt import QtConnectBackend
     from devers.pages.game import GameDetailPage
+    from devers.pages.mods import ModsPage
     from workmods.config import WorkmodsConfig
     from workmods.models import Game
     from workmods.profiles import ModProfileStore
@@ -52,9 +53,16 @@ def run(root):
     store.create("Demo", game_id="mbo-demo", enabled=["theme"])
     store.save()
     backend = QtConnectBackend(desktop, None)
+    dashboard = ModsPage()
+    dashboard.render(library, desktop.config)
+    assert dashboard.selector.currentData() == "demo.dvp"
     for name, count in (("Clean", 0), ("Demo", 1)):
         subprocess.run([sys.executable, "main.py", "--apply-profile", "mbo-demo", name],
                        cwd=SITE.parent / "Devers-Workmods", check=True, timeout=30)
+        dashboard.refresh.click()
+        assert dashboard.profile.value.text() == name
+        assert dashboard.enabled.value.text() == str(count)
+        assert not dashboard.apply.isHidden()
         page = GameDetailPage("demo.dvp", meta, desktop.config, {})
         assert not page.profile_btn.isHidden()
         assert name in page.mods_btn.text()
@@ -64,6 +72,7 @@ def run(root):
         assert "mods_root" not in game and "profiles" not in game
         page.close()
         app.processEvents()
+    dashboard.close()
     print("PASS: Packer Qt, Launcher scanner, Workmods subprocess, game page, Connect payload")
 
 

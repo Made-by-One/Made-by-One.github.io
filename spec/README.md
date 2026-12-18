@@ -1,6 +1,11 @@
 # Devers ecosystem · compatibility baseline 1
 
-This folder describes the development branches. Published binaries may predate it.
+The first compatible versions are [Launcher 2.0.0](https://github.com/Made-by-One/Devers-Launcher/releases/tag/v2.0.0),
+[Packer 2.0.0](https://github.com/Made-by-One/Devers-Packer/releases/tag/v2.0.0),
+[Workmods 2.0.0-beta.1](https://github.com/Made-by-One/Devers-Workmods/releases/tag/v2.0.0-beta.1)
+and [Connect 1.0.2-rc.1](https://github.com/Made-by-One/Devers-Connect/releases/tag/v1.0.2-rc.1).
+Connect 1.0.1 remains the default Android download. It supports the existing library and launch operations.
+Use the preview for game versions and active profile information. Back up your game library and Workmods configuration before upgrading.
 
 | Owner | Contract |
 |---|---|
@@ -13,10 +18,10 @@ This folder describes the development branches. Published binaries may predate i
 ## Player and author flow
 
 1. Package a demo with Packer using game ID mbo-demo, game version 0.1.0 and Workmods enabled.
-2. In Launcher open the game and select the local Workmods program. Only link trusted games.
+2. In Launcher open Mods (Ctrl+7), choose the game and select the installed Workmods program. Only link trusted games.
 3. In Workmods choose a persistent directory, install a compatible mod and save a named profile.
 4. In Unity initialize the SDK with the same game ID. An explicit modsRoot wins. Otherwise the adapter reads DEVERS_GAME_ID and DEVERS_MODS_ROOT supplied to the game process.
-5. Refresh the paired Android library. Check the profile, launch, cancel and repeat. Confirm the mod is still installed after cleanup.
+5. Open Connect (Ctrl+6), approve pairing on the PC and refresh the paired Android library. Check the profile, launch, cancel and repeat. Confirm the mod is still installed after cleanup.
 6. Disconnect Workmods to revert to standalone behavior. Older DVP and mobile clients keep their legacy keys.
 
 The bridge directory is WORKMODS_CONFIG_DIR/bridge (default ~/.devers_workmods/bridge).
@@ -31,15 +36,17 @@ Place the three desktop repositories next to this checkout. Install jsonschema 4
 then run `python spec/ecosystem_test.py` and `node --test scripts/catalog.test.mjs`.
 CI pins the tested commits. Update the pins after a compatibility review.
 Android has separate decoder tests. The demo uses inert bytes and an in-memory API.
-Verify a real Unity project, a real Android device, desktop packaging and author login
-before publishing. Ship readers before writers. Keep previous installers available.
+Acceptance for the previews still requires a real Unity project, Android upgrade,
+pairing, reconnect, revocation and remote controls, plus a GitHub Device Flow login.
+Keep previous installers available. Never promote a preview automatically.
+The site uses the stable Android release and lists a newer preview separately.
 
 ## Interface and localization
 
 Keep all four app checkouts beside the site. Run `python scripts/palette.py`
 to generate the Python, Compose and CSS modules from palette.json. Commit the
 generated modules in each app. Their builds stay offline and independent of
-the website. Run `python scripts/palette.py --check` and `python spec/locales.py`
+the website. The generated CSS is an optional reference and is not loaded by the studio site. Run `python scripts/palette.py --check` and `python spec/locales.py`
 to catch color drift and missing keys in the eight shared languages.
 
 Launcher can request an existing named profile from the game page. The

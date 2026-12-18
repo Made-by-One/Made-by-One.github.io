@@ -397,6 +397,13 @@ function pickAsset(assets) {
   return builds.length === 1 ? builds[0] : null;
 }
 
+function previewLink(product) {
+  const preview = RELEASES[product.id]?.preview;
+  if (!product.showPreview || !preview || !/^v?[0-9][0-9A-Za-z._+-]{0,40}$/.test(preview.version) ||
+      preview.htmlUrl !== "https://github.com/" + product.repo + "/releases/tag/" + preview.version) return "";
+  return `<a class="btn btn-quiet" href="${escapeHtml(preview.htmlUrl)}" rel="noopener" target="_blank">${escapeHtml(preview.version)}</a>`;
+}
+
 function buildLinks(product) {
   const builds = RELEASES[product.id]?.builds;
   if (!Array.isArray(builds) || builds.length < 2) return "";
@@ -523,10 +530,11 @@ function renderProducts() {
         <ul class="feature-list">${features}</ul>
 
         <div class="card-actions">
-          ${buildLinks(p)}
           ${hasDownload
             ? `<a class="btn btn-primary" href="${escapeHtml(downloadUrl)}" target="_blank" rel="noopener">${escapeHtml(cleanLabel(pickLocalized(p.download) || "Download .zip"))}</a>`
             : `<span class="btn btn-disabled" aria-disabled="true">${escapeHtml(t("games.status.dev"))}</span>`}
+          ${buildLinks(p)}
+          ${previewLink(p)}
           <a class="btn" href="https://github.com/${p.repo}" target="_blank" rel="noopener">${escapeHtml(t("common.github"))}</a>
           ${(!hasDownload || r.htmlUrl !== r.downloadUrl)
             ? `<a class="btn btn-quiet" href="${escapeHtml(r.htmlUrl)}" target="_blank" rel="noopener">${escapeHtml(t("common.releases"))}</a>`

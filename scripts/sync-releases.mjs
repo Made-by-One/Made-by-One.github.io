@@ -37,7 +37,7 @@ const headers = {
   ...(token ? { Authorization: `Bearer ${token}` } : {})
 };
 
-import {releaseRecord} from './catalog.mjs';
+import {releaseRecord,previewFor} from './catalog.mjs';
 
 const out = { schema_version: 1, generatedAt: new Date().toISOString(), products: {} };
 let failures = 0;
@@ -54,6 +54,17 @@ for (const product of site.products || []) {
       : response;
     if (!release) throw new Error('Нет опубликованных релизов');
     out.products[product.id] = releaseRecord(product, release);
+    if (product.showPreview && !product.includePrereleases) {
+      try {
+        const response = await fetch(`https://api.github.com/repos/${product.repo}/releases?per_page=20`, {headers});
+        if (!response.ok) throw new Error("Missing release list");
+        const record = out.products[product.id];
+        const candidate = previewFor(product, record, await response.json());
+        if (candidate) record.preview = candidate;
+      } catch (error) {
+        console.warn(product.repo, "Preview unavailable", error.message);
+      }
+    }
     console.log(product.repo, release.tag_name);
   } catch (err) {
     failures++;
