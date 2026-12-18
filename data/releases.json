@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generatedAt": "2026-12-18T10:55:52.463Z",
+  "generatedAt": "2026-12-18T11:12:31.296Z",
   "products": {
     "workmods": {
       "repo": "Made-by-One/Devers-Workmods",
@@ -62,37 +62,37 @@
         "pt": "Uma biblioteca para jogos locais, Steam e arquivos DVP/ZIP.",
         "zh": "统一管理本地游戏、Steam 和 DVP/ZIP 游戏包。"
       },
-      "version": "v1.9",
+      "version": "v2.0.0",
       "channel": "stable",
-      "name": "Devers Launcher 1.9",
-      "publishedAt": "2026-12-09T11:54:25Z",
-      "htmlUrl": "https://github.com/Made-by-One/Devers-Launcher/releases/tag/v1.9",
-      "downloadUrl": "https://github.com/Made-by-One/Devers-Launcher/releases/tag/v1.9",
+      "name": "Devers Launcher 2.0.0",
+      "publishedAt": "2026-12-18T11:12:18Z",
+      "htmlUrl": "https://github.com/Made-by-One/Devers-Launcher/releases/tag/v2.0.0",
+      "downloadUrl": "https://github.com/Made-by-One/Devers-Launcher/releases/tag/v2.0.0",
       "assetName": null,
       "builds": [
         {
           "os": "linux",
           "arch": null,
-          "name": "Devers-Launcher-1.9-linux.tar.gz",
-          "url": "https://github.com/Made-by-One/Devers-Launcher/releases/download/v1.9/Devers-Launcher-1.9-linux.tar.gz",
-          "size": 262667718,
-          "sha256": "e5724b2fc409f29b0906a73378f361641064589d782f885459cbe6c83583a714"
+          "name": "Devers-Launcher-2.0.0-linux.tar.gz",
+          "url": "https://github.com/Made-by-One/Devers-Launcher/releases/download/v2.0.0/Devers-Launcher-2.0.0-linux.tar.gz",
+          "size": 262752908,
+          "sha256": "57916af848bd4ac1767578151bc91272340a8d7d61827d893f12ea83254e0294"
         },
         {
           "os": "macos",
           "arch": null,
-          "name": "Devers-Launcher-1.9-macos.zip",
-          "url": "https://github.com/Made-by-One/Devers-Launcher/releases/download/v1.9/Devers-Launcher-1.9-macos.zip",
-          "size": 196563462,
-          "sha256": "3cef4f923f1897bc4784dbd6848a9595bf7fbd47bad6fd32c3c42835cf386cca"
+          "name": "Devers-Launcher-2.0.0-macos.zip",
+          "url": "https://github.com/Made-by-One/Devers-Launcher/releases/download/v2.0.0/Devers-Launcher-2.0.0-macos.zip",
+          "size": 196588794,
+          "sha256": "e2db34ec6ea5cf1505dcf314807fc2c84b55237d2c527b95f2f3fb2a5e410252"
         },
         {
           "os": "windows",
           "arch": null,
-          "name": "Devers-Launcher-1.9-windows.zip",
-          "url": "https://github.com/Made-by-One/Devers-Launcher/releases/download/v1.9/Devers-Launcher-1.9-windows.zip",
-          "size": 241296177,
-          "sha256": "78fc1b897e384d32bce5199c42307940b9b4100fe7d91dea9995d15d99436ea2"
+          "name": "Devers-Launcher-2.0.0-windows.zip",
+          "url": "https://github.com/Made-by-One/Devers-Launcher/releases/download/v2.0.0/Devers-Launcher-2.0.0-windows.zip",
+          "size": 241327990,
+          "sha256": "e2e8887820a031ccd4c39db6e5b1548747ad939b390948eae98ba5f03858573e"
         }
       ]
     },
