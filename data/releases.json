@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generatedAt": "2026-12-18T09:49:00.293Z",
+  "generatedAt": "2026-12-18T10:55:52.463Z",
   "products": {
     "workmods": {
       "repo": "Made-by-One/Devers-Workmods",
@@ -15,37 +15,37 @@
         "pt": "Gerenciador de mods com catálogo GitHub e SDK Unity.",
         "zh": "支持 GitHub 模组目录和 Unity SDK 的模组管理器。"
       },
-      "version": "v1.4b",
+      "version": "v2.0.0-beta.1",
       "channel": "beta",
-      "name": "Workmods 1.4b — public beta",
-      "publishedAt": "2026-12-01T15:15:09Z",
-      "htmlUrl": "https://github.com/Made-by-One/Devers-Workmods/releases/tag/v1.4b",
-      "downloadUrl": "https://github.com/Made-by-One/Devers-Workmods/releases/tag/v1.4b",
+      "name": "Workmods 2.0.0-beta.1 — public beta",
+      "publishedAt": "2026-12-18T10:22:24Z",
+      "htmlUrl": "https://github.com/Made-by-One/Devers-Workmods/releases/tag/v2.0.0-beta.1",
+      "downloadUrl": "https://github.com/Made-by-One/Devers-Workmods/releases/tag/v2.0.0-beta.1",
       "assetName": null,
       "builds": [
         {
           "os": "linux",
           "arch": "x86_64",
           "name": "Workmods-linux-x86_64.tar.gz",
-          "url": "https://github.com/Made-by-One/Devers-Workmods/releases/download/v1.4b/Workmods-linux-x86_64.tar.gz",
-          "size": 79483759,
-          "sha256": "f1ef1877b4c53121be910fcf8d1f674c7fc524138a0688ddc21a1f9cb9a2fb99"
+          "url": "https://github.com/Made-by-One/Devers-Workmods/releases/download/v2.0.0-beta.1/Workmods-linux-x86_64.tar.gz",
+          "size": 79899923,
+          "sha256": "7183a35f4ab5aa178a55c9a5540b7e4b4da09df8df163bb0a348e557344233f8"
         },
         {
           "os": "macos",
           "arch": null,
           "name": "Workmods-macos.zip",
-          "url": "https://github.com/Made-by-One/Devers-Workmods/releases/download/v1.4b/Workmods-macos.zip",
-          "size": 31531970,
-          "sha256": "155fed91c571d470373ae823995ee1afc06a55429843af07e60efe8f618227a2"
+          "url": "https://github.com/Made-by-One/Devers-Workmods/releases/download/v2.0.0-beta.1/Workmods-macos.zip",
+          "size": 31817274,
+          "sha256": "d85eaaf650cb7652945d8606e086bef12c606ee16e7a33b67063e9b9e9cb7929"
         },
         {
           "os": "windows",
           "arch": "x86_64",
           "name": "Workmods-windows-x86_64.zip",
-          "url": "https://github.com/Made-by-One/Devers-Workmods/releases/download/v1.4b/Workmods-windows-x86_64.zip",
-          "size": 45328753,
-          "sha256": "dfee0f319e9c6df2050e683d0031ab9051c01e5719d1c8205b1ac286a5119aae"
+          "url": "https://github.com/Made-by-One/Devers-Workmods/releases/download/v2.0.0-beta.1/Workmods-windows-x86_64.zip",
+          "size": 45891853,
+          "sha256": "1ed27245a7bd3c549dabc0cac91475bceff9ea7053bb7bc76a49e95512e09cfd"
         }
       ]
     },
@@ -125,7 +125,11 @@
           "size": 6894802,
           "sha256": "4b439a8fbe3fb73a83dd0c3cf6eb9b03273d58e09f2dfdbddc85735decc0c4ae"
         }
-      ]
+      ],
+      "preview": {
+        "version": "v1.0.2-rc.1",
+        "htmlUrl": "https://github.com/Made-by-One/Devers-Connect/releases/tag/v1.0.2-rc.1"
+      }
     },
     "packer": {
       "repo": "Made-by-One/Devers-Packer",
@@ -140,21 +144,21 @@
         "pt": "Empacote jogos em arquivos DVP com manifesto e capa.",
         "zh": "将游戏文件夹打包为带清单和封面的 DVP 归档。"
       },
-      "version": "v1.1",
+      "version": "v2.0.0",
       "channel": "stable",
-      "name": "Devers Packer v1.1",
-      "publishedAt": "2026-09-20T09:04:27Z",
-      "htmlUrl": "https://github.com/Made-by-One/Devers-Packer/releases/tag/v1.1",
-      "downloadUrl": "https://github.com/Made-by-One/Devers-Packer/releases/download/v1.1/Devers-Packer-Windows-v1.1.zip",
-      "assetName": "Devers-Packer-Windows-v1.1.zip",
+      "name": "Devers Packer 2.0.0",
+      "publishedAt": "2026-12-18T10:09:05Z",
+      "htmlUrl": "https://github.com/Made-by-One/Devers-Packer/releases/tag/v2.0.0",
+      "downloadUrl": "https://github.com/Made-by-One/Devers-Packer/releases/download/v2.0.0/Devers-Packer-2.0.0-windows.zip",
+      "assetName": "Devers-Packer-2.0.0-windows.zip",
       "builds": [
         {
           "os": "windows",
           "arch": null,
-          "name": "Devers-Packer-Windows-v1.1.zip",
-          "url": "https://github.com/Made-by-One/Devers-Packer/releases/download/v1.1/Devers-Packer-Windows-v1.1.zip",
-          "size": 34804856,
-          "sha256": "f1f6160ecbee93044fc38cbd1b934763bb7350699bb691ff42d85d545acc6cb4"
+          "name": "Devers-Packer-2.0.0-windows.zip",
+          "url": "https://github.com/Made-by-One/Devers-Packer/releases/download/v2.0.0/Devers-Packer-2.0.0-windows.zip",
+          "size": 36237066,
+          "sha256": "70315d98979abadadfe830451c7393661ea36792fc66cd42ac05c86606d34f6d"
         }
       ]
     }
