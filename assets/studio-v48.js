@@ -14,6 +14,7 @@ const LANG_FILES = ["en", "ru", "uk", "es", "de", "fr", "pt", "zh"];
 
 let TRANSLATIONS = {};
 let currentLang = DEFAULT_LANG;
+let translated = false;
 
 /* Курсор заголовка: зацикленный терминальный спиннер */
 const SPINNER_FRAMES = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
@@ -74,10 +75,12 @@ function getLang() {
 
 function setLang(code) {
   if (!TRANSLATIONS[code]) code = DEFAULT_LANG;
+  if (translated && currentLang === code) return;
   currentLang = code;
   localStorage.setItem(STORAGE_KEY, code);
   document.documentElement.lang = code;
   applyTranslations();
+  translated = true;
   renderLangMenu();
   updateLangButton();
 }
@@ -299,7 +302,7 @@ const revealObserver = ("IntersectionObserver" in window)
 
 function setupReveal(root) {
  const scope=root||document;
- scope.querySelectorAll('[data-reveal]').forEach(el=>{
+ scope.querySelectorAll('[data-reveal]:not(.is-revealed)').forEach(el=>{
   el.classList.add('is-revealed');
   if(revealObserver)revealObserver.unobserve(el);
  });
@@ -344,11 +347,12 @@ function commitPage(key, el) {
     } catch (e) {}
   }
   closeLightbox();
-  document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+  document.querySelectorAll('.page:not(.hidden)').forEach(p => {
+    if (p.id !== 'page-' + key) p.classList.add('hidden');
+  });
   const page = document.getElementById('page-' + key);
   if (page) {
     page.classList.remove('hidden');
-    void page.offsetWidth;
   }
 
   document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
@@ -372,19 +376,28 @@ function commitPage(key, el) {
 
   setupReveal(page);
   // Keep the existing meter state; do not replay on navigation.
-  if (key === "about") {if(STATS){renderGrowthFacts();renderGrowth();}else if(!statsPending){statsPending=loadStats().finally(()=>{statsPending=null;});}}
+  if (key === "about" && !STATS && !statsPending) {
+    statsPending = loadStats().finally(() => { statsPending = null; });
+  }
 
+  if (key === "about" && STATS) {
+    const pending = page?.querySelector(".activity-scroll[data-position-pending]");
+    if (pending) {
+      delete pending.dataset.positionPending;
+      requestAnimationFrame(() => { pending.scrollLeft = pending.scrollWidth; });
+    }
+  }
   if (key === 'docs') renderDocsArchive();
 }
 function switchPageByKey(key) { switchPage(key, null); }
 
 /* ============ АВТОМАТИЗАЦИЯ: КОНФИГ + РЕЛИЗЫ GITHUB ============ */
 
-async function fetchJson(url, timeout = 10000) {
+async function fetchJson(url, timeout = 10000, cache = "no-cache") {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeout);
   try {
-    const res = await fetch(url, { cache: "no-cache", signal: controller.signal });
+    const res = await fetch(url, { cache, signal: controller.signal });
     if (!res.ok) throw new Error(`${url} → HTTP ${res.status}`);
     return await res.json();
   } finally {
@@ -417,7 +430,7 @@ function buildLinks(product) {
 
 async function loadSiteConfig() {
   try {
-    SITE_CONFIG = await fetchJson(SITE_URL);
+    SITE_CONFIG = await fetchJson(SITE_URL, 10000, "default");
     activityRepos.splice(1, activityRepos.length, ...SITE_CONFIG.products.map(p => [p.name, p.repo]));
   } catch (e) {
     console.error("Не удалось загрузить site.json:", e);
@@ -425,14 +438,36 @@ async function loadSiteConfig() {
   }
 }
 
-async function loadReleases() {
-  // 1) Сначала читаем кэш, который обновляет GitHub Action (data/releases.json)
-  try {
-    const data = await fetchJson(RELEASES_URL);
-    if (data && data.products) { RELEASES = data.products; return; }
-  } catch (e) {
-    console.warn("releases.json недоступен, пробуем GitHub API напрямую");
+// Keep only the public catalog on this origin. Cached links never replace a newer response.
+function acceptCatalog(data) {
+  if (!data?.products || !Object.keys(data.products).length) return false;
+  if (JSON.stringify(RELEASES) !== JSON.stringify(data.products)) {
+    RELEASES = data.products;
+    if (translated) renderProducts();
   }
+  return true;
+}
+
+async function loadReleases(configReady) {
+  const request = fetchJson(RELEASES_URL).catch(() => null);
+  const storage = window.isSecureContext && 'caches' in window
+    ? caches.open('mbo-releases-v1').catch(() => null) : Promise.resolve(null);
+  let fresh = false;
+  const cached = storage.then(async cache => {
+    const response = await cache?.match(RELEASES_URL);
+    if (!response) return false;
+    const data = await response.json();
+    return !fresh && acceptCatalog(data);
+  }).catch(() => false);
+
+  const data = await request;
+  if (acceptCatalog(data)) {
+    fresh = true;
+    storage.then(cache => cache?.put(RELEASES_URL, Response.json(data))).catch(() => {});
+    return;
+  }
+  if (await cached) return;
+  await configReady;
 
   // 2) Fallback: живой запрос к GitHub API (без токена лимит 60 запросов/час)
   const live = {};
@@ -454,7 +489,7 @@ async function loadReleases() {
       console.warn("GitHub API недоступен для", p.repo, e);
     }
   }));
-  if (Object.keys(live).length) RELEASES = live;
+  if (Object.keys(live).length) acceptCatalog({products: live});
 }
 
 function productRelease(p) {
@@ -956,16 +991,26 @@ function renderGrowth(){
  const host=document.getElementById("growthChart");if(!host)return;
  const labels=({ru:["Активность студии","Коммиты сайта за последние 12 месяцев · UTC","Меньше","Больше","Нет данных","Коммиты","Снимок последних 100 коммитов"],uk:["Активність студії","Коміти сайту за останні 12 місяців · UTC","Менше","Більше","Немає даних","Коміти","Знімок останніх 100 комітів"],de:["Studioaktivität","Website-Commits der letzten 12 Monate · UTC","Weniger","Mehr","Keine Daten","Commits","Letzte 100 Commits"],fr:["Activité du studio","Commits du site sur 12 mois · UTC","Moins","Plus","Aucune donnée","Commits","100 derniers commits"],es:["Actividad del estudio","Commits del sitio en 12 meses · UTC","Menos","Más","Sin datos","Commits","Últimos 100 commits"],pt:["Atividade do estúdio","Commits do site em 12 meses · UTC","Menos","Mais","Sem dados","Commits","Últimos 100 commits"],zh:["工作室活动","过去12个月的网站提交 · UTC","少","多","无数据","提交","最近100次提交"]}[currentLang]||["Studio activity","Website commits over the last 12 months · UTC","Less","More","No data","Commits","Latest 100 commits snapshot"]);
  document.getElementById("growthTitle").textContent=labels[0];document.querySelector("#growthPanel .growth-sub").textContent=({ru:"Коммиты проектов за последние 12 месяцев · UTC",uk:"Коміти проєктів за 12 місяців · UTC",de:"Projekt-Commits der letzten 12 Monate · UTC",fr:"Commits des projets sur 12 mois · UTC",es:"Commits de proyectos en 12 meses · UTC",pt:"Commits dos projetos em 12 meses · UTC",zh:"过去12个月的项目提交 · UTC"}[currentLang]||"Project commits over the last 12 months · UTC");document.querySelector("#growthPanel .growth-tabs").hidden=true;
+ const hasResults = Object.keys(activityResults).length > 0;
  const end=new Date(activityTo+"T00:00:00Z"),first=new Date(end);first.setUTCDate(first.getUTCDate()-364);const begin=new Date(first);begin.setUTCDate(begin.getUTCDate()-(begin.getUTCDay()+6)%7);
  const total=Object.values(activityData).reduce((a,b)=>a+b,0);document.getElementById("growthTotal").textContent=(activityComplete?"":"≥")+growthNumber(total);document.getElementById("growthTotalLabel").textContent=labels[5];
  let cells="",months="",lastMonth=-1,lastLabelWeek=-4;const fmt=new Intl.DateTimeFormat(currentLang,{month:"short",timeZone:"UTC"}),dayFmt=new Intl.DateTimeFormat(currentLang,{dateStyle:"long",timeZone:"UTC"});
- for(let i=0;i<371;i++){const d=new Date(begin);d.setUTCDate(d.getUTCDate()+i);if(d>end)break;const key=d.toISOString().slice(0,10),week=Math.floor(i/7),row=i%7;if(row===0&&d.getUTCMonth()!==lastMonth&&week-lastLabelWeek>=3){lastLabelWeek=week;months+='<span style="grid-column:'+(week+1)+'">'+escapeHtml(fmt.format(d))+'</span>';lastMonth=d.getUTCMonth()}const known=d>=first&&key>=activityFrom&&(activityComplete||(!Object.keys(activityResults).length&&activityFilter==="all"&&key!==activityFrom)),n=activityData[key]||0,level=!known&&!n?"unknown":n===0?0:n<=2?1:n<=5?2:n<=9?3:4;const label=dayFmt.format(d)+" · "+(known?labels[5]+": "+n:labels[4]+(n?" (≥"+n+")":""));cells+='<button type="button" class="activity-cell" data-level="'+level+'" style="grid-column:'+(week+1)+';grid-row:'+(row+1)+'" aria-label="'+escapeHtml(label)+'" title="'+escapeHtml(label)+'"></button>'}
+ for(let i=0;i<371;i++){const d=new Date(begin);d.setUTCDate(d.getUTCDate()+i);if(d>end)break;const key=d.toISOString().slice(0,10),week=Math.floor(i/7),row=i%7;if(row===0&&d.getUTCMonth()!==lastMonth&&week-lastLabelWeek>=3){lastLabelWeek=week;months+='<span style="grid-column:'+(week+1)+'">'+escapeHtml(fmt.format(d))+'</span>';lastMonth=d.getUTCMonth()}const known=d>=first&&key>=activityFrom&&(activityComplete||(!hasResults&&activityFilter==="all"&&key!==activityFrom)),n=activityData[key]||0,level=!known&&!n?"unknown":n===0?0:n<=2?1:n<=5?2:n<=9?3:4;const label=dayFmt.format(d)+" · "+(known?labels[5]+": "+n:labels[4]+(n?" (≥"+n+")":""));cells+='<button type="button" class="activity-cell" data-level="'+level+'" style="grid-column:'+(week+1)+';grid-row:'+(row+1)+'" aria-label="'+escapeHtml(label)+'" title="'+escapeHtml(label)+'"></button>'}
  const options=[['all',({ru:"Все проекты",uk:"Усі проєкти",de:"Alle Projekte",fr:"Tous les projets",es:"Todos los proyectos",pt:"Todos os projetos",zh:"所有项目"}[currentLang]||"All projects")],...activityRepos.map(([n,r])=>[r,n])];
  host.innerHTML='<details class="activity-picker"><summary><span class="activity-picker-icon">✦</span><span>'+escapeHtml(options.find(x=>x[0]===activityFilter)?.[1]||options[0][1])+'</span><span class="activity-chevron" aria-hidden="true">⌄</span></summary><div class="activity-options">'+options.map(([v,n])=>'<button type="button" data-repo="'+escapeHtml(v)+'" aria-pressed="'+(v===activityFilter)+'">'+escapeHtml(n)+'<span aria-hidden="true">'+(v===activityFilter?'✓':'')+'</span></button>').join("")+'</div></details><div class="activity-scroll"><div class="activity-months">'+months+'</div><div class="activity-grid">'+cells+'</div></div><p class="activity-detail" aria-live="polite">'+escapeHtml(activityComplete?document.querySelector("#growthPanel .growth-sub").textContent:Object.keys(activityResults).length?labels[4]+" · "+Object.keys(activityResults).length+"/"+activityRepos.length:labels[6])+'</p><div class="activity-legend">'+escapeHtml(labels[2])+[0,1,2,3,4].map(n=>'<i class="activity-cell" data-level="'+n+'"></i>').join("")+escapeHtml(labels[3])+'</div>';
  const picker=host.querySelector(".activity-picker");picker.addEventListener("keydown",e=>{if(e.key==="Escape"){picker.open=false;picker.querySelector("summary").focus()}});
  picker.querySelectorAll("button").forEach(btn=>btn.addEventListener("click",()=>{activityFilter=btn.dataset.repo;if(!Object.keys(activityResults).length&&activityFilter==="all"){activityData=activitySnapshot;activityComplete=false}else selectActivity();renderGrowth();host.querySelector("summary").focus({preventScroll:true})}));
- const scroller=host.querySelector(".activity-scroll");requestAnimationFrame(()=>{scroller.scrollLeft=scroller.scrollWidth});
- host.querySelectorAll("button.activity-cell").forEach(b=>b.addEventListener("click",()=>{host.querySelector(".activity-detail").textContent=b.getAttribute("aria-label")}));
+ const scroller = host.querySelector(".activity-scroll");
+ const position = () => { scroller.scrollLeft = scroller.scrollWidth; };
+ if (host.closest(".page.hidden")) {
+   scroller.dataset.positionPending = "true";
+ } else {
+   requestAnimationFrame(position);
+ }
+ host.querySelector(".activity-grid").addEventListener("click", event => {
+   const cell = event.target.closest("button.activity-cell");
+   if (cell) host.querySelector(".activity-detail").textContent = cell.getAttribute("aria-label");
+ });
  if(!activityRequested)refreshActivity();
 }
 
@@ -1143,9 +1188,11 @@ let DOCS_INDEX = null;
 let CURRENT_DOC = null;          // { programId, sectionId }
 const DOC_CACHE = new Map();     // "lang:program:section" → HTML
 
+let docsRequest;
 async function loadDocsIndex() {
   if (DOCS_INDEX) return DOCS_INDEX;
-  DOCS_INDEX = await fetchJson(DOCS_INDEX_URL);
+  if (!docsRequest) docsRequest = fetchJson(DOCS_INDEX_URL).finally(() => { docsRequest = null; });
+  DOCS_INDEX = await docsRequest;
   return DOCS_INDEX;
 }
 
@@ -1188,12 +1235,14 @@ async function renderDocsArchive() {
     return;
   }
 
+  if (root.dataset.renderedLang === currentLang) return;
   const programs = docPrograms();
   if (!programs.length) {
     root.innerHTML = `<div class="empty">${escapeHtml(t("docs.error"))}</div>`;
     return;
   }
 
+  root.dataset.renderedLang = currentLang;
   root.innerHTML = programs.map(program => {
     const sections = docSections(program);
     const entries = sections.map((id, i) => `
@@ -1365,10 +1414,9 @@ function refreshDocs() {
 window.addEventListener("hashchange", () => { restoreDocRoute(); });
 
 async function init() {
-  await Promise.all([
-    loadAllTranslations(),
-    loadSiteConfig()
-  ]);
+  const configReady = loadSiteConfig();
+  loadReleases(configReady).catch(console.warn);
+  await Promise.all([loadAllTranslations(), configReady]);
 
   const saved = localStorage.getItem(STORAGE_KEY);
   const manual = localStorage.getItem(MANUAL_KEY);
@@ -1384,10 +1432,14 @@ async function init() {
   setLang(langToUse);
   applyProductMeta();
   restoreDocRoute();
-  loadReleases().then(()=>{renderProducts();applyProductMeta();}).catch(console.warn);
+
 }
 
-window.addEventListener('load',()=>{init().finally(()=>{window.__mboContentReady=true;window.dispatchEvent(new Event('mbo-content-ready'));});});
+// This script runs after the main markup. Images and decorative scripts are not prerequisites.
+init().finally(() => {
+  window.__mboContentReady = true;
+  window.dispatchEvent(new Event('mbo-content-ready'));
+});
 
 function renderHomeOverview(){
  const tools=document.getElementById("homeTools");
@@ -1400,12 +1452,12 @@ function renderHomeOverview(){
     kind:{en:"MOD MANAGER",ru:"МЕНЕДЖЕР МОДОВ",uk:"МЕНЕДЖЕР МОДІВ",es:"GESTOR DE MODS",de:"MOD-MANAGER",fr:"GESTION DES MODS",pt:"GESTOR DE MODS",zh:"模组管理器"}
    },
    launcher:{
-    src:"https://raw.githubusercontent.com/Made-by-One/Devers-Launcher/main/docs/screenshots/home.png",
+    src:"./assets/previews/home-2.0.1.webp",
     alt:"Devers Launcher home screen",
     kind:{en:"GAME LIBRARY",ru:"БИБЛИОТЕКА ИГР",uk:"БІБЛІОТЕКА ІГОР",es:"BIBLIOTECA DE JUEGOS",de:"SPIELEBIBLIOTHEK",fr:"BIBLIOTHÈQUE DE JEUX",pt:"BIBLIOTECA DE JOGOS",zh:"游戏库"}
    },
    connect:{
-    src:"https://raw.githubusercontent.com/Made-by-One/Devers-Launcher/main/docs/screenshots/connect-compact.png",
+    src:"./assets/previews/connect-compact-2.0.1.webp",
     alt:"Devers Connect pairing interface",
     kind:{en:"PHONE ↔ PC",ru:"ТЕЛЕФОН ↔ ПК",uk:"ТЕЛЕФОН ↔ ПК",es:"MÓVIL ↔ PC",de:"HANDY ↔ PC",fr:"TÉLÉPHONE ↔ PC",pt:"TELEMÓVEL ↔ PC",zh:"手机 ↔ 电脑"}
    }

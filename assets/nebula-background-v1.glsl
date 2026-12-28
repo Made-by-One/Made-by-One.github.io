@@ -108,24 +108,28 @@ float densityField(
 
     // Gentle local response to cursor movement. Velocity is in normalized
     // screen units per second; its influence is deliberately small and bounded.
-    vec2 rel = warped - pointer;
-    float ptrDist2 = dot(rel, rel);
-    float influence = exp(-ptrDist2 * mix(5.2, 3.8, z)) * uPointerActive;
-    float pointerSpeed = min(length(pointerVelocity), 1.8);
-    vec2 velocityDirection = pointerVelocity / max(length(pointerVelocity), 0.001);
-    vec2 radial = rel / max(length(rel), 0.001);
-    vec2 tangent = vec2(-radial.y, radial.x);
-    float tangentialMotion = dot(velocityDirection, tangent);
+    if (uPointerActive > 0.0) {
+        vec2 rel = warped - pointer;
+        float ptrDist2 = dot(rel, rel);
+        float influence = exp(-ptrDist2 * mix(5.2, 3.8, z)) * uPointerActive;
+        float pointerSpeed = min(length(pointerVelocity), 1.8);
+        vec2 velocityDirection = pointerVelocity / max(length(pointerVelocity), 0.001);
+        vec2 radial = rel / max(length(rel), 0.001);
+        vec2 tangent = vec2(-radial.y, radial.x);
+        float tangentialMotion = dot(velocityDirection, tangent);
 
-    warped += velocityDirection * pointerSpeed * influence * 0.0035;
-    warped += tangent * tangentialMotion * pointerSpeed * influence * 0.009;
+        warped += velocityDirection * pointerSpeed * influence * 0.0035;
+        warped += tangent * tangentialMotion * pointerSpeed * influence * 0.009;
+    }
 
     // A soft after-wake remains behind the cursor and fades like diffusion.
-    vec2 wakeRel = warped - wakePosition;
-    float wakeFalloff = exp(-dot(wakeRel, wakeRel) * 8.0) * wakeStrength;
-    vec2 wakeTangent = normalize(vec2(-wakeRel.y, wakeRel.x) + vec2(0.0001));
-    warped += wakeTangent * wakeFalloff * 0.022;
-    warped -= wakeRel * wakeFalloff * 0.008;
+    if (wakeStrength > 0.0) {
+        vec2 wakeRel = warped - wakePosition;
+        float wakeFalloff = exp(-dot(wakeRel, wakeRel) * 8.0) * wakeStrength;
+        vec2 wakeTangent = normalize(vec2(-wakeRel.y, wakeRel.x) + vec2(0.0001));
+        warped += wakeTangent * wakeFalloff * 0.022;
+        warped -= wakeRel * wakeFalloff * 0.008;
+    }
 
     float broadNoise = fbm(warped * (3.55 + z * 0.65) + vec2(t * 0.05, -t * 0.04));
     float fineNoise = fbm(warped * (8.1 + z * 1.4) + vec2(-t * 0.12, t * 0.095));
@@ -219,8 +223,11 @@ void main() {
 
         // Rigid particle planes share the camera transform with the volume.
         // Turbulence changes density, never the shape or spacing of the dots.
-        vec2 lattice = pixel + (cameraShift + pointer*(0.015*depth))
-            * uResolution.y / mix(1.16,0.72,z);
+        vec2 lattice = pixel;
+        if (i == 1 || i == 5) {
+            lattice += (cameraShift + pointer*(0.015*depth))
+                * uResolution.y / mix(1.16,0.72,z);
+        }
 
         float weight = mix(0.15, 0.045, z);
         accum += d * weight * (1.0 - alpha);

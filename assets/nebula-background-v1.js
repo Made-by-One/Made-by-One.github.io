@@ -52,8 +52,8 @@
 
   async function boot() {
     try {
-      const response = await fetch("./assets/nebula-background-v1.glsl?v=1.0.8", {
-        cache: "force-cache"
+      const response = await fetch("./assets/nebula-background-v1.glsl?v=1.0.9", {
+        cache: "default"
       });
       if (!response.ok) throw new Error("Nebula shader could not be loaded.");
       const fragmentSource = await response.text();
@@ -119,6 +119,7 @@
 
       const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+      let sized = false;
       function resize() {
         width = Math.max(1, window.innerWidth);
         height = Math.max(1, window.innerHeight);
@@ -129,8 +130,12 @@
         const renderScale = Math.max(0.42, Math.min(1, pixelBudgetScale));
         const dpr = Math.min(window.devicePixelRatio || 1, renderScale);
 
-        canvas.width = Math.max(1, Math.round(width * dpr));
-        canvas.height = Math.max(1, Math.round(height * dpr));
+        const w = Math.max(1, Math.round(width * dpr));
+        const h = Math.max(1, Math.round(height * dpr));
+        if (canvas.width === w && canvas.height === h && sized) return;
+        sized = true;
+        if (canvas.width !== w) canvas.width = w;
+        if (canvas.height !== h) canvas.height = h;
         gl.viewport(0, 0, canvas.width, canvas.height);
         gl.uniform2f(uniforms.resolution, canvas.width, canvas.height);
         render();
@@ -157,21 +162,32 @@
         current.y += velocity.y * dt;
 
         // The wake is an energy envelope, not an oscillating spring.
-        const fluidSpeed = Math.hypot(velocity.x, velocity.y);
+        const fluidSpeed = speed > 1.6 ? Math.hypot(velocity.x, velocity.y) : speed;
         wakeStrength = Math.max(wakeStrength, Math.min(fluidSpeed * 0.20, 0.30));
         wakeStrength *= Math.exp(-1.45 * dt);
         wakePosition.x = current.x - velocity.x * 0.045;
         wakePosition.y = current.y - velocity.y * 0.045;
       }
 
+      // Skip unchanged pointer uniforms on touch devices and at rest.
+      let centeredUploaded = false;
+      let sentTheme = -1;
       function render() {
         gl.uniform1f(uniforms.time, elapsed);
-        gl.uniform2f(uniforms.pointer, current.x, current.y);
-        gl.uniform2f(uniforms.pointerVelocity, velocity.x, velocity.y);
-        gl.uniform1f(uniforms.pointerActive, pointerActive);
-        gl.uniform2f(uniforms.wakePosition, wakePosition.x, wakePosition.y);
-        gl.uniform1f(uniforms.wakeStrength, wakeStrength);
-        gl.uniform1f(uniforms.lightTheme, lightTheme);
+        const centered = current.x === 0.5 && current.y === 0.5 &&
+          !pointerActive && !wakeStrength && !velocity.x && !velocity.y;
+        if (!centered || !centeredUploaded) {
+          gl.uniform2f(uniforms.pointer, current.x, current.y);
+          gl.uniform2f(uniforms.pointerVelocity, velocity.x, velocity.y);
+          gl.uniform1f(uniforms.pointerActive, pointerActive);
+          gl.uniform2f(uniforms.wakePosition, wakePosition.x, wakePosition.y);
+          gl.uniform1f(uniforms.wakeStrength, wakeStrength);
+          centeredUploaded = centered;
+        }
+        if (lightTheme !== sentTheme) {
+          gl.uniform1f(uniforms.lightTheme, lightTheme);
+          sentTheme = lightTheme;
+        }
         gl.uniform2f(uniforms.scene,sceneX,sceneY);
         gl.drawArrays(gl.TRIANGLES, 0, 6);
       }
@@ -188,16 +204,15 @@
 
         routeX+=(routeTarget-routeX)*ease;
         const scroll=window.scrollY/Math.max(1,height);
-        const mobileCamera=mobileBackground();
-        cameraX+=((mobileCamera?0:aimX)-cameraX)*ease;
-        cameraY+=((mobileCamera?0:aimY)-cameraY)*ease;
+        const mobile=mobileBackground();
+        cameraX+=((mobile?0:aimX)-cameraX)*ease;
+        cameraY+=((mobile?0:aimY)-cameraY)*ease;
         sceneX+=(routeX+cameraX*.19-sceneX)*ease;
         sceneY+=(Math.tanh(scroll*.55)*.34+cameraY*.13-sceneY)*ease;
         // Preserve the original render resolution, all 12 layers and all 5 noise octaves.
         // Integrate in stable substeps, but do not submit redundant expensive GPU frames.
-        if(mobileBackground()){pointerActive=0;wakeStrength=0;current.x=target.x=wakePosition.x=.5;current.y=target.y=wakePosition.y=.5;velocity.x=velocity.y=0;}else{let remaining=dt;while(remaining>0){const step=Math.min(remaining,1/60);updateFluid(step);remaining-=step;}}
+        if(mobile){pointerActive=0;wakeStrength=0;current.x=target.x=wakePosition.x=.5;current.y=target.y=wakePosition.y=.5;velocity.x=velocity.y=0;}else{let remaining=dt;while(remaining>0){const step=Math.min(remaining,1/60);updateFluid(step);remaining-=step;}}
         const active=now-lastInput<1600||wakeStrength>.025;
-        const mobile=mobileBackground();
         const scrolling=mobile&&now<scrollUntil;
         const interval=1000/(mobile?(active?24:15):(active?30:24));
         if(!scrolling&&now-lastPaint>=interval-2){render();lastPaint=now;}
@@ -225,7 +240,9 @@
       }
 
       const themeObserver = new MutationObserver(() => {
-        lightTheme = document.documentElement.dataset.theme === "light" ? 1 : 0;
+        const next = document.documentElement.dataset.theme === "light" ? 1 : 0;
+        if (lightTheme === next) return;
+        lightTheme = next;
         render();
       });
       themeObserver.observe(document.documentElement, {
@@ -264,7 +281,7 @@
 
       gl.clearColor(0, 0, 0, 1);
       resize();
-      start();
+      if (!motion.matches) start();
     } catch (error) {
       canvas.remove();
       console.warn("[Made by One] Nebula background unavailable:", error);

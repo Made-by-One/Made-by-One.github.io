@@ -1,0 +1,46 @@
+name: Interface regression
+on:
+  pull_request:
+    paths:
+      - index.html
+      - 'assets/**'
+      - scripts/visual-check.py
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - 'assets/**'
+      - scripts/visual-check.py
+  workflow_dispatch:
+    inputs:
+      reference:
+        description: Reference commit or tag
+        required: true
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: reference
+          ref: ${{ inputs.reference || github.event.pull_request.base.sha || github.event.before }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright pillow
+      - run: python -m playwright install --with-deps chromium
+      - run: python candidate/scripts/visual-check.py reference --output screens
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: interface-comparison
+          path: screens
+          retention-days: 7

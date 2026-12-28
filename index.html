@@ -50,10 +50,12 @@
 }
 </script>
 <link rel="icon" type="image/x-icon" href="./data/website.ico">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://api.github.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="./assets/fonts/intertight-v9-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./assets/fonts/jetbrainsmono-v24-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./assets/fonts/fonts.css?v=1">
+<link rel="preload" href="./data/site.json" as="fetch" crossorigin>
+<link rel="preload" href="./localization/en.json" as="fetch" crossorigin>
+<link rel="preload" href="./assets/nebula-background-v1.glsl?v=1.0.9" as="fetch" crossorigin>
 <link rel="stylesheet" href="./assets/studio-v48.css?v=5.4">
 <style>
 
@@ -279,8 +281,12 @@ html[data-theme=light] #mbo-nebula-bg{opacity:.065!important;}
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const grid=root.querySelector('.mbo-boot-grid');
  const dots=Array.from({length:49},()=>{const d=document.createElement('i');grid.append(d);return d;});
+ const polar=dots.map((_,i)=>{
+   const x=i%7-3,y=Math.floor(i/7)-3;
+   return {r:Math.hypot(x,y),a:Math.atan2(y,x)};
+ });
  const begin=performance.now();let raf=0,stopped=false;
- function paint(now){if(stopped)return;const t=(now-begin)/1000;dots.forEach((d,i)=>{const x=i%7-3,y=Math.floor(i/7)-3,r=Math.hypot(x,y),a=Math.atan2(y,x);const ring=Math.exp(-Math.pow((r-(1.8+1.1*Math.sin(t*4)))*1.6,2));const spin=Math.pow(Math.max(0,Math.cos(a-t*6+r*.7)),5);d.style.opacity=String(.09+.88*Math.max(ring*.9,spin*.75));});if(!reduced)raf=requestAnimationFrame(paint);}
+ function paint(now){if(stopped)return;const t=(now-begin)/1000;dots.forEach((d,i)=>{const {r,a}=polar[i];const ring=Math.exp(-Math.pow((r-(1.8+1.1*Math.sin(t*4)))*1.6,2));const spin=Math.pow(Math.max(0,Math.cos(a-t*6+r*.7)),5);d.style.opacity=String(.09+.88*Math.max(ring*.9,spin*.75));});if(!reduced)raf=requestAnimationFrame(paint);}
  paint(begin);
  function finish(){
   if(stopped)return;stopped=true;cancelAnimationFrame(raf);
@@ -318,13 +324,13 @@ html[data-theme=light] #mbo-nebula-bg{opacity:.065!important;}
   function dissolve(now){
    if(!root.isConnected)return;
    const p=Math.min(1,(now-start)/duration),threshold=p*.86;
-   while(index<cells.length&&cells[index].at<=threshold){const c=cells[index++];ctx.clearRect(c.x,c.y,size,size);if(c.seed>.76)active.push({...c,born:now});}
-   if(fx){fx.clearRect(0,0,W,H);active=active.filter(c=>now-c.born<210);for(const c of active){const t=(now-c.born)/210;fx.globalAlpha=(1-t)*Math.min(1,(1-p)*5);fx.fillStyle=c.seed>.94?ink:paper;const s=size*(1-.65*t);fx.fillRect(c.x+c.dx*t,c.y+c.dy*t,s,s);}fx.globalAlpha=1;}
+   while(index<cells.length&&cells[index].at<=threshold){const c=cells[index++];ctx.clearRect(c.x,c.y,size,size);if(c.seed>.76){c.born=now;active.push(c)};}
+   if(fx){fx.clearRect(0,0,W,H);let live=0;for(const c of active){if(now-c.born>=210)continue;active[live++]=c;const t=(now-c.born)/210;fx.globalAlpha=(1-t)*Math.min(1,(1-p)*5);fx.fillStyle=c.seed>.94?ink:paper;const s=size*(1-.65*t);fx.fillRect(c.x+c.dx*t,c.y+c.dy*t,s,s);}active.length=live;fx.globalAlpha=1;}
    if(p<1)requestAnimationFrame(dissolve);else root.remove();
   }
   requestAnimationFrame(dissolve);setTimeout(()=>root.remove(),1250);
  }
- function ready(){const actual=document.documentElement.lang;if(supported(actual)){label.textContent=translations[actual];root.lang=actual;root.setAttribute('aria-label',translations[actual]);}setTimeout(finish,Math.max(0,(reduced?0:1850)-(performance.now()-begin)));}
+ function ready(){const actual=document.documentElement.lang;if(supported(actual)){label.textContent=translations[actual];root.lang=actual;root.setAttribute('aria-label',translations[actual]);}if(reduced)finish();else requestAnimationFrame(finish);}
  if(window.__mboContentReady)ready();else window.addEventListener('mbo-content-ready',ready,{once:true});setTimeout(finish,6500);
 })();</script>
   <script>
@@ -563,9 +569,9 @@ html[data-theme=light] #mbo-nebula-bg{opacity:.065!important;}
     </footer>
   </main>
 
-<script src="./assets/studio-v48.js?v=6.5.0"></script>
-<script src="./assets/nebula-background-v1.js?v=1.1.1"></script>
-<script defer src="./assets/companion-v8.js?v=8"></script>
+<script src="./assets/studio-v48.js?v=6.5.1"></script>
+<script src="./assets/nebula-background-v1.js?v=1.1.2"></script>
+<script defer src="./assets/companion-v8.js?v=9"></script>
 <button id="mbo-quick-toggle" type="button" aria-label="Menu" aria-haspopup="dialog" aria-controls="mbo-quick-dialog" aria-expanded="false">+</button>
 <dialog id="mbo-quick-dialog" aria-label="Made by One"><div id="mbo-quick-panel"></div><button id="mbo-quick-close" type="button" aria-label="Close">×</button></dialog><script>(()=>{const toggle=document.getElementById('mbo-quick-toggle'),dialog=document.getElementById('mbo-quick-dialog'),panel=document.getElementById('mbo-quick-panel'),close=document.getElementById('mbo-quick-close');if(!toggle||!dialog||typeof dialog.showModal!=='function'){if(toggle)toggle.hidden=true;return;}document.documentElement.classList.add('mbo-quick-ready');let closing=false;const reduced=matchMedia('(prefers-reduced-motion: reduce)');function open(){if(dialog.open)return;panel.querySelectorAll('.mbo-quick-tile').forEach(n=>n.remove());document.querySelectorAll('#menuList .nav-item').forEach((nav,i)=>{const tile=document.createElement('button');tile.type='button';tile.className='mbo-quick-tile';tile.style.setProperty('--i',i);const icon=nav.querySelector('svg');if(icon)tile.append(icon.cloneNode(true));const label=document.createElement('span');label.textContent=nav.textContent.trim();tile.append(label);if(nav.classList.contains('active'))tile.setAttribute('aria-current','page');tile.addEventListener('click',()=>dismiss(()=>nav.click()));panel.append(tile)});if(typeof closeLangMenu==='function')closeLangMenu();if(typeof closeThemeMenu==='function')closeThemeMenu();dialog.showModal();toggle.setAttribute('aria-expanded','true');close.focus();}function dismiss(action){if(!dialog.open||closing)return;closing=true;dialog.classList.add('mbo-closing');setTimeout(()=>{dialog.close();dialog.classList.remove('mbo-closing');closing=false;toggle.setAttribute('aria-expanded','false');if(action)action();else toggle.focus();},reduced.matches?0:180)}toggle.addEventListener('click',open);close.addEventListener('click',()=>dismiss());dialog.addEventListener('cancel',e=>{e.preventDefault();dismiss()});dialog.addEventListener('click',e=>{if(e.target===dialog)dismiss()});})();</script>
 </body>
