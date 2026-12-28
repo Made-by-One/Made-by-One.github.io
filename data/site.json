@@ -92,64 +92,64 @@
       "repo": "Made-by-One/Devers-Launcher",
       "platform": "Windows / Linux* / macOS*",
       "license": "MIT",
-      "fallbackVersion": "v2.0.0",
-      "fallbackDownload": "https://github.com/Made-by-One/Devers-Launcher/releases/tag/v2.0.0",
+      "fallbackVersion": "v2.0.1",
+      "fallbackDownload": "https://github.com/Made-by-One/Devers-Launcher/releases/tag/v2.0.1",
       "desc": {
-        "en": "One library for local games, Steam and DVP/ZIP packages.",
-        "ru": "Единая библиотека локальных игр, Steam и архивов DVP/ZIP.",
-        "uk": "Єдина бібліотека локальних ігор, Steam та архівів DVP/ZIP.",
-        "es": "Una biblioteca para juegos locales, Steam y archivos DVP/ZIP.",
-        "de": "Eine Bibliothek für lokale Spiele, Steam und DVP/ZIP-Archive.",
-        "fr": "Une bibliothèque pour les jeux locaux, Steam et les archives DVP/ZIP.",
-        "pt": "Uma biblioteca para jogos locais, Steam e arquivos DVP/ZIP.",
-        "zh": "统一管理本地游戏、Steam 和 DVP/ZIP 游戏包。"
+        "en": "Resume recent games and track playtime across local, Steam and DVP/ZIP titles.",
+        "ru": "Возвращайтесь к недавним играм и следите за игровым временем в общей библиотеке локальных игр, Steam и архивов DVP/ZIP.",
+        "uk": "Повертайтеся до недавніх ігор і переглядайте час у грі в єдиній бібліотеці локальних ігор, Steam та архівів DVP/ZIP.",
+        "es": "Retoma tus juegos recientes y consulta el tiempo de juego en tu biblioteca local, de Steam y de archivos DVP/ZIP.",
+        "de": "Setze deine letzten Spiele fort und prüfe die Spielzeit für lokale Spiele, Steam und DVP/ZIP-Archive.",
+        "fr": "Reprenez vos jeux récents et consultez le temps de jeu des titres locaux, Steam et des archives DVP/ZIP.",
+        "pt": "Retome jogos recentes e veja o tempo de jogo na biblioteca de jogos locais, Steam e arquivos DVP/ZIP.",
+        "zh": "在同一游戏库中继续最近玩过的游戏，查看本地游戏、Steam 游戏和 DVP/ZIP 游戏包的游玩时长。"
       },
       "features": {
         "en": [
-          "Steam & local games",
-          "DVP / ZIP",
+          "Recent games and playtime",
+          "Steam · DVP · ZIP",
           "Workmods profiles",
           "Android companion app"
         ],
         "ru": [
-          "Steam и локальные игры",
-          "DVP / ZIP",
+          "Недавние игры и игровое время",
+          "Steam · DVP · ZIP",
           "Профили Workmods",
           "Управление с Android"
         ],
         "uk": [
-          "Steam і локальні ігри",
-          "DVP / ZIP",
+          "Нещодавні ігри та час у грі",
+          "Steam · DVP · ZIP",
           "Профілі Workmods",
           "Керування з Android"
         ],
         "es": [
-          "Steam y juegos locales",
-          "DVP / ZIP",
+          "Juegos recientes y tiempo de juego",
+          "Steam · DVP · ZIP",
           "Perfiles de Workmods",
           "Control desde Android"
         ],
         "de": [
-          "Steam & lokale Spiele",
-          "DVP / ZIP",
+          "Zuletzt gespielte Spiele und Spielzeit",
+          "Steam · DVP · ZIP",
           "Workmods-Profile",
           "Steuerung per Android"
         ],
         "fr": [
-          "Steam et jeux locaux",
-          "DVP / ZIP",
+          "Jeux récents et temps de jeu",
+          "Steam · DVP · ZIP",
           "Profils Workmods",
           "Contrôle depuis Android"
         ],
         "pt": [
-          "Steam e jogos locais",
-          "DVP / ZIP",
+          "Jogos recentes e tempo de jogo",
+          "Steam · DVP · ZIP",
           "Perfis do Workmods",
           "Controle pelo Android"
         ],
         "zh": [
-          "Steam 与本地游戏",
-          "DVP / ZIP",
+          "最近玩过的游戏和游玩时长",
+          "Steam · DVP · ZIP",
           "Workmods 配置",
           "Android 手机控制"
         ]
@@ -173,64 +173,64 @@
       "platform": "Android 8.0+",
       "license": "MIT",
       "assetPattern": "APK",
-      "fallbackVersion": "v1.0.2",
-      "fallbackDownload": "https://github.com/Made-by-One/Devers-Connect/releases/download/v1.0.2/Devers-Connect-1.0.2.apk",
+      "fallbackVersion": "v1.0.3",
+      "fallbackDownload": "https://github.com/Made-by-One/Devers-Connect/releases/download/v1.0.3/Devers-Connect-1.0.3.apk",
       "desc": {
-        "en": "Control your Devers Launcher library from Android over your local network.",
-        "ru": "Управление библиотекой Devers Launcher с Android по локальной сети.",
-        "uk": "Керування бібліотекою Devers Launcher з Android через локальну мережу.",
-        "es": "Controla la biblioteca de Devers Launcher desde Android por red local.",
-        "de": "Devers-Launcher-Bibliothek per Android im lokalen Netzwerk steuern.",
-        "fr": "Contrôlez la bibliothèque Devers Launcher depuis Android sur le réseau local.",
-        "pt": "Controle a biblioteca do Devers Launcher pelo Android na rede local.",
-        "zh": "通过局域网在 Android 上控制 Devers Launcher 游戏库。"
+        "en": "Pair from the Android home screen, then launch PC games and follow progress over your local network.",
+        "ru": "Подключите ПК с главного экрана приложения на Android. Запускайте игры и следите за операциями по локальной сети.",
+        "uk": "Підключіть ПК з головного екрана застосунку на Android. Запускайте ігри та стежте за операціями в локальній мережі.",
+        "es": "Vincula el PC desde Inicio en la app de Android. Inicia juegos y sigue las operaciones por la red local.",
+        "de": "Kopple den PC auf der Startseite der Android-App. Starte Spiele und verfolge Vorgänge im lokalen Netzwerk.",
+        "fr": "Associez le PC depuis l’accueil de l’application Android. Lancez des jeux et suivez les opérations sur le réseau local.",
+        "pt": "Pareie o PC pela tela inicial do app Android. Inicie jogos e acompanhe as operações pela rede local.",
+        "zh": "从 Android 应用首页配对电脑，之后可通过局域网启动电脑游戏并查看操作进度。"
       },
       "features": {
         "en": [
-          "QR pairing & desktop approval",
-          "HTTPS certificate pinning",
+          "QR scanning from Home",
+          "PC approval and certificate pinning",
           "Favorites & game controls",
           "Operation progress & cancellation"
         ],
         "ru": [
-          "Подключение по QR и подтверждение на ПК",
-          "Проверка TLS-сертификата",
+          "Сканирование QR-кода с главного экрана",
+          "Подтверждение на ПК и проверка сертификата",
           "Избранное и управление играми",
           "Статус и отмена операций"
         ],
         "uk": [
-          "З’єднання за QR і підтвердження на ПК",
-          "Перевірка TLS-сертифіката",
+          "Сканування QR-коду з головного екрана",
+          "Підтвердження на ПК і перевірка сертифіката",
           "Обране та керування іграми",
           "Стан і скасування операцій"
         ],
         "es": [
-          "Emparejamiento QR y aprobación en PC",
-          "Verificación de certificado HTTPS",
+          "Escaneo QR desde Inicio",
+          "Aprobación en el PC y verificación del certificado",
           "Favoritos y controles de juegos",
           "Progreso y cancelación de operaciones"
         ],
         "de": [
-          "QR-Kopplung und PC-Freigabe",
-          "HTTPS-Zertifikatsprüfung",
+          "QR-Scan auf der Startseite",
+          "PC-Freigabe und Zertifikatsprüfung",
           "Favoriten und Spielsteuerung",
           "Vorgangsfortschritt und Abbruch"
         ],
         "fr": [
-          "Appairage QR et validation sur PC",
-          "Vérification du certificat HTTPS",
+          "Scan QR depuis l’accueil",
+          "Validation sur PC et vérification du certificat",
           "Favoris et commandes de jeu",
           "Progression et annulation des opérations"
         ],
         "pt": [
-          "Pareamento por QR e aprovação no PC",
-          "Verificação do certificado HTTPS",
+          "Leitura de QR na tela inicial",
+          "Aprovação no PC e verificação do certificado",
           "Favoritos e controles de jogos",
           "Progresso e cancelamento de operações"
         ],
         "zh": [
-          "二维码配对与电脑端批准",
-          "HTTPS 证书指纹校验",
+          "首页扫码配对",
+          "电脑端确认和证书校验",
           "收藏与游戏控制",
           "操作进度与取消"
         ]

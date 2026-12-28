@@ -1,5 +1,153 @@
 [
   {
+    "date": "2026-12-27",
+    "tag": {
+      "en": "Release",
+      "ru": "Релиз",
+      "uk": "Реліз",
+      "es": "Lanzamiento",
+      "de": "Veröffentlichung",
+      "fr": "Sortie",
+      "pt": "Lançamento",
+      "zh": "正式发布"
+    },
+    "title": {
+      "en": "A new Home for desktop and Android · Devers Launcher 2.0.1 + Connect 1.0.3",
+      "ru": "Новые главные экраны на ПК и Android · Devers Launcher 2.0.1 + Connect 1.0.3",
+      "uk": "Нові головні екрани на ПК та Android · Devers Launcher 2.0.1 + Connect 1.0.3",
+      "es": "Nuevas pantallas de inicio para PC y Android · Devers Launcher 2.0.1 + Connect 1.0.3",
+      "de": "Neue Startseiten für Desktop und Android · Devers Launcher 2.0.1 + Connect 1.0.3",
+      "fr": "Un nouvel accueil sur PC et Android · Devers Launcher 2.0.1 + Connect 1.0.3",
+      "pt": "Novas telas iniciais para PC e Android · Devers Launcher 2.0.1 + Connect 1.0.3",
+      "zh": "桌面端与 Android 端迎来全新首页 · Devers Launcher 2.0.1 + Connect 1.0.3"
+    },
+    "text": {
+      "en": "Resume your last game, check playtime and open recent games from Home. Use Tab and Enter to open a recent title without the mouse. Scan a QR code directly from Home or choose manual setup. Once paired, Home shows your library, favorites and operations.",
+      "ru": "Продолжайте игру с главной страницы. Здесь видны время в игре и недавние запуски. Чтобы открыть карточку без мыши, выберите её клавишей Tab и нажмите Enter. Сканируйте QR-код прямо с главного экрана или выберите ручную настройку. После привязки здесь появятся библиотека, избранное и операции.",
+      "uk": "Повертайтеся до останньої гри та переглядайте час у грі на головній сторінці. Виберіть недавню гру клавішею Tab і натисніть Enter. Скануйте QR-код на головному екрані або виберіть ручне налаштування. Після підключення тут з’являться бібліотека, обране й операції.",
+      "es": "Retoma tu última partida y consulta el tiempo de juego en Inicio. Selecciona un juego reciente con Tab y pulsa Intro para abrir su ficha. Escanea el código QR desde Inicio o usa la configuración manual. Tras vincular el PC verás la biblioteca, los favoritos y las operaciones.",
+      "de": "Auf der Startseite kannst du weiterspielen und die Spielzeit prüfen. Wähle ein zuletzt gespieltes Spiel mit Tab aus und öffne es mit der Eingabetaste. Scanne den QR-Code auf der Startseite oder wähle die manuelle Einrichtung. Nach der Kopplung siehst du dort Bibliothek, Favoriten und Vorgänge.",
+      "fr": "Reprenez votre partie et consultez votre temps de jeu depuis l’accueil. Sélectionnez un jeu récent avec Tab et ouvrez sa fiche avec Entrée. Scannez le code QR depuis l’accueil ou choisissez la configuration manuelle. Après le jumelage, vous y trouverez la bibliothèque, les favoris et les opérations.",
+      "pt": "Retome o último jogo e consulte o tempo de jogo na tela inicial. Selecione um jogo recente com Tab e pressione Enter para abrir os detalhes. Leia o código QR na tela inicial ou escolha a configuração manual. Após o pareamento, a tela mostra a biblioteca, os favoritos e as operações.",
+      "zh": "在首页继续上次的游戏、查看游玩时长或浏览最近玩过的游戏。按 Tab 选择游戏，再按 Enter 打开详情。 在首页扫描二维码或选择手动设置。配对后，首页会显示游戏库、收藏和操作进度。"
+    },
+    "products": [
+      "connect",
+      "launcher"
+    ],
+    "link": "https://github.com/Made-by-One/Devers-Connect/releases/tag/v1.0.3",
+    "image": "./data/news/launcher.svg",
+    "categories": [
+      "software"
+    ],
+    "downloads": [
+      {
+        "label": {
+          "en": "Devers Connect 1.0.3 — Android APK",
+          "ru": "Devers Connect 1.0.3 — APK для Android",
+          "uk": "Devers Connect 1.0.3 — APK для Android",
+          "es": "Devers Connect 1.0.3 — APK para Android",
+          "de": "Devers Connect 1.0.3 — Android-APK",
+          "fr": "Devers Connect 1.0.3 — APK Android",
+          "pt": "Devers Connect 1.0.3 — APK Android",
+          "zh": "Devers Connect 1.0.3 — Android APK"
+        },
+        "url": "https://github.com/Made-by-One/Devers-Connect/releases/download/v1.0.3/Devers-Connect-1.0.3.apk"
+      },
+      {
+        "label": {
+          "en": "Devers Launcher 2.0.1 — Windows",
+          "ru": "Devers Launcher 2.0.1 — Windows",
+          "uk": "Devers Launcher 2.0.1 — Windows",
+          "es": "Devers Launcher 2.0.1 — Windows",
+          "de": "Devers Launcher 2.0.1 — Windows",
+          "fr": "Devers Launcher 2.0.1 — Windows",
+          "pt": "Devers Launcher 2.0.1 — Windows",
+          "zh": "Devers Launcher 2.0.1 — Windows"
+        },
+        "url": "https://github.com/Made-by-One/Devers-Launcher/releases/download/v2.0.1/Devers-Launcher-2.0.1-windows.zip"
+      },
+      {
+        "label": {
+          "en": "Devers Launcher 2.0.1 — Linux",
+          "ru": "Devers Launcher 2.0.1 — Linux",
+          "uk": "Devers Launcher 2.0.1 — Linux",
+          "es": "Devers Launcher 2.0.1 — Linux",
+          "de": "Devers Launcher 2.0.1 — Linux",
+          "fr": "Devers Launcher 2.0.1 — Linux",
+          "pt": "Devers Launcher 2.0.1 — Linux",
+          "zh": "Devers Launcher 2.0.1 — Linux"
+        },
+        "url": "https://github.com/Made-by-One/Devers-Launcher/releases/download/v2.0.1/Devers-Launcher-2.0.1-linux.tar.gz"
+      },
+      {
+        "label": {
+          "en": "Devers Launcher 2.0.1 — macOS (unsigned)",
+          "ru": "Devers Launcher 2.0.1 — macOS (без подписи)",
+          "uk": "Devers Launcher 2.0.1 — macOS (без підпису)",
+          "es": "Devers Launcher 2.0.1 — macOS (sin firma)",
+          "de": "Devers Launcher 2.0.1 — macOS (unsigniert)",
+          "fr": "Devers Launcher 2.0.1 — macOS (non signé)",
+          "pt": "Devers Launcher 2.0.1 — macOS (sem assinatura)",
+          "zh": "Devers Launcher 2.0.1 — macOS（未签名）"
+        },
+        "url": "https://github.com/Made-by-One/Devers-Launcher/releases/download/v2.0.1/Devers-Launcher-2.0.1-macos.zip"
+      },
+      {
+        "label": {
+          "en": "Devers Connect — SHA-256 checksum",
+          "ru": "Devers Connect — контрольная сумма SHA-256",
+          "uk": "Devers Connect — контрольна сума SHA-256",
+          "es": "Devers Connect — suma SHA-256",
+          "de": "Devers Connect — SHA-256-Prüfsumme",
+          "fr": "Devers Connect — somme SHA-256",
+          "pt": "Devers Connect — checksum SHA-256",
+          "zh": "Devers Connect — SHA-256 校验和"
+        },
+        "url": "https://github.com/Made-by-One/Devers-Connect/releases/download/v1.0.3/SHA256SUMS.txt"
+      },
+      {
+        "label": {
+          "en": "Devers Launcher 2.0.1 — SHA-256 checksums",
+          "ru": "Devers Launcher 2.0.1 — контрольные суммы SHA-256",
+          "uk": "Devers Launcher 2.0.1 — контрольні суми SHA-256",
+          "es": "Devers Launcher 2.0.1 — sumas SHA-256",
+          "de": "Devers Launcher 2.0.1 — SHA-256-Prüfsummen",
+          "fr": "Devers Launcher 2.0.1 — sommes SHA-256",
+          "pt": "Devers Launcher 2.0.1 — checksums SHA-256",
+          "zh": "Devers Launcher 2.0.1 — SHA-256 校验和"
+        },
+        "url": "https://github.com/Made-by-One/Devers-Launcher/releases/download/v2.0.1/SHA256SUMS.txt"
+      },
+      {
+        "label": {
+          "en": "Devers Connect — release notes",
+          "ru": "Devers Connect — описание релиза",
+          "uk": "Devers Connect — примітки до релізу",
+          "es": "Devers Connect — notas de la versión",
+          "de": "Devers Connect — Versionshinweise",
+          "fr": "Devers Connect — notes de version",
+          "pt": "Devers Connect — notas da versão",
+          "zh": "Devers Connect — 发行说明"
+        },
+        "url": "https://github.com/Made-by-One/Devers-Connect/releases/tag/v1.0.3"
+      },
+      {
+        "label": {
+          "en": "Devers Launcher 2.0.1 — release notes",
+          "ru": "Devers Launcher 2.0.1 — описание релиза",
+          "uk": "Devers Launcher 2.0.1 — примітки до релізу",
+          "es": "Devers Launcher 2.0.1 — notas de la versión",
+          "de": "Devers Launcher 2.0.1 — Versionshinweise",
+          "fr": "Devers Launcher 2.0.1 — notes de version",
+          "pt": "Devers Launcher 2.0.1 — notas da versão",
+          "zh": "Devers Launcher 2.0.1 — 发行说明"
+        },
+        "url": "https://github.com/Made-by-One/Devers-Launcher/releases/tag/v2.0.1"
+      }
+    ]
+  },
+  {
     "date": "2026-12-09",
     "tag": {
       "en": "Release",

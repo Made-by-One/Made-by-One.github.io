@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Made-by-One/Devers-Launcher
-          ref: 0663ded316b290e35d90661d2ea4f7b7493d88f8
+          ref: 30450a5a6ff73b5ff5c154c55aaf11f1963d6757
           path: Devers-Launcher
           persist-credentials: false
       - uses: actions/checkout@v4
@@ -33,7 +33,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: Made-by-One/Devers-Connect
-          ref: 1b7ce783c3992d704e18f90618b2a79a3a37f952
+          ref: 837b1a369897bb5edbfe07ee38ebdce9dc7a3aa2
           path: Devers-Connect
           persist-credentials: false
       - uses: actions/setup-python@v5
