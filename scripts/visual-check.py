@@ -60,7 +60,8 @@ def capture(browser, url, output):
 
 def check_startup(browser, url):
     """Exercise the animated loader and a late, then unavailable release feed."""
-    page = browser.new_page(viewport=dict(width=800, height=600), locale='ru')
+    context = browser.new_context(viewport=dict(width=800, height=600), locale='ru')
+    page = context.new_page()
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.add_init_script("""
@@ -80,24 +81,38 @@ def check_startup(browser, url):
     page.wait_for_function("async () => !!(await caches.match('./data/releases.json'))")
     print('Loader marks in ms:', page.evaluate(
         "performance.getEntriesByType('mark').map(e => [e.name, Math.round(e.startTime)])"))
+    duration = page.evaluate('''() => {
+        switchPageByKey("projects");
+        return mboRouteAnimation.effect.getTiming().duration;
+    }''')
+    assert duration == 440
+    # Keep the populated cache, and isolate the network test from software GPU
+    # scheduling. The preceding page exercises both real renderers with motion.
+    page.emulate_media(reduced_motion='reduce')
+    other = context.new_page()
+    other.emulate_media(reduced_motion='reduce')
+    other.add_init_script('''
+        const original = HTMLCanvasElement.prototype.getContext;
+        HTMLCanvasElement.prototype.getContext = function(kind, ...args) {
+            return kind.includes("webgl") ? null : original.call(this, kind, ...args);
+        };
+    ''')
+    other.on('pageerror', lambda error: errors.append(str(error)))
     pending = []
-    page.route('**/data/releases.json', lambda route: pending.append(route))
-    page.reload(wait_until='domcontentloaded')
-    page.wait_for_function("window.__mboContentReady && RELEASES.launcher?.builds?.length")
+    other.route('**/data/releases.json', lambda route: pending.append(route))
+    other.goto(url, wait_until='domcontentloaded')
+    other.wait_for_function("window.__mboContentReady && RELEASES.launcher?.builds?.length")
     assert pending
-    page.evaluate("switchPageByKey('projects')")
-    assert page.evaluate("mboRouteAnimation === null || mboRouteAnimation.effect.getTiming().duration === 440")
     pending.pop().fulfill(status=200, json={'products': {'launcher': {'version': 'v99.0.1'}}})
-    page.wait_for_function("RELEASES.launcher.version === 'v99.0.1'")
-    page.wait_for_function("""async () =>
+    other.wait_for_function("RELEASES.launcher.version === 'v99.0.1'")
+    other.wait_for_function("""async () =>
         (await (await caches.match('./data/releases.json')).json()).products.launcher.version === 'v99.0.1'""")
-    page.reload(wait_until='domcontentloaded')
-    page.wait_for_function("window.__mboContentReady && RELEASES.launcher?.version === 'v99.0.1'")
+    other.reload(wait_until='domcontentloaded')
+    other.wait_for_function("window.__mboContentReady && RELEASES.launcher?.version === 'v99.0.1'")
     pending.pop().abort()
-    page.wait_for_function("!document.getElementById('mbo-boot')")
-    assert page.evaluate("RELEASES.launcher.version === 'v99.0.1'")
-    page.evaluate("switchPageByKey('projects')")
-    assert page.evaluate("mboRouteAnimation.effect.getTiming().duration === 440")
+    other.wait_for_function("!document.getElementById('mbo-boot')")
+    assert other.evaluate("RELEASES.launcher.version === 'v99.0.1'")
+    other.close()
     page.evaluate("switchPageByKey('about')")
     page.wait_for_selector('.activity-grid')
     page.evaluate("""async () => {
@@ -112,7 +127,7 @@ def check_startup(browser, url):
     }""")
     if errors:
         raise RuntimeError(errors)
-    page.close()
+    context.close()
 
 
 def main():
